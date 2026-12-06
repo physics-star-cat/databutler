@@ -48,7 +48,8 @@ test('data: verifiedDate, nextScheduledRefresh follows the cadence, every catego
     assert.ok(Array.isArray(c.figures) && c.figures.length, `${k} figures`);
     for (const f of c.figures) assert.ok(f.label && f.value !== undefined, `${k} figure`);
   }
-  // Read from the BLS on 2026-10-31 (docs/CURATION.md "Verification log (us-inflation)").
+  // Read from the BLS on 2026-12-06 (API series CUUR0000SA0 and the archived releases of 2026-10-14 and 2026-11-10).
+  // The October 2026 release states no 12-month change, so annual-rate stays on September 2026.
   const f = (k) => DATA.categories['cpi-u'].figures.find((x) => x.key === k);
   assert.deepEqual(DATA.categories['cpi-u'].figures.map((x) => x.key),
     ['annual-rate', 'index-level', 'annual-average-2021', 'annual-average-2022', 'annual-average-2023', 'annual-average-2024', 'annual-average-2025']);
@@ -58,18 +59,21 @@ test('data: verifiedDate, nextScheduledRefresh follows the cadence, every catego
   assert.equal(f('annual-rate').source, 'https://www.bls.gov/news.release/archives/cpi_10142026.htm');
   assert.deepEqual(f('annual-rate').previous, { value: 3.4, period: '2026-08', effectiveFrom: '2026-09-11', source: 'https://www.bls.gov/news.release/archives/cpi_09112026.htm', title: 'August 2026 Consumer Price Index release' });
   assert.match(f('annual-rate').quote, /increased 3\.7 percent over the last 12 months to an index level of 336\.940 \(1982-84=100\)/);
-  assert.equal(f('index-level').value, 336.94);
+  assert.match(f('annual-rate').quote, /No 12-month change is published for October 2026 \(https:\/\/www\.bls\.gov\/news\.release\/archives\/cpi_11102026\.htm: /);
+  assert.equal(f('index-level').value, 337.511);
   assert.equal(f('index-level').unit, 'index, 1982-84=100');
-  assert.equal(f('index-level').quote, 'CUUR0000SA0 2026 M09 (September) 336.940');
-  assert.deepEqual(f('index-level').previous, { value: 334.98, period: '2026-08', effectiveFrom: '2026-09-11', source: 'https://data.bls.gov/timeseries/CUUR0000SA0' });
+  assert.equal(f('index-level').period, '2026-10');
+  assert.equal(f('index-level').effectiveFrom, '2026-11-10');
+  assert.equal(f('index-level').quote, 'CUUR0000SA0 2026 M10 (October) 337.511');
+  assert.deepEqual(f('index-level').previous, { value: 336.94, period: '2026-09', effectiveFrom: '2026-10-14', source: 'https://data.bls.gov/timeseries/CUUR0000SA0' });
   const averages = { 2021: [270.97, '2022-01-12'], 2022: [292.655, '2023-01-12'], 2023: [304.702, '2024-01-11'], 2024: [313.689, '2025-01-15'], 2025: [321.943, '2026-01-13'] };
   for (const [y, [v, from]] of Object.entries(averages)) {
     assert.equal(f(`annual-average-${y}`).value, v, `${y} average`);
     assert.equal(f(`annual-average-${y}`).period, y);
     assert.equal(f(`annual-average-${y}`).effectiveFrom, from, `${y} average released with the December CPI`);
   }
-  assert.deepEqual(DATA.latestRelease, { referenceMonth: '2026-09', date: '2026-10-14', source: 'https://www.bls.gov/news.release/archives/cpi_10142026.htm' });
-  assert.deepEqual(DATA.nextRelease, { referenceMonth: '2026-10', date: '2026-11-10', source: 'https://www.bls.gov/schedule/news_release/cpi.htm' });
+  assert.deepEqual(DATA.latestRelease, { referenceMonth: '2026-10', date: '2026-11-10', source: 'https://www.bls.gov/news.release/archives/cpi_11102026.htm' });
+  assert.deepEqual(DATA.nextRelease, { referenceMonth: '2026-11', date: '2026-12-10', source: 'https://www.bls.gov/schedule/news_release/cpi.htm' });
   assert.equal(DATA.nextScheduledRefresh, DATA.nextRelease.date);
   assert.match(DATA.licence, /is in the public domain/);
 });
@@ -80,7 +84,7 @@ test('script: builds the committed figures from the saved BLS fixture, offline',
   const path = require('node:path');
   const dir = path.join(__dirname, 'fixtures/us-inflation');
   const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
-  const raw = { api: JSON.parse(read('api.json')), archive: read('archive.html'), schedule: read('schedule.txt'), releases: { '2026-09': read('release-2026-09.txt'), '2026-08': read('release-2026-08.txt') } };
+  const raw = { api: JSON.parse(read('api.json')), archive: read('archive.html'), schedule: read('schedule.txt'), releases: { '2026-10': read('release-2026-10.txt'), '2026-09': read('release-2026-09.txt'), '2026-08': read('release-2026-08.txt') } };
   const built = S.buildFrom(raw, { fetched: read('fetched.txt').trim(), via: 'fixture' });
   assert.deepEqual(built.categories, DATA.categories, 'the committed categories are exactly what the script builds');
   assert.equal(built.nextScheduledRefresh, DATA.nextScheduledRefresh);
@@ -111,7 +115,7 @@ test('script: a year-ago month BLS never published (October 2025) takes the rele
   const sep25 = api.Results.series[0].data.find((d) => d.year === '2025' && d.period === 'M09');
   sep25.value = '-';
   sep25.footnotes = [{ code: 'X', text: 'Data unavailable due to the 2025 lapse in appropriations' }];
-  const raw = { api, archive: read('archive.html'), schedule: read('schedule.txt'), releases: { '2026-09': read('release-2026-09.txt'), '2026-08': read('release-2026-08.txt') } };
+  const raw = { api, archive: read('archive.html'), schedule: read('schedule.txt'), releases: { '2026-10': read('release-2026-10.txt'), '2026-09': read('release-2026-09.txt'), '2026-08': read('release-2026-08.txt') } };
   const rate = S.buildFrom(raw, { fetched: '2026-10-31', via: 'x' }).categories['cpi-u'].figures[0];
   assert.equal(rate.value, 3.7);
   assert.match(rate.quote, /2025 M09 not published \(Data unavailable due to the 2025 lapse in appropriations\), so the change is the release's own figure/);
@@ -123,16 +127,13 @@ test('script: a release that states no 12-month change (October 2026) leaves ann
   const path = require('node:path');
   const dir = path.join(__dirname, 'fixtures/us-inflation');
   const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
+  // The fixture is the BLS as fetched on 2026-12-06: October 2026 is the newest month and its release states no change.
   const api = JSON.parse(read('api.json'));
-  // The fixture ends at September 2026; add October 2026 as BLS published it on 2026-11-10.
-  const sep26 = api.Results.series[0].data.find((d) => d.year === '2026' && d.period === 'M09');
-  delete sep26.latest;
-  api.Results.series[0].data.unshift({ year: '2026', period: 'M10', periodName: 'October', latest: 'true', value: '337.511', footnotes: [{}] });
-  const archive = `${read('archive.html')}<a href="/news.release/archives/cpi_11102026.htm">October 2026 Consumer Price Index</a>\n`;
-  const oct = 'Transmission of material in this release is embargoed until 8:30 a.m. (ET) Tuesday, November 10, 2026\n' +
-    'The Consumer Price Index for All Urban Consumers (CPI-U) increased to an index level of 337.511 (1982-84=100).\n';
+  const newest = api.Results.series[0].data[0];
+  assert.deepEqual([newest.year, newest.period, newest.value], ['2026', 'M10', '337.511']);
+  const oct = read('release-2026-10.txt');
   assert.deepEqual(S.parseRelease(oct), { sentence: 'The Consumer Price Index for All Urban Consumers (CPI-U) increased to an index level of 337.511 (1982-84=100).', change: null, index: '337.511', embargoDate: '2026-11-10' });
-  const raw = { api, archive, schedule: read('schedule.txt'), releases: { '2026-10': oct, '2026-09': read('release-2026-09.txt'), '2026-08': read('release-2026-08.txt') } };
+  const raw = { api, archive: read('archive.html'), schedule: read('schedule.txt'), releases: { '2026-10': oct, '2026-09': read('release-2026-09.txt'), '2026-08': read('release-2026-08.txt') } };
   const built = S.buildFrom(raw, { fetched: '2026-11-22', via: 'x' });
   const [rate, index] = built.categories['cpi-u'].figures;
   assert.equal(rate.value, 3.7, 'no change is computed for October: the rate stays on September');
@@ -161,7 +162,8 @@ test('facts: us/cpi-u keys, periods, scheduled nextExpectedChange and the review
   assert.deepEqual([...rate.aliases].sort(), ['us/cpi/annual-rate', 'us/inflation/cpi', 'us/inflation/rate']);
   for (const alias of ['us/inflation/cpi', 'us/inflation/rate', 'us/cpi/annual-rate']) assert.equal(F.getFact(alias).key, 'us/cpi-u/annual-rate', alias);
   const index = F.getFact('us/cpi-u/index-level');
-  assert.equal(index.value, 336.94);
+  assert.equal(index.value, 337.511);
+  assert.equal(index.period, '2026-10');
   assert.equal(index.unit, 'index, 1982-84=100');
   assert.equal(index.nextExpectedChange, DATA.nextRelease.date);
   const avg = F.getFact('us/cpi-u/annual-average-2025');

@@ -5686,7 +5686,7 @@
     "effectiveFrom": "2026-10-09",
     "source": "https://endoflife.date/python",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Python 3.15 was released on 2026-10-09 (endoflife.date snapshot of 2026-12-06): active support until 2028-10-09, end of life 2031-10-31; latest release at the snapshot 3.15.2."
   },
   {
     "area": "software-eol",
@@ -5697,7 +5697,7 @@
     "effectiveFrom": "2006-09-19",
     "source": "https://endoflife.date/python",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Python 2.5 was released on 2006-09-19; end of life 2011-05-26; last release 2.5.6."
   },
   {
     "area": "software-eol",
@@ -5708,7 +5708,7 @@
     "effectiveFrom": "2004-11-30",
     "source": "https://endoflife.date/python",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Python 2.4 was released on 2004-11-30; end of life 2008-12-19; last release 2.4.6."
   },
   {
     "area": "software-eol",
@@ -5719,7 +5719,7 @@
     "effectiveFrom": "2003-07-29",
     "source": "https://endoflife.date/python",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Python 2.3 was released on 2003-07-29; end of life 2008-03-11; last release 2.3.7."
   },
   {
     "area": "software-eol",
@@ -5730,7 +5730,7 @@
     "effectiveFrom": "2001-12-21",
     "source": "https://endoflife.date/python",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Python 2.2 was released on 2001-12-21; end of life 2003-05-30; last release 2.2.3."
   },
   {
     "area": "software-eol",
@@ -5741,7 +5741,7 @@
     "effectiveFrom": "2001-04-17",
     "source": "https://endoflife.date/python",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Python 2.1 was released on 2001-04-17; end of life 2002-04-09; last release 2.1.3."
   },
   {
     "area": "software-eol",
@@ -5752,7 +5752,7 @@
     "effectiveFrom": "2026-10-15",
     "source": "https://endoflife.date/ubuntu",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Ubuntu 26.10 was released on 2026-10-15 (endoflife.date snapshot of 2026-12-06): active support until 2027-07-15, end of life 2027-07-15; latest release at the snapshot 26.10."
   },
   {
     "area": "software-eol",
@@ -5763,7 +5763,7 @@
     "effectiveFrom": "2026-10-13",
     "source": "https://endoflife.date/windows",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Windows 11 24H2 (W) reached end of life on 2026-10-13, between the snapshots of 2026-10-03 and 2026-12-06 (endoflife.date). The date itself was already in the 2026-10-03 snapshot; only the status moved. Last release 10.0.26100."
   },
   {
     "area": "software-eol",
@@ -5774,7 +5774,7 @@
     "effectiveFrom": "2026-11-10",
     "source": "https://endoflife.date/windows",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Windows 11 23H2 (E) reached end of life on 2026-11-10, between the snapshots of 2026-10-03 and 2026-12-06 (endoflife.date). The date itself was already in the 2026-10-03 snapshot; only the status moved. Last release 10.0.22631."
   },
   {
     "area": "software-eol",
@@ -5785,7 +5785,7 @@
     "effectiveFrom": "2026-10-13",
     "source": "https://endoflife.date/windows",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Windows 10 1607 (E) reached end of life on 2026-10-13, between the snapshots of 2026-10-03 and 2026-12-06 (endoflife.date); extended support is listed until 2029-10-13. The date itself was already in the 2026-10-03 snapshot; only the status moved. Last release 10.0.14393."
   },
   {
     "area": "software-eol",
@@ -5796,7 +5796,7 @@
     "effectiveFrom": "2017-08-24",
     "source": "https://endoflife.date/go",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Go 1.9 was released on 2017-08-24; end of life 2018-08-24; last release 1.9.7."
   },
   {
     "area": "software-eol",
@@ -5807,7 +5807,7 @@
     "effectiveFrom": "2017-02-16",
     "source": "https://endoflife.date/go",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Go 1.8 was released on 2017-02-16; end of life 2018-02-16; last release 1.8.7."
   },
   {
     "area": "software-eol",
@@ -5818,7 +5818,7 @@
     "effectiveFrom": "2016-08-15",
     "source": "https://endoflife.date/go",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Go 1.7 was released on 2016-08-15; end of life 2017-08-24; last release 1.7.6."
   },
   {
     "area": "software-eol",
@@ -5829,7 +5829,7 @@
     "effectiveFrom": "2016-02-17",
     "source": "https://endoflife.date/go",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Go 1.6 was released on 2016-02-17; end of life 2017-02-16; last release 1.6.4."
   },
   {
     "area": "software-eol",
@@ -5840,7 +5840,7 @@
     "effectiveFrom": "2015-08-19",
     "source": "https://endoflife.date/go",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Go 1.5 was released on 2015-08-19; end of life 2016-08-15; last release 1.5.4."
   },
   {
     "area": "software-eol",
@@ -5851,7 +5851,7 @@
     "effectiveFrom": "2014-12-10",
     "source": "https://endoflife.date/go",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Go 1.4 was released on 2014-12-10; end of life 2016-02-17; last release 1.4.3."
   },
   {
     "area": "software-eol",
@@ -5862,7 +5862,7 @@
     "effectiveFrom": "2014-06-18",
     "source": "https://endoflife.date/go",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Go 1.3 was released on 2014-06-18; end of life 2015-08-19; last release 1.3.3."
   },
   {
     "area": "software-eol",
@@ -5873,7 +5873,7 @@
     "effectiveFrom": "2013-12-01",
     "source": "https://endoflife.date/go",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Go 1.2 was released on 2013-12-01; end of life 2014-12-10; last release 1.2.2."
   },
   {
     "area": "software-eol",
@@ -5884,7 +5884,7 @@
     "effectiveFrom": "2003-08-04",
     "source": "https://endoflife.date/ruby",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. Ruby 1.8 was released on 2003-08-04; end of life 2013-06-30; last release 1.8.7p374."
   },
   {
     "area": "software-eol",
@@ -5895,7 +5895,7 @@
     "effectiveFrom": "2026-11-19",
     "source": "https://endoflife.date/php",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "PHP 8.6 was released on 2026-11-19 (endoflife.date snapshot of 2026-12-06): active support until 2028-12-31, end of life 2030-12-31; latest release at the snapshot 8.6.0."
   },
   {
     "area": "software-eol",
@@ -5906,7 +5906,7 @@
     "effectiveFrom": "2005-07-11",
     "source": "https://endoflife.date/php",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. PHP 4.4 was released on 2005-07-11; end of life 2008-08-07; last release 4.4.9."
   },
   {
     "area": "software-eol",
@@ -5917,7 +5917,7 @@
     "effectiveFrom": "2002-12-27",
     "source": "https://endoflife.date/php",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. PHP 4.3 was released on 2002-12-27; end of life 2005-03-31; last release 4.3.11."
   },
   {
     "area": "software-eol",
@@ -5928,7 +5928,7 @@
     "effectiveFrom": "2002-04-22",
     "source": "https://endoflife.date/php",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. PHP 4.2 was released on 2002-04-22; end of life 2002-09-06; last release 4.2.3."
   },
   {
     "area": "software-eol",
@@ -5939,7 +5939,7 @@
     "effectiveFrom": "2001-12-10",
     "source": "https://endoflife.date/php",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. PHP 4.1 was released on 2001-12-10; end of life 2002-03-12; last release 4.1.2."
   },
   {
     "area": "software-eol",
@@ -5950,7 +5950,7 @@
     "effectiveFrom": "2000-05-22",
     "source": "https://endoflife.date/php",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. PHP 4.0 was released on 2000-05-22; end of life 2001-06-23; last release 4.0.6."
   },
   {
     "area": "software-eol",
@@ -5961,7 +5961,7 @@
     "effectiveFrom": "2026-11-19",
     "source": "https://endoflife.date/postgresql",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "PostgreSQL 19 was released on 2026-11-19 (endoflife.date snapshot of 2026-12-06): end of life 2031-11-19; latest release at the snapshot 19.0."
   },
   {
     "area": "software-eol",
@@ -5972,7 +5972,7 @@
     "effectiveFrom": "2026-11-12",
     "source": "https://endoflife.date/postgresql",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "PostgreSQL 14 reached end of life on 2026-11-12, between the snapshots of 2026-10-03 and 2026-12-06 (endoflife.date). The date itself was already in the 2026-10-03 snapshot; only the status moved. Last release 14.25."
   },
   {
     "area": "software-eol",
@@ -5983,7 +5983,7 @@
     "effectiveFrom": "1997-10-02",
     "source": "https://endoflife.date/postgresql",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. PostgreSQL 6.2 was released on 1997-10-02; at end of life (no date recorded); last release 6.2.1."
   },
   {
     "area": "software-eol",
@@ -5994,7 +5994,7 @@
     "effectiveFrom": "1997-06-08",
     "source": "https://endoflife.date/postgresql",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. PostgreSQL 6.1 was released on 1997-06-08; at end of life (no date recorded); last release 6.1.1."
   },
   {
     "area": "software-eol",
@@ -6005,7 +6005,7 @@
     "effectiveFrom": "1997-01-29",
     "source": "https://endoflife.date/postgresql",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Not a new release: endoflife.date added this historical cycle to its record between the snapshots of 2026-10-03 and 2026-12-06. PostgreSQL 6.0 was released on 1997-01-29; at end of life (no date recorded); last release 6.0."
   },
   {
     "area": "vehicles",
@@ -6016,7 +6016,7 @@
     "effectiveFrom": "2026-12-06",
     "source": "https://www.check-vehicle-recalls.service.gov.uk/",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "DVSA RecallsFile.csv fetched 2026-12-06 (file last modified 2026-12-05; previous snapshot 2026-10-03): recalls launched from 1 January 2016 rose from 4,876 to 4,975. The whole file holds 9,074 recalls since 1992 (was 8,975); newest launch date in the served window 2026-12-02."
   },
   {
     "area": "vehicles",
@@ -6027,7 +6027,7 @@
     "effectiveFrom": "2026-12-06",
     "source": "https://www.check-vehicle-recalls.service.gov.uk/",
     "verifiedDate": "2026-12-06",
-    "note": ""
+    "note": "Same DVSA file (fetched 2026-12-06): recall × model rows in the served window rose from 10,879 to 11,156; the whole file holds 17,988 rows (was 17,711)."
   },
   {
     "area": "uk-inflation",

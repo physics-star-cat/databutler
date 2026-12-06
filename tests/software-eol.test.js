@@ -123,7 +123,10 @@ test('support_status: unsupported cycle — supported:false, days since eol, new
   assert.equal(out.newestCycle.cycle, D.products.nodejs.cycles[0].cycle);
   assert.equal(out.newestSupportedLts.cycle, '24'); assert.equal(out.newestSupportedLts.lts, true);
   assert.match(out.recommendation, /^Node\.js 18 reached end of life on 2025-04-30, 521 days before 2026-10-03; no further security fixes are published for it\./);
-  assert.match(out.recommendation, /newest supported LTS cycle is Node\.js 24 \(latest 24\.21\.0, supported until 2028-04-30\)/);
+  // The latest patch release moves every month, so it is read from the snapshot (24.23.0 on 2026-12-06, nodejs.org v24.23.0 of 2026-11-30).
+  const node24 = D.products.nodejs.cycles.find((c) => c.cycle === '24');
+  assert.match(node24.latest, /^24\.\d+\.\d+$/);
+  assert.ok(out.recommendation.includes(`newest supported LTS cycle is Node.js 24 (latest ${node24.latest}, supported until 2028-04-30)`), out.recommendation);
   assert.doesNotMatch(out.recommendation, /\b(upgrade|you should|must|please|do not)\b/i, 'plain statements, not imperatives');
   assert.equal(out.asOf, '2026-10-03');
   assert.equal(out.source, 'https://endoflife.date/nodejs');
@@ -195,7 +198,7 @@ test('support_timeline: every cycle newest first with supported flags, supported
   const out = E.supportTimeline({ product: 'php' }, NOW);
   assert.equal(out.product, 'php'); assert.equal(out.cycleCount, D.products.php.cycles.length);
   assert.deepEqual(out.cycles.map((c) => c.cycle), D.products.php.cycles.map((c) => c.cycle));
-  assert.deepEqual(out.supportedCycles, ['8.5', '8.4', '8.3', '8.2']);
+  assert.deepEqual(out.supportedCycles, ['8.6', '8.5', '8.4', '8.3', '8.2']); // 8.6 was released 2026-11-19 (endoflife.date/php)
   for (const c of out.cycles) {
     assert.equal(typeof c.supported, 'boolean');
     assert.ok(c.eol === null || ISO.test(c.eol));
@@ -203,7 +206,7 @@ test('support_timeline: every cycle newest first with supported flags, supported
     assert.equal(typeof c.lts, 'boolean');
     assert.ok('activeSupportEnds' in c);
   }
-  assert.match(out.summary, /^PHP: \d+ release cycles on record, 4 supported as of 2026-10-03 \(8\.5, 8\.4, 8\.3, 8\.2\); newest cycle 8\.5, latest release 8\.5\.\d+\.$/);
+  assert.match(out.summary, /^PHP: \d+ release cycles on record, 5 supported as of 2026-10-03 \(8\.6, 8\.5, 8\.4, 8\.3, 8\.2\); newest cycle 8\.6, latest release 8\.6\.\d+\.$/);
   assert.equal(out.source, 'https://endoflife.date/php');
   assert.equal(out.upstreamProvenance.attribution, 'endoflife.date');
   const node = E.supportTimeline({ product: 'node' }, NOW);

@@ -145,11 +145,17 @@ test('uk_recalls_search: every token must match, since filters, newest first, no
 });
 
 test('multi-model recalls: one record per recall, matched models narrowed, others listed, totals explained', () => {
-  const multi = UK.records.find((r) => r.models.length > 3 && new Set(r.models.map((m) => m[0])).size > 3);
-  assert.ok(multi, 'a multi-model recall exists');
-  const [model] = multi.models.find((m) => m[0]);
-  const out = V.ukRecallsForModel({ make: multi.make, model });
-  const rec = out.recalls.find((r) => r.recallNumber === multi.no);
+  // A recall whose first model name does not also match its sibling models: the newest multi-model recall in the
+  // 2026-12-06 file (R/2026/447, TIGER SPORT / TIGER SPORT 660 / 800 / 800 TOUR) matches all four rows on "TIGER SPORT",
+  // so it has no "other" models to list. Take the first one where the query narrows the rows.
+  const lookup = (r) => {
+    const [model] = r.models.find((m) => m[0]);
+    const out = V.ukRecallsForModel({ make: r.make, model });
+    return { model, out, rec: out.recalls.find((x) => x.recallNumber === r.no) };
+  };
+  const multi = UK.records.find((r) => r.models.length > 3 && new Set(r.models.map((m) => m[0])).size > 3 && (lookup(r).rec || {}).otherModelsOnRecall);
+  assert.ok(multi, 'a multi-model recall whose query narrows the model rows exists');
+  const { model, out, rec } = lookup(multi);
   assert.ok(rec, `${multi.no} found via ${multi.make} ${model}`);
   assert.equal(out.recalls.filter((r) => r.recallNumber === multi.no).length, 1, 'no duplicate per model row');
   assert.ok(rec.otherModelsOnRecall.length >= 1);
