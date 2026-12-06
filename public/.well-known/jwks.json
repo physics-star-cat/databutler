@@ -8,6 +8,17 @@
       "use": "sig",
       "alg": "EdDSA",
       "validFrom": "2026-10-12",
+      "retired": null,
+      "revoked": "2026-11-14"
+    },
+    {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "fhZEpWWFgXrij_PEF4_PDbfqDvOppSsGZwFQQJENJa0",
+      "kid": "db-2026-12",
+      "use": "sig",
+      "alg": "EdDSA",
+      "validFrom": "2026-12-06",
       "retired": null
     }
   ]
