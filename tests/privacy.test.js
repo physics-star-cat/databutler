@@ -36,3 +36,14 @@ test('icon.png is a 512×512 PNG and favicon.ico is a multi-size ICO', () => {
   assert.ok(ico.readUInt16LE(4) >= 3, 'at least 16/32/48 sizes');
   assert.match(read('index.html'), /href="\/icon\.png"/);
 });
+
+// webmon's canonical check read the home page and found no canonical link (2026-12-06). Every generated page
+// already declared one; the three hand-written pages did not.
+test('static pages declare their own canonical URL (clean URLs, apex host)', () => {
+  for (const [file, url] of [['index.html', 'https://databutler.dev/'], ['privacy.html', 'https://databutler.dev/privacy'], ['terms.html', 'https://databutler.dev/terms']]) {
+    const html = read(file);
+    const links = html.match(/<link rel="canonical"[^>]*>/g) || [];
+    assert.deepEqual(links, [`<link rel="canonical" href="${url}">`], file);
+    assert.ok(html.indexOf(links[0]) < html.indexOf('</head>'), `${file}: in the head`);
+  }
+});
