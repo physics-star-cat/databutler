@@ -55,14 +55,25 @@ jobs:
           FACTS_SIGNATURES_OPTIONAL: '1' # the bot has no signing key; a human signs before merge
         run: |
           UPDATE_SNAPSHOTS=1 node --test tests/snapshot.test.js > /dev/null || true
-          node --test tests/*.test.js
           node scripts/sync-areas.js --check
+          # Several tests pin the committed figures (and rebuild them from saved fixtures), so they fail in
+          # any month a figure moves. That is the review signal, not a broken run: the failing tests are
+          # listed in the pull request and a human updates the pins and fixtures on the branch before
+          # merging. With no data change, a failing test is a real fault and the next step fails the run.
+          node --test tests/*.test.js > "$RUNNER_TEMP/tests.txt" 2>&1 || true
+          grep -E '^not ok [0-9]+ - ' "$RUNNER_TEMP/tests.txt" | sed -E 's/^not ok [0-9]+ - /- /' > "$RUNNER_TEMP/failing.txt" || true
+          grep -E '^# (tests|pass|fail) ' "$RUNNER_TEMP/tests.txt" || { cat "$RUNNER_TEMP/tests.txt"; echo "the test run printed no summary"; exit 1; }
+          cat "$RUNNER_TEMP/failing.txt"
 
       - name: Open pull request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if git diff --quiet; then echo "No dataset changes this month."; exit 0; fi
+          failing=$(wc -l < "$RUNNER_TEMP/failing.txt" | tr -d ' ')
+          if git diff --quiet; then
+            if [ "$failing" != "0" ]; then echo "No dataset changes, but $failing test(s) fail: a real fault."; exit 1; fi
+            echo "No dataset changes this month."; exit 0
+          fi
           branch="refresh/$(date -u +%Y-%m-%d)"
           git config user.name "databutler-refresh"
           git config user.email "actions@users.noreply.github.com"
@@ -72,6 +83,17 @@ jobs:
           git push origin "$branch"
           signing=""
           node scripts/sign-facts.js --check > /dev/null 2>&1 || signing=" NEEDS SIGNING: some Verified Facts records changed — run node scripts/sign-facts.js on this branch before merging."
-          gh pr create --base master --head "$branch" \
-            --title "Monthly dataset refresh $(date -u +%Y-%m-%d)" \
-            --body "Automated run of scripts/software-eol.js, scripts/calendar.js, scripts/vehicles.js uk scripts/uk-inflation.js and scripts/us-inflation.js. Tests passed in CI. Review the data/changelog.json additions (fill any blank notes), then merge to deploy.${signing}"
+          {
+            echo "Automated run of scripts/software-eol.js, scripts/calendar.js, scripts/vehicles.js uk, scripts/uk-inflation.js and scripts/us-inflation.js."
+            echo
+            if [ "$failing" = "0" ]; then
+              echo "All tests passed in CI. Review the data/changelog.json additions (fill any blank notes), then merge to deploy.${signing}"
+            else
+              echo "**Do not merge yet: $failing test(s) fail on this branch.** They pin last period's figures or rebuild them from saved fixtures. Check each against the diff, update the pins and fixtures on this branch, and merge once \`node --test tests/*.test.js\` passes.${signing}"
+              echo
+              cat "$RUNNER_TEMP/failing.txt"
+            fi
+          } > "$RUNNER_TEMP/pr.md"
+          title="Monthly dataset refresh $(date -u +%Y-%m-%d)"
+          [ "$failing" = "0" ] || title="$title ($failing tests to update)"
+          gh pr create --base master --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/pr.md"
