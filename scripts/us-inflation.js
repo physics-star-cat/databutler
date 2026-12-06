@@ -23,7 +23,10 @@
  * The 12-month change is read from the release sentence and must equal the change computed from the two
  * published index values (rounded to one decimal, as BLS publishes it); a mismatch stops the script. When the
  * year-ago index is missing (October 2025 was never collected — "Data unavailable due to the 2025 lapse in
- * appropriations"), the release sentence alone gives it, and the quote says so.
+ * appropriations"), the release sentence alone gives it, and the quote says so. When the release states no
+ * 12-month change at all for that reason (the October 2026 release gives only the index level), none is
+ * computed: annual-rate stays on the newest month BLS published a change for, and its quote names the month
+ * that has none. The index level still moves to the newest month.
  *
  * Changelog: this script only writes the data file. The area uses the standard figure diff
  * (api/_areas/us-inflation.js changelog.diff), so `node scripts/changelog.js --only us-inflation` afterwards
@@ -134,10 +137,15 @@ function parseSchedule(text) {
 function parseRelease(text) {
   const t = textOf(text);
   const m = t.match(/The Consumer Price Index for All Urban Consumers \(CPI-U\) (increased|decreased|rose|fell|was unchanged)(?: (\d+(?:\.\d+)?) percent)? over the last 12 months to an index level of (\d+\.\d+) \(1982-84=100\)\./);
-  if (!m) throw new Error('release: no "CPI-U … over the last 12 months to an index level of … (1982-84=100)." sentence');
+  const e = t.match(/embargoed until [^,]*?, ([A-Z][a-z]+ \d{1,2}, \d{4})/);
+  if (!m) {
+    // A release whose year-ago month was never published states the index level and no 12-month change.
+    const n = t.match(/The Consumer Price Index for All Urban Consumers \(CPI-U\) (?:increased|decreased|rose|fell|was unchanged) (?:to|at) an index level of (\d+\.\d+) \(1982-84=100\)\./);
+    if (!n) throw new Error('release: no "CPI-U … over the last 12 months to an index level of … (1982-84=100)." sentence');
+    return { sentence: n[0], change: null, index: n[1], embargoDate: e ? isoDate(e[1]) : null };
+  }
   const sign = m[1] === 'decreased' || m[1] === 'fell' ? -1 : 1;
   const change = m[1] === 'was unchanged' ? 0 : sign * Number(m[2]);
-  const e = t.match(/embargoed until [^,]*?, ([A-Z][a-z]+ \d{1,2}, \d{4})/);
   return { sentence: m[0], change, index: m[3], embargoDate: e ? isoDate(e[1]) : null };
 }
 
@@ -172,6 +180,11 @@ function buildFrom(raw, { fetched, via }) {
     const yearAgoKey = ym(Number(p.slice(0, 4)) - 1, Number(p.slice(5)));
     const yearAgo = monthly.get(yearAgoKey);
     const computed = indexValue(yearAgo) === null ? null : twelveMonth(indexValue(item), indexValue(yearAgo));
+    if (r.change === null) {
+      if (computed !== null) throw new Error(`${p}: release states no 12-month change, but the indexes give ${computed}%`);
+      const gap = `${yearAgoKey.slice(0, 4)} ${yearAgo ? yearAgo.period : `M${yearAgoKey.slice(5)}`} not published${yearAgo && yearAgo.footnotes.length ? ` (${yearAgo.footnotes.join('; ')})` : ''}`;
+      return { p, item, rel, r, computed, basis: `${SERIES} ${item.year} ${item.period} (${item.periodName}) ${item.value}; ${gap}, and the release states no 12-month change` };
+    }
     if (computed !== null && computed !== r.change) throw new Error(`${p}: release states ${r.change}%, the indexes give ${computed}%`);
     const apiCalc = item.calculations && item.calculations.pct_changes && item.calculations.pct_changes['12'];
     if (apiCalc !== undefined && apiCalc !== null && Number(apiCalc) !== r.change) throw new Error(`${p}: release states ${r.change}%, the API calculation ${apiCalc}%`);
@@ -184,6 +197,16 @@ function buildFrom(raw, { fetched, via }) {
 
   const cur = month(latest);
   const prev = month(prior);
+  // annual-rate: the two newest months BLS published a 12-month change for. Normally cur and prev; a month
+  // whose release states none is passed over (older releases are read for that, see releaseTexts).
+  const chain = [cur, prev, ...months.slice(0, -2).reverse().filter((p) => raw.releases && raw.releases[p]).map(month)];
+  const rated = chain.filter((c) => c.r.change !== null);
+  if (rated.length < 2) throw new Error(`no two releases with a 12-month change among ${chain.map((c) => c.p).join(', ')}`);
+  const [rateCur, ratePrev] = rated;
+  const unrated = chain.slice(0, chain.indexOf(rateCur));
+  const unratedNote = unrated.length
+    ? ` No 12-month change is published for ${unrated.map((c) => `${monthName(c.p)} (${c.rel.url}: ${c.basis})`).join('; ')}.`
+    : '';
   const next = schedule.find((s) => s.date > verifiedDate) || null;
   if (!next) throw new Error(`${SCHEDULE}: no release listed after ${verifiedDate}`);
 
@@ -191,13 +214,13 @@ function buildFrom(raw, { fetched, via }) {
     {
       key: 'annual-rate',
       label: 'CPI-U 12-month percent change (all items, U.S. city average, not seasonally adjusted)',
-      value: cur.r.change,
+      value: rateCur.r.change,
       unit: '%',
-      period: cur.p,
-      effectiveFrom: cur.rel.date,
-      source: cur.rel.url,
-      quote: `"${cur.r.sentence}" (${monthName(cur.p)} CPI release, ${cur.rel.date}) — ${cur.basis}`,
-      previous: { value: prev.r.change, period: prev.p, effectiveFrom: prev.rel.date, source: prev.rel.url, title: `${monthName(prev.p)} Consumer Price Index release` },
+      period: rateCur.p,
+      effectiveFrom: rateCur.rel.date,
+      source: rateCur.rel.url,
+      quote: `"${rateCur.r.sentence}" (${monthName(rateCur.p)} CPI release, ${rateCur.rel.date}) — ${rateCur.basis}${unratedNote}`,
+      previous: { value: ratePrev.r.change, period: ratePrev.p, effectiveFrom: ratePrev.rel.date, source: ratePrev.rel.url, title: `${monthName(ratePrev.p)} Consumer Price Index release` },
     },
     {
       key: 'index-level',
@@ -273,10 +296,22 @@ async function fetchApi(endYear) {
   return r.json();
 }
 
-/** The two newest reference months with a published value (the ones whose releases are read). */
-function lastTwoMonths(api) {
+/**
+ * The releases to read: the two newest reference months with a published value, then older ones until two
+ * of them state a 12-month change (at most MAX_RELEASES). getText(p) returns the release for month p.
+ */
+const MAX_RELEASES = 5;
+async function releaseTexts(api, getText) {
   const { monthly } = parseApi(api);
-  return [...monthly.keys()].filter((k) => indexValue(monthly.get(k)) !== null).sort().slice(-2);
+  const months = [...monthly.keys()].filter((k) => indexValue(monthly.get(k)) !== null).sort().reverse();
+  const releases = {};
+  let rated = 0;
+  for (const p of months.slice(0, MAX_RELEASES)) {
+    if (Object.keys(releases).length >= 2 && rated >= 2) break;
+    releases[p] = await getText(p);
+    if (parseRelease(releases[p]).change !== null) rated++;
+  }
+  return releases;
 }
 
 /** Fixture excerpts: the parts of each page the parsers read, so tests stay small and offline. */
@@ -304,22 +339,21 @@ async function loadRaw() {
   if (dir) {
     const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
     const api = JSON.parse(read('api.json'));
-    const releases = Object.fromEntries(lastTwoMonths(api).map((p) => [p, read(`release-${p}.txt`)]));
+    const releases = await releaseTexts(api, (p) => read(`release-${p}.txt`));
     return { raw: { api, archive: read('archive.html'), schedule: read('schedule.txt'), releases }, fetched: read('fetched.txt').trim(), via: `local files ${dir}` };
   }
   const fetched = new Date().toISOString().slice(0, 10);
   const api = await fetchApi(Number(fetched.slice(0, 4)));
   const archive = await get(ARCHIVE);
   const links = parseArchive(archive);
-  const releases = {};
-  for (const p of lastTwoMonths(api)) {
+  const releases = await releaseTexts(api, (p) => {
     if (!links.get(p)) throw new Error(`${ARCHIVE}: no release link for ${monthName(p)}`);
-    releases[p] = await get(links.get(p).url);
-  }
+    return get(links.get(p).url);
+  });
   const schedule = await get(SCHEDULE);
   const raw = { api, archive, schedule, releases };
   if (process.env.US_INFLATION_SAVE) saveFixtures(process.env.US_INFLATION_SAVE, raw, fetched);
-  return { raw, fetched, via: `${API} (POST, series ${SERIES}), ${ARCHIVE} and the two newest archived releases, ${SCHEDULE}` };
+  return { raw, fetched, via: `${API} (POST, series ${SERIES}), ${ARCHIVE} and the newest archived releases, ${SCHEDULE}` };
 }
 
 async function main() {
@@ -327,7 +361,7 @@ async function main() {
   const data = buildFrom(src.raw, src);
   fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
   const [rate, index] = data.categories['cpi-u'].figures;
-  console.log(`us-inflation.json: ${rate.period} CPI-U ${index.value} (${rate.value}% over 12 months), released ${rate.effectiveFrom}; next release ${data.nextRelease.date} (${data.nextRelease.referenceMonth}); verifiedDate ${data.verifiedDate}`);
+  console.log(`us-inflation.json: ${index.period} CPI-U ${index.value}; ${rate.value}% over 12 months (${rate.period}, released ${rate.effectiveFrom}); next release ${data.nextRelease.date} (${data.nextRelease.referenceMonth}); verifiedDate ${data.verifiedDate}`);
   console.log('next: node scripts/changelog.js --only us-inflation (one entry per figure that moved), then node scripts/sign-facts.js');
 }
 

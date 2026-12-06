@@ -117,6 +117,38 @@ test('script: a year-ago month BLS never published (October 2025) takes the rele
   assert.match(rate.quote, /2025 M09 not published \(Data unavailable due to the 2025 lapse in appropriations\), so the change is the release's own figure/);
 });
 
+test('script: a release that states no 12-month change (October 2026) leaves annual-rate on the last published month', () => {
+  const S = require('../scripts/us-inflation');
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const dir = path.join(__dirname, 'fixtures/us-inflation');
+  const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
+  const api = JSON.parse(read('api.json'));
+  // The fixture ends at September 2026; add October 2026 as BLS published it on 2026-11-10.
+  const sep26 = api.Results.series[0].data.find((d) => d.year === '2026' && d.period === 'M09');
+  delete sep26.latest;
+  api.Results.series[0].data.unshift({ year: '2026', period: 'M10', periodName: 'October', latest: 'true', value: '337.511', footnotes: [{}] });
+  const archive = `${read('archive.html')}<a href="/news.release/archives/cpi_11102026.htm">October 2026 Consumer Price Index</a>\n`;
+  const oct = 'Transmission of material in this release is embargoed until 8:30 a.m. (ET) Tuesday, November 10, 2026\n' +
+    'The Consumer Price Index for All Urban Consumers (CPI-U) increased to an index level of 337.511 (1982-84=100).\n';
+  assert.deepEqual(S.parseRelease(oct), { sentence: 'The Consumer Price Index for All Urban Consumers (CPI-U) increased to an index level of 337.511 (1982-84=100).', change: null, index: '337.511', embargoDate: '2026-11-10' });
+  const raw = { api, archive, schedule: read('schedule.txt'), releases: { '2026-10': oct, '2026-09': read('release-2026-09.txt'), '2026-08': read('release-2026-08.txt') } };
+  const built = S.buildFrom(raw, { fetched: '2026-11-22', via: 'x' });
+  const [rate, index] = built.categories['cpi-u'].figures;
+  assert.equal(rate.value, 3.7, 'no change is computed for October: the rate stays on September');
+  assert.equal(rate.period, '2026-09');
+  assert.equal(rate.effectiveFrom, '2026-10-14');
+  assert.equal(rate.previous.period, '2026-08');
+  assert.match(rate.quote, /No 12-month change is published for October 2026 \(https:\/\/www\.bls\.gov\/news\.release\/archives\/cpi_11102026\.htm: .*2025 M10 not published.*the release states no 12-month change\)\./);
+  assert.equal(index.value, 337.511);
+  assert.equal(index.period, '2026-10');
+  assert.equal(index.previous.period, '2026-09');
+  assert.deepEqual(built.latestRelease, { referenceMonth: '2026-10', date: '2026-11-10', source: 'https://www.bls.gov/news.release/archives/cpi_11102026.htm' });
+  // Without the older release there are not two rated months: the script stops rather than guess.
+  const short = { ...raw, releases: { '2026-10': oct, '2026-09': raw.releases['2026-09'] } };
+  assert.throws(() => S.buildFrom(short, { fetched: '2026-11-22', via: 'x' }), /no two releases with a 12-month change/);
+});
+
 test('facts: us/cpi-u keys, periods, scheduled nextExpectedChange and the reviewed aliases', () => {
   const F = require('../api/_facts');
   const rate = F.getFact('us/cpi-u/annual-rate');
