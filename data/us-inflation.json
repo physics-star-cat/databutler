@@ -6,16 +6,16 @@
   "jurisdiction": "United States (U.S. city average; all urban consumers, about 90% of the population)",
   "licence": "Public domain — \"The Bureau of Labor Statistics (BLS) is a Federal government agency and everything that we publish, both in hard copy and electronically, is in the public domain, except for previously copyrighted photographs and illustrations. You are free to use our public domain material without specific permission, although we do ask that you cite the Bureau of Labor Statistics as the source.\" (https://www.bls.gov/bls/linksite.htm, Copyright Information)",
   "attribution": "Source: U.S. Bureau of Labor Statistics, Consumer Price Index, series CUUR0000SA0.",
-  "verifiedDate": "2026-10-31",
-  "nextScheduledRefresh": "2026-11-10",
+  "verifiedDate": "2026-12-06",
+  "nextScheduledRefresh": "2026-12-10",
   "latestRelease": {
-    "referenceMonth": "2026-09",
-    "date": "2026-10-14",
-    "source": "https://www.bls.gov/news.release/archives/cpi_10142026.htm"
-  },
-  "nextRelease": {
     "referenceMonth": "2026-10",
     "date": "2026-11-10",
+    "source": "https://www.bls.gov/news.release/archives/cpi_11102026.htm"
+  },
+  "nextRelease": {
+    "referenceMonth": "2026-11",
+    "date": "2026-12-10",
     "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
   },
   "releaseSchedule": [
@@ -76,7 +76,7 @@
       "date": "2027-12-10"
     }
   ],
-  "fetchedVia": "https://api.bls.gov/publicAPI/v2/timeseries/data/ (POST, series CUUR0000SA0), https://www.bls.gov/bls/news-release/cpi.htm and the two newest archived releases, https://www.bls.gov/schedule/news_release/cpi.htm",
+  "fetchedVia": "https://api.bls.gov/publicAPI/v2/timeseries/data/ (POST, series CUUR0000SA0), https://www.bls.gov/bls/news-release/cpi.htm and the newest archived releases, https://www.bls.gov/schedule/news_release/cpi.htm",
   "verificationMethod": "The BLS Public Data API v2 (https://api.bls.gov/publicAPI/v2/timeseries/data/, series CUUR0000SA0, 2020–present with annual averages) gives every index level; the CPI release archive (https://www.bls.gov/bls/news-release/cpi.htm) gives each reference month's release day and archived release; that release's \"Not seasonally adjusted CPI measures\" sentence gives the 12-month change and must state the same index level as the API and the same change as the two published index values (rounded to one decimal); the next release day is read from the schedule (https://www.bls.gov/schedule/news_release/cpi.htm). Values are copied as published, never estimated.",
   "categories": {
     "cpi-u": {
@@ -92,7 +92,7 @@
           "period": "2026-09",
           "effectiveFrom": "2026-10-14",
           "source": "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
-          "quote": "\"The Consumer Price Index for All Urban Consumers (CPI-U) increased 3.7 percent over the last 12 months to an index level of 336.940 (1982-84=100).\" (September 2026 CPI release, 2026-10-14) — CUUR0000SA0 2026 M09 (September) 336.940; 2025 M09 (September) 324.800",
+          "quote": "\"The Consumer Price Index for All Urban Consumers (CPI-U) increased 3.7 percent over the last 12 months to an index level of 336.940 (1982-84=100).\" (September 2026 CPI release, 2026-10-14) — CUUR0000SA0 2026 M09 (September) 336.940; 2025 M09 (September) 324.800 No 12-month change is published for October 2026 (https://www.bls.gov/news.release/archives/cpi_11102026.htm: CUUR0000SA0 2026 M10 (October) 337.511; 2025 M10 not published (Data unavailable due to the 2025 lapse in appropriations), and the release states no 12-month change).",
           "previous": {
             "value": 3.4,
             "period": "2026-08",
@@ -104,15 +104,15 @@
         {
           "key": "index-level",
           "label": "CPI-U index level (all items, U.S. city average, not seasonally adjusted, 1982-84=100)",
-          "value": 336.94,
+          "value": 337.511,
           "unit": "index, 1982-84=100",
-          "period": "2026-09",
-          "effectiveFrom": "2026-10-14",
-          "quote": "CUUR0000SA0 2026 M09 (September) 336.940",
+          "period": "2026-10",
+          "effectiveFrom": "2026-11-10",
+          "quote": "CUUR0000SA0 2026 M10 (October) 337.511",
           "previous": {
-            "value": 334.98,
-            "period": "2026-08",
-            "effectiveFrom": "2026-09-11",
+            "value": 336.94,
+            "period": "2026-09",
+            "effectiveFrom": "2026-10-14",
             "source": "https://data.bls.gov/timeseries/CUUR0000SA0"
           }
         },

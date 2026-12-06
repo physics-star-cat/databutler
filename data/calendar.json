@@ -5,9 +5,9 @@
   2027,
   2028
  ],
- "verifiedDate": "2026-10-04",
- "nextScheduledRefresh": "2026-11-08",
- "fetched": "2026-10-04T10:15:13.761Z",
+ "verifiedDate": "2026-12-06",
+ "nextScheduledRefresh": "2027-01-10",
+ "fetched": "2026-12-06T21:24:33.002Z",
  "fetchedVia": "https://www.gov.uk/bank-holidays.json, https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/, https://calendrier.api.gouv.fr/jours-feries/<zone>/<year>.json — one request each",
  "licence": "Per source: gov.uk — Open Government Licence v3.0; OPM and the US Code — US Government works, public domain; calendrier.api.gouv.fr — Licence Ouverte 2.0; German statutes and ministry pages — official works (§ 5 UrhG); other statutes as recorded on each block.",
  "verificationMethod": "The three machine-readable sources were fetched on `fetched` (User-Agent \"databutler.dev data curation (+https://databutler.dev)\", 500 ms apart) and reshaped, not edited. Everything else comes from data/calendar/manual.json, where each entry names the official page it was read from on verifiedDate and quotes the sentence; rule-based dates (Easter-relative holidays, US statutory dates, DST transitions, tax-year periods) are computed by scripts/calendar.js from the quoted rule and asserted against dates official pages publish. Entries that could not be re-verified against an official page carry `nonOfficial: true` and say why.",

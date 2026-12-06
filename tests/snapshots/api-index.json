@@ -1,7 +1,7 @@
 {
   "attribution": "databutler.dev",
   "coverage": {
-    "calendar": "uk, us, de, fr holidays (748 entries), 9 tax-year countries, 6 DST countries, 2026/2027/2028, verified 2026-10-04",
+    "calendar": "uk, us, de, fr holidays (748 entries), 9 tax-year countries, 6 DST countries, 2026/2027/2028, verified 2026-12-06",
     "deRates": "Veranlagungszeitraum 2026, 10 categories, verified 2026-10-03; federal law only (no Kirchensteuer, Lohnsteuerklassen, Gewerbesteuer)",
     "exams": [
       "AQA GCSE Physics (8463)",
@@ -18,7 +18,7 @@
       "fed": "US Federal Reserve Federal funds target range: 3.75 / 4% from 2026-09-17, verified 2026-10-31, next decision 2026-12-09"
     },
     "rates": "tax year 2026-27",
-    "softwareEol": "nodejs, python, ubuntu, debian, android, ios, macos, windows, oracle-jdk, go, ruby, php, postgresql, react: 340 release cycles from endoflife.date (MIT), verified 2026-10-03",
+    "softwareEol": "nodejs, python, ubuntu, debian, android, ios, macos, windows, oracle-jdk, go, ruby, php, postgresql, react: 366 release cycles from endoflife.date (MIT), verified 2026-12-06",
     "tax": {
       "au": "AUD, tax year 2026-27 (live via lifebynumbers.net)",
       "br": "BRL, tax year 2026 (live via lifebynumbers.net)",
@@ -33,16 +33,16 @@
     },
     "ukExamDates": "results, timetable, deadlines, spec-changes for jcq, aqa, pearson, ocr, wjec-eduqas, sqa, ofqual, dfe; summer 2027 (final at all four boards), November 2026, summer 2026 as previous; verified 2026-10-04",
     "ukGovProcess": "16 services, verified 2026-10-04",
-    "ukInflation": "CPI 3.5% and CPIH 3.6% (12 months to 2026-09), CPI index 144.1; annual CPI rates 2021–2025; verified 2026-10-31",
+    "ukInflation": "CPI 3.6% and CPIH 3.7% (12 months to 2026-10), CPI index 144.9; annual CPI rates 2021–2025; verified 2026-12-06",
     "ukVehicleRules": "tax year 2026-27: 9 categories, verified 2026-10-04",
-    "usInflation": "CPI-U 3.7% over the 12 months to 2026-09 (index 336.94, released 2026-10-14); verified 2026-10-31; next release 2026-11-10",
+    "usInflation": "CPI-U 3.7% over the 12 months to 2026-09 (index 337.511, released 2026-10-14); verified 2026-12-06; next release 2026-12-10",
     "usRates": "tax year 2026, 9 categories, verified 2026-10-03; federal only",
     "vehicles": {
       "euSafetyGate": "stub",
       "frRecalls": "1663 RappelConso automobile fiches, verified 2026-10-02",
       "jpRecalls": "3283 MLIT filings + 39954 owner complaints across 313 models, verified 2026-10-24",
       "ukMot": "530 UK model generations (live proxy to whatbreaks.uk)",
-      "ukRecalls": "4876 DVSA safety recalls launched since 2016-01-01, verified 2026-10-03"
+      "ukRecalls": "4975 DVSA safety recalls launched since 2016-01-01, verified 2026-12-06"
     }
   },
   "description": "Verified reference data for AI agents. Every figure carries an official source URL and a verifiedDate — built for the questions agents misquote from memory. No auth, CORS-open. Country-prefixed: /api/uk/*; more countries later.",
@@ -57,7 +57,7 @@
       "example": "https://databutler.dev/.well-known/facts.json"
     },
     "GET /api/calendar": {
-      "description": "Calendar facts for 2026–2028, verified 2026-10-04: kind=holidays — public holidays by region for uk, us, de, fr from gov.uk, OPM, the German Länder and calendrier.api.gouv.fr; kind=tax-year — start/end and periods for uk, us, au, in, ca, de, fr, br, pl with the statute quoted; kind=dst — daylight-saving rule and switch dates for uk, de, fr, us, au, br. Empty query lists coverage; unknown country/region/year answers covered:false with nearest.",
+      "description": "Calendar facts for 2026–2028, verified 2026-12-06: kind=holidays — public holidays by region for uk, us, de, fr from gov.uk, OPM, the German Länder and calendrier.api.gouv.fr; kind=tax-year — start/end and periods for uk, us, au, in, ca, de, fr, br, pl with the statute quoted; kind=dst — daylight-saving rule and switch dates for uk, de, fr, us, au, br. Empty query lists coverage; unknown country/region/year answers covered:false with nearest.",
       "example": "https://databutler.dev/api/calendar?country=uk&kind=holidays&year=2027&region=scotland",
       "params": {
         "country": "one of uk, us, de, fr, au, in, ca, br, pl or a name",
@@ -128,7 +128,7 @@
       }
     },
     "GET /api/software-eol/status": {
-      "description": "Is this version still supported, and until when? nodejs, python, ubuntu, debian, android, ios, macos, windows, oracle-jdk, go, ruby, php, postgresql, react — a monthly snapshot of endoflife.date open data (MIT; 340 release cycles, verified 2026-10-03). A version resolves to its release cycle (\"18.19.0\" → 18, \"3.11.4\" → 3.11, \"22.04.3\" → 22.04, \"bookworm\" → 12); returns supported true|false as of today, eol date, days remaining or since, active/extended-support ends, LTS, latest release, the newest supported cycle, a plain-statement recommendation and the endoflife.date page as source.",
+      "description": "Is this version still supported, and until when? nodejs, python, ubuntu, debian, android, ios, macos, windows, oracle-jdk, go, ruby, php, postgresql, react — a monthly snapshot of endoflife.date open data (MIT; 366 release cycles, verified 2026-12-06). A version resolves to its release cycle (\"18.19.0\" → 18, \"3.11.4\" → 3.11, \"22.04.3\" → 22.04, \"bookworm\" → 12); returns supported true|false as of today, eol date, days remaining or since, active/extended-support ends, LTS, latest release, the newest supported cycle, a plain-statement recommendation and the endoflife.date page as source.",
       "example": "https://databutler.dev/api/software-eol/status?product=nodejs&version=18.19.0",
       "params": {
         "product": "one of nodejs, python, ubuntu, debian, android, ios, macos, windows, oracle-jdk, go, ruby, php, postgresql, react (aliases: node, java, jdk, postgres, golang, osx, win)",
@@ -156,7 +156,7 @@
       }
     },
     "GET /api/uk-inflation": {
-      "description": "UK consumer price inflation from the ONS (reference month 2026-09, released 2026-10-21, next release 2026-11-18), verified 2026-10-31.",
+      "description": "UK consumer price inflation from the ONS (reference month 2026-10, released 2026-11-18, next release 2026-12-16), verified 2026-12-06.",
       "example": "https://databutler.dev/api/uk-inflation?category=cpi",
       "params": {
         "category": "one of cpi, cpih (omit to list)"
@@ -219,7 +219,7 @@
       }
     },
     "GET /api/us/inflation": {
-      "description": "US inflation (BLS CPI-U, all items, U.S. city average, NSA), verified 2026-10-31: 3.7% over the 12 months to 2026-09 (index 336.94, released 2026-10-14); annual averages 2021–2025; next release 2026-11-10.",
+      "description": "US inflation (BLS CPI-U, all items, U.S. city average, NSA), verified 2026-12-06: 3.7% over the 12 months to 2026-09 (index 337.511, released 2026-10-14); annual averages 2021–2025; next release 2026-12-10.",
       "example": "https://databutler.dev/api/us/inflation?category=cpi-u",
       "params": {
         "category": "one of cpi-u (omit to list)"
@@ -276,7 +276,7 @@
       }
     },
     "GET /api/vehicles/uk/recalls": {
-      "description": "Official UK vehicle safety recalls (DVSA open data, OGL v3.0; 4876 recalls launched 2016-01-01 → 2027-02-03) for a make (+ model): recall number, launch date, concern, defect and remedy text, build-date range, vehicles affected, GOV.UK recall-checker link.",
+      "description": "Official UK vehicle safety recalls (DVSA open data, OGL v3.0; 4975 recalls launched 2016-01-01 → 2026-12-02) for a make (+ model): recall number, launch date, concern, defect and remedy text, build-date range, vehicles affected, GOV.UK recall-checker link.",
       "example": "https://databutler.dev/api/vehicles/uk/recalls?make=vauxhall&model=corsa",
       "params": {
         "make": "e.g. Vauxhall, Mercedes-Benz, VW",
