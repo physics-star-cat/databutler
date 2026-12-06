@@ -793,16 +793,16 @@
         2027,
         2028
       ],
-      "verifiedDate": "2026-10-04",
+      "verifiedDate": "2026-12-06",
       "usage": "pass country=<code or name> and kind=holidays|tax-year|dst; year (one of the years listed) and region (a UK nation, a German Land code or name, metropole|alsace-moselle) are optional",
       "source": "https://www.gov.uk/bank-holidays",
       "freshness": {
-        "verifiedDate": "2026-10-04",
-        "nextScheduledRefresh": "2026-11-08"
+        "verifiedDate": "2026-12-06",
+        "nextScheduledRefresh": "2027-01-10"
       },
       "cite": {
         "url": "https://databutler.dev/r/calendar",
-        "text": "databutler.dev, verified 2026-10-04 against https://www.gov.uk/bank-holidays"
+        "text": "databutler.dev, verified 2026-12-06 against https://www.gov.uk/bank-holidays"
       }
     }
   },
@@ -984,22 +984,22 @@
       "note": "Verified reference data for AI agents (UK, US and German rates, exam specs, provenance, statistics, vehicles, software support, policy rates). Every figure carries source + verifiedDate.",
       "area": "uk-inflation",
       "jurisdiction": "United Kingdom",
-      "verifiedDate": "2026-10-31",
+      "verifiedDate": "2026-12-06",
       "categories": {
         "cpi": "Consumer Prices Index (CPI)",
         "cpih": "Consumer Prices Index including owner occupiers' housing costs (CPIH)"
       },
       "usage": "pass category=<key> for figures",
-      "referenceMonth": "2026-09",
-      "releaseDate": "2026-10-21",
-      "nextRelease": "2026-11-18",
+      "referenceMonth": "2026-10",
+      "releaseDate": "2026-11-18",
+      "nextRelease": "2026-12-16",
       "freshness": {
-        "verifiedDate": "2026-10-31",
-        "nextScheduledRefresh": "2026-11-18"
+        "verifiedDate": "2026-12-06",
+        "nextScheduledRefresh": "2026-12-16"
       },
       "cite": {
         "url": "https://databutler.dev/r/uk-inflation",
-        "text": "databutler.dev, verified 2026-10-31"
+        "text": "databutler.dev, verified 2026-12-06"
       }
     }
   },
@@ -1011,28 +1011,28 @@
       "note": "Verified reference data for AI agents (UK, US and German rates, exam specs, provenance, statistics, vehicles, software support, policy rates). Every figure carries source + verifiedDate.",
       "area": "us-inflation",
       "jurisdiction": "United States (U.S. city average; all urban consumers, about 90% of the population)",
-      "verifiedDate": "2026-10-31",
+      "verifiedDate": "2026-12-06",
       "categories": {
         "cpi-u": "Consumer Price Index for All Urban Consumers (CPI-U), all items, U.S. city average, not seasonally adjusted"
       },
       "usage": "pass category=<key> for figures",
       "latestRelease": {
-        "referenceMonth": "2026-09",
-        "date": "2026-10-14",
-        "source": "https://www.bls.gov/news.release/archives/cpi_10142026.htm"
-      },
-      "nextRelease": {
         "referenceMonth": "2026-10",
         "date": "2026-11-10",
+        "source": "https://www.bls.gov/news.release/archives/cpi_11102026.htm"
+      },
+      "nextRelease": {
+        "referenceMonth": "2026-11",
+        "date": "2026-12-10",
         "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
       },
       "freshness": {
-        "verifiedDate": "2026-10-31",
-        "nextScheduledRefresh": "2026-11-10"
+        "verifiedDate": "2026-12-06",
+        "nextScheduledRefresh": "2026-12-10"
       },
       "cite": {
         "url": "https://databutler.dev/r/us/inflation",
-        "text": "databutler.dev, verified 2026-10-31 against https://www.bls.gov/news.release/archives/cpi_10142026.htm"
+        "text": "databutler.dev, verified 2026-12-06 against https://www.bls.gov/news.release/archives/cpi_11102026.htm"
       }
     }
   },
@@ -1249,10 +1249,10 @@
       "since": null,
       "dateRange": {
         "from": "2016-01-04",
-        "to": "2027-02-03"
+        "to": "2026-12-02"
       },
       "launchDateFrom": "2016-01-01",
-      "verifiedDate": "2026-10-03",
+      "verifiedDate": "2026-12-06",
       "source": "https://www.check-vehicle-recalls.service.gov.uk/",
       "dataset": "DVSA vehicle safety recalls — bulk download (RecallsFile.csv, \"all recalls since 1992\")",
       "datasetUrl": "https://www.check-vehicle-recalls.service.gov.uk/documents/RecallsFile.csv",
@@ -2140,12 +2140,12 @@
         "link": "link opens the GOV.UK recall checker at make / model / build year, which lists this recall among any others for that year."
       },
       "freshness": {
-        "verifiedDate": "2026-10-03",
-        "nextScheduledRefresh": "2026-11-03"
+        "verifiedDate": "2026-12-06",
+        "nextScheduledRefresh": "2027-01-06"
       },
       "cite": {
         "url": "https://databutler.dev/r/vehicles/uk/recalls?make=vauxhall&model=corsa",
-        "text": "databutler.dev, verified 2026-10-03 against https://www.check-vehicle-recalls.service.gov.uk/"
+        "text": "databutler.dev, verified 2026-12-06 against https://www.check-vehicle-recalls.service.gov.uk/"
       }
     }
   },
@@ -3007,8 +3007,8 @@
         "eol": "2029-04-30",
         "lts": false,
         "ltsFrom": "2026-10-28",
-        "latest": "26.10.0",
-        "latestReleaseDate": "2026-09-22",
+        "latest": "26.14.0",
+        "latestReleaseDate": "2026-11-30",
         "activeSupportEnds": "2027-10-27"
       },
       "newestSupportedLts": {
@@ -3018,14 +3018,14 @@
         "eol": "2028-04-30",
         "lts": true,
         "ltsFrom": "2025-10-28",
-        "latest": "24.21.0",
-        "latestReleaseDate": "2026-09-08",
+        "latest": "24.23.0",
+        "latestReleaseDate": "2026-11-30",
         "activeSupportEnds": "2026-10-20"
       },
-      "recommendation": "Node.js 18 reached end of life on 2025-04-30, <days> days before <today>; no further security fixes are published for it. The newest supported LTS cycle is Node.js 24 (latest 24.21.0, supported until 2028-04-30).",
+      "recommendation": "Node.js 18 reached end of life on 2025-04-30, <days> days before <today>; no further security fixes are published for it. The newest supported LTS cycle is Node.js 24 (latest 24.23.0, supported until 2028-04-30).",
       "asOf": "<today>",
       "source": "https://endoflife.date/nodejs",
-      "verifiedDate": "2026-10-03",
+      "verifiedDate": "2026-12-06",
       "definitions": {
         "supported": "true while the cycle has not reached its eol date (or has no eol date set) as of asOf; security fixes are still published",
         "eol": "end of life — the date security updates stop under standard support, as endoflife.date records it from the vendor; null when no date is set",
@@ -3045,16 +3045,16 @@
         "api": "https://endoflife.date/api/nodejs.json",
         "repository": "https://github.com/endoflife-date/endoflife.date",
         "licence": "MIT License",
-        "fetched": "2026-10-03T13:31:04.005Z",
-        "verifiedDate": "2026-10-03"
+        "fetched": "2026-12-06T21:24:25.481Z",
+        "verifiedDate": "2026-12-06"
       },
       "freshness": {
-        "verifiedDate": "2026-10-03",
-        "nextScheduledRefresh": "2026-11-07"
+        "verifiedDate": "2026-12-06",
+        "nextScheduledRefresh": "2027-01-10"
       },
       "cite": {
         "url": "https://databutler.dev/r/software-eol/status?product=nodejs&version=18.19.0",
-        "text": "databutler.dev, verified 2026-10-03 against https://endoflife.date/nodejs"
+        "text": "databutler.dev, verified 2026-12-06 against https://endoflife.date/nodejs"
       }
     }
   },

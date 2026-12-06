@@ -155,8 +155,11 @@ test('live data: the dataset entries match what the data files say', () => {
   const EOL = require('../data/software-eol.json');
   for (const p of Object.values(EOL.products)) {
     const e = CHANGELOG.find((x) => x.key === `${p.id}/dataset`);
-    assert.equal(e.source, p.page); assert.equal(e.effectiveFrom, EOL.verifiedDate);
-    assert.match(e.note, new RegExp(`${p.cycleCount} release cycles`));
+    assert.equal(e.source, p.page);
+    // As with the recalls above: the dataset entry describes the first derivation (2026-10-03). After a refresh
+    // scripts/software-eol.js appends per-cycle entries instead, so the count in the note is the count on that day.
+    if (e.effectiveFrom === EOL.verifiedDate) assert.match(e.note, new RegExp(`${p.cycleCount} release cycles`));
+    else { assert.ok(e.effectiveFrom < EOL.verifiedDate, `${p.id}: first derivation precedes the refresh`); assert.match(e.note, /\d+ release cycles/); }
   }
 });
 
