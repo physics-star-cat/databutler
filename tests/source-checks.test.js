@@ -115,7 +115,10 @@ test('expectedChangesPassed: every record past nextExpectedChange and verified b
   }
   const sorted = [...list].sort((x, y) => x.nextExpectedChange.localeCompare(y.nextExpectedChange) || x.key.localeCompare(y.key));
   assert.deepEqual(list, sorted);
-  assert.deepEqual(F.expectedChangesPassed(day, { area: 'policy-rates' }).map((p) => p.key), ['uk/bank-rate']);
+  // Banks can share a decision day (BoE and ECB both decide on 2026-12-17), so the expected list is derived, not pinned.
+  const due = list.filter((p) => p.area === 'policy-rates').map((p) => p.key).sort();
+  assert.ok(due.includes('uk/bank-rate'));
+  assert.deepEqual(F.expectedChangesPassed(day, { area: 'policy-rates' }).map((p) => p.key).sort(), due);
   assert.deepEqual(F.expectedChangesPassed(new Date(`${boe.verifiedDate}T12:00:00Z`), { area: 'policy-rates' }), []);
 });
 

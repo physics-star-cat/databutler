@@ -68,12 +68,12 @@ test('data: three banks, every figure with an official source, decision page and
   }
   assert.ok(figure('fed', 'target-range-lower') < figure('fed', 'target-range-upper'));
   assert.ok(figure('ecb', 'deposit-facility') < figure('ecb', 'main-refinancing') && figure('ecb', 'main-refinancing') < figure('ecb', 'marginal-lending'), 'ECB corridor');
-  // The levels read from the banks' pages, last on 2026-10-31 (docs/CURATION.md verification log) — update with the data file.
-  assert.equal(figure('boe', 'bank-rate'), 3.75);
-  assert.deepEqual([figure('fed', 'target-range-lower'), figure('fed', 'target-range-upper')], [3.75, 4.0]);
+  // The levels read from the banks' pages, last on 2026-12-12 (docs/CURATION.md verification log) — update with the data file.
+  assert.equal(figure('boe', 'bank-rate'), 4.0);
+  assert.deepEqual([figure('fed', 'target-range-lower'), figure('fed', 'target-range-upper')], [4.0, 4.25]);
   assert.deepEqual(['deposit-facility', 'main-refinancing', 'marginal-lending'].map((k) => figure('ecb', k)), [2.5, 2.65, 2.9]);
-  assert.equal(POLICY.banks.boe.effectiveFrom, '2025-12-18'); assert.equal(POLICY.banks.boe.nextDecision, '2026-11-05');
-  assert.equal(POLICY.banks.fed.effectiveFrom, '2026-09-17'); assert.equal(POLICY.banks.fed.decisionDate, '2026-09-16');
+  assert.equal(POLICY.banks.boe.effectiveFrom, '2026-11-05'); assert.equal(POLICY.banks.boe.nextDecision, '2026-12-17');
+  assert.equal(POLICY.banks.fed.effectiveFrom, '2026-12-10'); assert.equal(POLICY.banks.fed.decisionDate, '2026-12-09');
   assert.equal(POLICY.banks.ecb.effectiveFrom, '2026-09-16'); assert.equal(POLICY.banks.ecb.decisionDate, '2026-09-10');
 });
 
@@ -226,7 +226,7 @@ test('/r/policy-rates citation page renders the figures with the bank\'s source 
   assert.equal(res.headers['X-Robots-Tag'], 'noindex');
   const html = String(res.raw);
   assert.match(html, /https:\/\/www\.federalreserve\.gov\/monetarypolicy\/openmarket\.htm/);
-  assert.match(html, /monetary20260916a\.htm/);
+  assert.match(html, /monetary20261209a\.htm/);
   assert.match(html, /target-range-upper/);
   assert.match(html, new RegExp(`verified ${POLICY.verifiedDate}`));
   assert.match(html, /href="\/api\/policy-rates\?bank=fed"/);
@@ -267,9 +267,14 @@ test('freshness: fresh until verifiedDate + 45 days, due for the 14-day window, 
 
 const POLICY_ENTRY_KEYS = ['area', 'key', 'label', 'from', 'to', 'unit', 'bank', 'bankName', 'decisionDate', 'effectiveFrom', 'source', 'verifiedDate', 'note'];
 
-test('changelog: policy-rates is an area; six initial entries record each bank\'s last change, previous → current, from the decision page', () => {
+test('changelog: policy-rates is an area; each figure\'s newest entry records the bank\'s last change, previous → current, from the decision page', () => {
   assert.ok(CHANGELOG_AREAS.includes('policy-rates'));
-  const entries = CHANGELOG.filter((e) => e.area === 'policy-rates');
+  const all = CHANGELOG.filter((e) => e.area === 'policy-rates');
+  // Six entries from the first run (2026-10-03), then one per figure that moved: BoE 2026-11-05, Fed 2026-12-10.
+  const newest = new Map();
+  for (const e of all) { const cur = newest.get(e.key); if (!cur || e.effectiveFrom > cur.effectiveFrom) newest.set(e.key, e); }
+  for (const e of all) assert.deepEqual(Object.keys(e), POLICY_ENTRY_KEYS, e.key);
+  const entries = [...newest.values()];
   assert.deepEqual(entries.map((e) => e.key).sort(), ['boe/bank-rate', 'ecb/deposit-facility', 'ecb/main-refinancing', 'ecb/marginal-lending', 'fed/target-range-lower', 'fed/target-range-upper']);
   for (const e of entries) {
     assert.deepEqual(Object.keys(e), POLICY_ENTRY_KEYS, e.key);
@@ -288,10 +293,13 @@ test('changelog: policy-rates is an area; six initial entries record each bank\'
     assert.match(e.note, /(MPC|FOMC|Governing Council)/, e.key);
     assert.match(e.note, /\b20\d\d\b/, e.key);
   }
-  assert.equal(new Set(entries.map(entryId)).size, 6);
-  assert.equal(changesSince({ since: '2026-09-01', area: 'policy-rates' }).count, 6);
-  assert.equal(changesSince({ since: '2026-10-03', area: 'policy-rates' }).count, 0, 'verified on 2026-10-03, so not "after" it');
-  assert.deepEqual(listEntries({ area: 'policy-rates' }).map((e) => e.key), entries.map((e) => e.key).sort(), 'same day: sorted by key');
+  assert.equal(new Set(all.map(entryId)).size, all.length);
+  assert.equal(changesSince({ since: '2026-09-01', area: 'policy-rates' }).count, all.length);
+  const first = all.filter((e) => e.verifiedDate === '2026-10-03');
+  assert.equal(first.length, 6);
+  assert.equal(changesSince({ since: '2026-10-03', area: 'policy-rates' }).count, all.length - 6, 'the first six were verified on 2026-10-03, so not "after" it');
+  assert.deepEqual(listEntries({ area: 'policy-rates' }).filter((e) => e.verifiedDate === '2026-10-03').map((e) => e.key), first.map((e) => e.key).sort(), 'same day: sorted by key');
+  assert.deepEqual(listEntries({ area: 'policy-rates' }).map((e) => e.verifiedDate), all.map((e) => e.verifiedDate).sort().reverse(), 'newest verification first');
   assert.match(changesSince({ since: '2026-01-01', area: 'policy rates' }).nearest[0], /policy-rates/);
 });
 
@@ -300,24 +308,24 @@ test('diffPolicyRates: first run uses each bank\'s previous block; later runs re
   assert.equal(first.length, 6);
   for (const e of first) { assert.deepEqual(Object.keys(e), POLICY_ENTRY_KEYS); assert.equal(e.note, ''); }
   assert.deepEqual(first.find((e) => e.key === 'boe/bank-rate'), {
-    area: 'policy-rates', key: 'boe/bank-rate', label: 'Bank of England: Bank Rate', from: 4, to: 3.75, unit: '%', bank: 'boe', bankName: 'Bank of England',
-    decisionDate: '2025-12-18', effectiveFrom: '2025-12-18', source: POLICY.banks.boe.decisionSource, verifiedDate: POLICY.banks.boe.verifiedDate, note: '',
+    area: 'policy-rates', key: 'boe/bank-rate', label: 'Bank of England: Bank Rate', from: 3.75, to: 4, unit: '%', bank: 'boe', bankName: 'Bank of England',
+    decisionDate: '2026-11-05', effectiveFrom: '2026-11-05', source: POLICY.banks.boe.decisionSource, verifiedDate: POLICY.banks.boe.verifiedDate, note: '',
   });
   assert.deepEqual(diffPolicyRates(POLICY, POLICY), [], 'nothing moved');
-  // a BoE cut: only the Bank Rate entry, from the committed value
+  // a hypothetical BoE cut: only the Bank Rate entry, from the committed value
   const next = JSON.parse(JSON.stringify(POLICY));
-  next.banks.boe.figures[0].value = 3.5; next.banks.boe.previous = { figures: [{ key: 'bank-rate', label: 'Bank Rate', value: 3.75, unit: '%' }], effectiveFrom: '2025-12-18' };
-  next.banks.boe.effectiveFrom = '2026-11-05'; next.banks.boe.decisionDate = '2026-11-05'; next.banks.boe.decisionSource = 'https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026';
-  next.banks.boe.verifiedDate = '2026-11-05'; next.verifiedDate = '2026-11-05';
+  next.banks.boe.figures[0].value = 3.75; next.banks.boe.previous = { figures: [{ key: 'bank-rate', label: 'Bank Rate', value: 4, unit: '%' }], effectiveFrom: '2026-11-05' };
+  next.banks.boe.effectiveFrom = '2027-02-04'; next.banks.boe.decisionDate = '2027-02-04'; next.banks.boe.decisionSource = 'https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2027/february-2027';
+  next.banks.boe.verifiedDate = '2027-02-04'; next.verifiedDate = '2027-02-04';
   const cut = diffPolicyRates(POLICY, next);
-  assert.deepEqual(cut.map((e) => [e.key, e.from, e.to, e.effectiveFrom, e.source, e.verifiedDate]), [['boe/bank-rate', 3.75, 3.5, '2026-11-05', next.banks.boe.decisionSource, '2026-11-05']]);
+  assert.deepEqual(cut.map((e) => [e.key, e.from, e.to, e.effectiveFrom, e.source, e.verifiedDate]), [['boe/bank-rate', 4, 3.75, '2027-02-04', next.banks.boe.decisionSource, '2027-02-04']]);
   // a removed figure and a removed bank are recorded as to: null; a new bank uses its previous block
   const smaller = JSON.parse(JSON.stringify(POLICY));
   smaller.banks.ecb.figures = smaller.banks.ecb.figures.slice(0, 1);
   delete smaller.banks.fed;
   smaller.banks.boj = { name: 'Bank of Japan', figures: [{ key: 'policy-rate', label: 'Policy rate', value: 1, unit: '%' }], previous: { figures: [{ key: 'policy-rate', label: 'Policy rate', value: 0.75, unit: '%' }], effectiveFrom: '2026-01-01' }, effectiveFrom: '2026-07-01', decisionDate: '2026-06-30', source: 'https://www.boj.or.jp/', verifiedDate: '2026-10-03' };
   const d = diffPolicyRates(POLICY, smaller);
-  assert.deepEqual(d.map((e) => [e.key, e.from, e.to]).sort(), [['boj/policy-rate', 0.75, 1], ['ecb/main-refinancing', 2.65, null], ['ecb/marginal-lending', 2.9, null], ['fed/target-range-lower', 3.75, null], ['fed/target-range-upper', 4, null]]);
+  assert.deepEqual(d.map((e) => [e.key, e.from, e.to]).sort(), [['boj/policy-rate', 0.75, 1], ['ecb/main-refinancing', 2.65, null], ['ecb/marginal-lending', 2.9, null], ['fed/target-range-lower', 4, null], ['fed/target-range-upper', 4.25, null]]);
   assert.equal(d.find((e) => e.key === 'boj/policy-rate').source, 'https://www.boj.or.jp/', 'decisionSource falls back to source');
 });
 
@@ -347,7 +355,7 @@ test('discoverability: /api index, llms.txt, README, CURATION, sitemap and index
   assert.ok(api.body.endpoints['POST /api/mcp/policy-rates']);
   assert.match(api.body.endpoints['GET /api/changes'].params.area, /policy-rates/);
   assert.deepEqual(Object.keys(api.body.coverage.policyRates), BANKS);
-  assert.match(api.body.coverage.policyRates.boe, /3\.75% from 2025-12-18/);
+  assert.match(api.body.coverage.policyRates.boe, /4% from 2026-11-05/);
   const llms = read('public/llms.txt');
   assert.match(llms, /https:\/\/databutler\.dev\/api\/policy-rates\?bank=boe/);
   // /api/mcp/policy-rates answers 403 at the Vercel firewall since 2026-10-31: llms.txt sends agents to the front door's call

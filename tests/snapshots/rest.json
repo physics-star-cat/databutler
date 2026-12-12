@@ -3074,44 +3074,44 @@
         {
           "key": "bank-rate",
           "label": "Bank Rate",
-          "value": 3.75,
+          "value": 4,
           "unit": "%"
         }
       ],
-      "effectiveFrom": "2025-12-18",
-      "decisionDate": "2025-12-18",
-      "decisionMeeting": "MPC meeting ending 17 December 2025, decision published 18 December 2025 — Bank Rate reduced by 0.25 percentage points to 3.75% (vote 5–4)",
+      "effectiveFrom": "2026-11-05",
+      "decisionDate": "2026-11-05",
+      "decisionMeeting": "MPC meeting ending 4 November 2026, decision published 5 November 2026 — Bank Rate increased by 0.25 percentage points to 4% (vote 8–1)",
       "previous": {
         "figures": [
           {
             "key": "bank-rate",
             "label": "Bank Rate",
-            "value": 4,
+            "value": 3.75,
             "unit": "%"
           }
         ],
-        "effectiveFrom": "2025-08-07"
+        "effectiveFrom": "2025-12-18"
       },
       "latestDecision": {
-        "date": "2026-09-17",
-        "outcome": "held at 3.75%",
-        "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026"
+        "date": "2026-11-05",
+        "outcome": "raised to 4%",
+        "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026"
       },
-      "nextDecision": "2026-11-05",
+      "nextDecision": "2026-12-17",
       "decisionsPerYear": 8,
       "source": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate",
-      "decisionSource": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2025/december-2025",
+      "decisionSource": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
       "historySource": "https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp",
-      "verifiedDate": "2026-10-31",
+      "verifiedDate": "2026-12-12",
       "notes": "Bank Rate takes effect on the day the decision is published. The Bank Rate page also shows the current CPI inflation rate, which updates monthly, so a change on that page is not necessarily a Bank Rate change — the history table in historySource is the check.",
       "unit": "% per annum",
       "freshness": {
-        "verifiedDate": "2026-10-31",
-        "nextScheduledRefresh": "2026-12-15"
+        "verifiedDate": "2026-12-12",
+        "nextScheduledRefresh": "2027-01-26"
       },
       "cite": {
         "url": "https://databutler.dev/r/policy-rates?bank=boe",
-        "text": "databutler.dev, verified 2026-10-31 against https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate"
+        "text": "databutler.dev, verified 2026-12-12 against https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate"
       }
     }
   },
@@ -3142,12 +3142,12 @@
         "commercial lending, mortgage or savings rates"
       ],
       "freshness": {
-        "verifiedDate": "2026-10-31",
-        "nextScheduledRefresh": "2026-12-15"
+        "verifiedDate": "2026-12-12",
+        "nextScheduledRefresh": "2027-01-26"
       },
       "cite": {
         "url": "https://databutler.dev/r/policy-rates?bank=boj",
-        "text": "databutler.dev, verified 2026-10-31"
+        "text": "databutler.dev, verified 2026-12-12"
       }
     }
   },

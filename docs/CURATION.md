@@ -233,6 +233,13 @@ re-verified within 45 days of `verifiedDate` and after every decision.
 Re-verified 2026-10-31 (holds, no figure moved, no changelog entry):
 - Fed: statement of 28 October 2026 "maintain the target range for the federal funds rate at 3-3/4 to 4 percent" (10–2); open-market table still 3.75-4.00 from 17 September; next meeting 8–9 December 2026.
 - ECB: press release of 29 October 2026 (`ecb.mp261029~9a493adf17`) "will remain unchanged at 2.50%, 2.65% and 2.90%"; key-rates table still 16 September; next meeting 16–17 December 2026.
+
+Re-verified 2026-12-12 (two moves, three changelog entries; six weeks late: the BoE record served 3.75% from 5 November until this refresh, flagged `stale` / `expected-change-passed` throughout):
+- Bank of England: Bank Rate page "Current Bank Rate 4%", "Next due: 17 December 2026"; history table "05 Nov 26 → 4.00, 18 Dec 25 → 3.75". Decision page `…/monetary-policy-summary-and-minutes/2026/november-2026`, published 5 November 2026: "At its meeting ending on 4 November 2026, the Monetary Policy Committee (MPC) voted by a majority of 8–1 to increase Bank Rate by 0.25 percentage points, to 4%."
+- Fed: open-market table 2026 "December 10 | +25 | 4.00-4.25", "September 17 | +25 | 3.75-4.00". Statement of 9 December 2026 (`monetary20261209a.htm`, 12–0): "raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent"; implementation note (`…a1.htm`): "Effective December 10, 2026 … target range of 4 to 4-1/4 percent". Calendar: next meeting 26–27 January 2027.
+- ECB (hold, no entry): key-rates table still 16 September 2.50 / 2.65 / 2.90; the 2026 decisions list ends at 29 October; calendar shows the next monetary policy meeting on 16–17 December 2026.
+- `tests/policy-rates.test.js` had only ever seen the first-run changelog; it now accepts later entries per figure. `tests/source-checks.test.js` no longer assumes the BoE decides alone on its day (BoE and ECB both decide on 17 December 2026).
+- Run `node scripts/changelog.js --only policy-rates`, not the bare command: the bare run re-hashes every area's watched sources and resets the Monday watcher's baseline for all of them.
 - BoE: Bank Rate page "Current Bank Rate 3.75%", "Next due: 5 November 2026".
 
 ## Expansion queue (exams)

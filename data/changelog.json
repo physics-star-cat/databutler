@@ -6080,5 +6080,50 @@
     "verifiedDate": "2026-12-06",
     "note": "CPI-U index level, October 2026: 337.511 (September 2026: 336.94) index, 1982-84=100; BLS CPI release 2026-11-10 — CUUR0000SA0 2026 M10 (October) 337.511",
     "period": "2026-10"
+  },
+  {
+    "area": "policy-rates",
+    "key": "boe/bank-rate",
+    "label": "Bank of England: Bank Rate",
+    "from": 3.75,
+    "to": 4,
+    "unit": "%",
+    "bank": "boe",
+    "bankName": "Bank of England",
+    "decisionDate": "2026-11-05",
+    "effectiveFrom": "2026-11-05",
+    "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
+    "verifiedDate": "2026-12-12",
+    "note": "MPC meeting ending 4 November 2026 (decision published 5 November 2026): Bank Rate increased by 0.25 percentage points from 3.75% to 4%, vote 8–1. The previous level had applied since 18 December 2025. Next decision due 17 December 2026. Verified 2026-12-12 against the Bank Rate page and the Bank Rate history table."
+  },
+  {
+    "area": "policy-rates",
+    "key": "fed/target-range-lower",
+    "label": "US Federal Reserve: Federal funds target range — lower bound",
+    "from": 3.75,
+    "to": 4,
+    "unit": "%",
+    "bank": "fed",
+    "bankName": "US Federal Reserve",
+    "decisionDate": "2026-12-09",
+    "effectiveFrom": "2026-12-10",
+    "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "verifiedDate": "2026-12-12",
+    "note": "FOMC meeting of 8–9 December 2026 (statement 9 December 2026, vote 12–0): target range for the federal funds rate raised by 1/4 percentage point from 3.75–4.00% to 4.00–4.25% (lower bound), effective 10 December 2026 per the implementation note. The previous range had applied since 17 September 2026. Next meeting 26–27 January 2027."
+  },
+  {
+    "area": "policy-rates",
+    "key": "fed/target-range-upper",
+    "label": "US Federal Reserve: Federal funds target range — upper bound",
+    "from": 4,
+    "to": 4.25,
+    "unit": "%",
+    "bank": "fed",
+    "bankName": "US Federal Reserve",
+    "decisionDate": "2026-12-09",
+    "effectiveFrom": "2026-12-10",
+    "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+    "verifiedDate": "2026-12-12",
+    "note": "FOMC meeting of 8–9 December 2026 (statement 9 December 2026, vote 12–0): target range for the federal funds rate raised by 1/4 percentage point from 3.75–4.00% to 4.00–4.25% (upper bound), effective 10 December 2026 per the implementation note. The previous range had applied since 17 September 2026. Next meeting 26–27 January 2027."
   }
 ]
