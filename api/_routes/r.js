@@ -15,6 +15,7 @@ const { whatChangedSince, coverage, catalogue } = require('../_hub');
 const { trackEvent } = require('../_track');
 const { citeRoutes } = require('../_areas');
 const { qs } = require('../_area_kit');
+const { plainText, longDate } = require('../_freshness_tag');
 
 const ROUTES = {};
 for (const [p, c] of Object.entries(citeRoutes())) {
@@ -43,9 +44,9 @@ function collectUrls(obj, out = new Set()) {
   return out;
 }
 
-function page(title, body) {
+function page(title, body, head = '') {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>${esc(title)} — Data Butler</title>
+<meta name="robots" content="noindex">${head}<title>${esc(title)} — Data Butler</title>
 <style>body{background:#0d1117;color:#e6edf3;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-width:820px;margin:6vh auto;padding:0 20px;line-height:1.6}
 a{color:#7ee787}pre{background:#161b22;padding:12px;border-radius:6px;overflow:auto;font-size:.85rem}.quiet{color:#8b949e;font-size:.9rem}code{background:#161b22;padding:2px 6px;border-radius:4px}</style></head>
 <body><h1>🤵 ${esc(title)}</h1>${body}
@@ -81,16 +82,23 @@ module.exports = async (req, res) => {
   const urls = [...collectUrls(answer)];
   const source = findSource(answer);
   const when = freshness ? (freshness.staleness === 'live' ? `computed live ${freshness.verifiedDate}` : `verified ${freshness.verifiedDate} (${freshness.staleness}; next scheduled refresh ${freshness.nextScheduledRefresh})`) : '';
+  // freshness/0.1 (docs/FRESHNESS_TAG.md): the plain-text line as visible text, the compact tag in <meta name="freshness">.
+  const tag = freshness && typeof freshness.tag === 'string' && freshness.score !== undefined ? freshness : null;
+  const fresh = tag && !tag.verified ? `<p>Freshness <code>${escText(tag.tag)}</code></p>` : tag
+    ? `<p>Freshness ${escText(tag.score === null ? 'unverified' : tag.score)}${tag.band ? ` (${escText(tag.band)})` : ''}: ${escText(plainText(tag))}.${tag.until ? ` Best before ${escText(longDate(tag.until))}.` : ''} <code>${escText(tag.tag)}</code></p>`
+    : '';
   const body = `
 <p class="quiet">Query: <code>${escText(JSON.stringify(args))}</code></p>
 <h2>Answer</h2><pre>${escText(JSON.stringify(answer, null, 2))}</pre>
 <h2>Provenance</h2>
 <p>${esc(when)}${source ? ` against <a href="${esc(source)}" rel="nofollow">${esc(source)}</a>` : ''}.</p>
+${fresh}
 ${urls.length ? `<ul>${urls.map((u) => `<li><a href="${esc(u)}" rel="nofollow">${esc(u)}</a></li>`).join('')}</ul>` : ''}
 <h2>Verify it yourself</h2>
 <p>Open the source link above; the figures should match what is shown here. Machine-readable version: <a href="${esc(route.rest(q))}">${esc(route.rest(q))}</a>.</p>
 ${cite ? `<p class="quiet">Cite as: ${esc(cite.text)} — <a href="${esc(cite.url)}">${esc(cite.url)}</a></p>` : ''}`;
-  html(res, 200, page(`Citation: ${key}`, body), { noStore: answer.covered === false });
+  const head = tag ? `<meta name="freshness" content="${esc(tag.tag)}">` : '';
+  html(res, 200, page(`Citation: ${key}`, body, head), { noStore: answer.covered === false });
 };
 
 module.exports.ROUTES = ROUTES;

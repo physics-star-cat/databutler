@@ -10,6 +10,7 @@ const JP = require('../data/vehicles/jp-recalls.json');
 const UK = require('../data/vehicles/uk-recalls.json');
 const { norm, brandSlug, modelPortion, hasWord, ukMakeSlug } = require('./_vehicles_text');
 const { nearest } = require('./_text');
+const { tagOf } = require('./_freshness_tag');
 
 const MAX_RESULTS = 50;
 
@@ -41,6 +42,23 @@ const UK_ATTRIBUTION = {
     'Contains public sector information licensed under the Open Government Licence v3.0 — DVSA safety recall notices ' +
     'as published (texts unedited); a citation, not an endorsement by DVSA or any manufacturer. Recall counts are not a ' +
     'reliability measure (sales volume, multi-model campaigns).',
+};
+
+/* ---------------- Freshness Tag ---------------- */
+
+/**
+ * freshness/0.1 (docs/FRESHNESS_TAG.md) for a whole recall dataset: verifiedDate is the day the file was fetched from
+ * the official source, and nextScheduledRefresh stands in as nextExpectedChange — the day this copy is due a re-fetch.
+ * The sources publish continuously, so the score says "re-fetched on schedule" (100) or "not since" (0); dates only.
+ */
+function datasetFreshness(D, now = new Date()) {
+  return tagOf({ verifiedDate: D.verifiedDate, changeCadence: 'continuous', nextExpectedChange: D.nextScheduledRefresh || null }, { now });
+}
+
+/** Adds the dataset's tag to an answer, in the body (not _meta). Input errors and coverage misses stay untagged. */
+const tagged = (D, fn) => (args, now = new Date()) => {
+  const out = fn(args);
+  return out && out.covered !== false ? { ...out, freshness: datasetFreshness(D, now) } : out;
 };
 
 /* ---------------- FR helpers ---------------- */
@@ -422,7 +440,13 @@ function vehiclesCoverage() {
 }
 
 module.exports = {
-  frRecallsForModel, frRecallsSearch, ukRecallsForModel, ukRecallsSearch, jpRecallsForModel, jpComplaintsSummary,
+  frRecallsForModel: tagged(FR, frRecallsForModel),
+  frRecallsSearch: tagged(FR, frRecallsSearch),
+  ukRecallsForModel: tagged(UK, ukRecallsForModel),
+  ukRecallsSearch: tagged(UK, ukRecallsSearch),
+  jpRecallsForModel: tagged(JP, jpRecallsForModel),
+  jpComplaintsSummary: tagged(JP, jpComplaintsSummary),
+  datasetFreshness,
   euSafetyGateStub, vehiclesCoverage,
   FR, JP, UK, EU_SAFETY_GATE_URL, MAX_RESULTS,
 };

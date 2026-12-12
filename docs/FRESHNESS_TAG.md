@@ -50,3 +50,13 @@ aggregate of its inputs. An agent passing an answer on may lower a score, never 
 - Answer tag: `FRESH: 23.3–100 n3 until 2026-12-16`.
 - Page: the plain-text line as visible text ("checked 12 Dec 2026; may change on 17 Dec 2026"), plus
   `<meta name="freshness" content="FRESH: …">` and schema.org `dateModified` = `verified`.
+
+## Where Data Butler serves it
+
+- Verified Facts (`get_fact`, `/f`, `/facts/<key>`): per fact, from the fact's own `verifiedDate` and `nextExpectedChange`.
+- Vehicle recalls (UK DVSA, French RappelConso, Japanese MLIT; MCP and `/api/vehicles/...` REST): per answer, from the
+  dataset file's `verifiedDate` (the day it was fetched from the official source) with `nextScheduledRefresh` as `next`,
+  cadence `continuous`. 100 until the scheduled re-fetch, 0 once it has passed without one. Coverage misses carry none.
+- Over MCP and REST the response envelope merges its dataset block (`verifiedDate`, `nextScheduledRefresh`,
+  `staleness`) and the tag into the one `freshness` object; `cite.text` ends with the compact tag; `/r/` citation pages
+  show the plain-text line and `<meta name="freshness">`.

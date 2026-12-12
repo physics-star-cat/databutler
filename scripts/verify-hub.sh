@@ -48,7 +48,7 @@ check call-stats "$(inner "$(tool call '{"tool":"distribution","arguments":{"dis
 check call-fr-recalls "$(inner "$(tool call '{"tool":"fr_recalls_for_model","arguments":{"brand":"peugeot","model":"208"}}')")" \
   "d['count']>0 and d['recalls'][0]['link'].startswith('https://rappel.conso.gouv.fr/') and d['freshness']['verifiedDate']"
 check call-uk-recalls "$(inner "$(tool call '{"tool":"uk_recalls_for_model","arguments":{"make":"Vauxhall","model":"Corsa"}}')")" \
-  "d['count']>0 and d['recalls'][0]['link'].startswith('https://www.check-vehicle-recalls.service.gov.uk/') and d['freshness']['verifiedDate']"
+  "d['count']>0 and d['recalls'][0]['link'].startswith('https://www.check-vehicle-recalls.service.gov.uk/') and d['freshness']['verifiedDate'] and d['freshness']['tag'].startswith('FRESH: ')"
 check rest-uk-recalls-search "$(curl -sS "$BASE/api/vehicles/uk/recalls-search?text=airbag&since=2025-01-01")" "'freshness' in d and d['cite']['url'].startswith('https://databutler.dev/r/vehicles/uk/recalls-search?')"
 check call-jp-recalls "$(inner "$(tool call '{"tool":"jp_recalls_for_model","arguments":{"make":"toyota","model":"prius"}}')")" \
   "d['count']>0 and d['recalls'][0]['officialPdf'].startswith('https://renrakuda.mlit.go.jp/mt/recallpdf/')"

@@ -28,7 +28,9 @@ module.exports = {
       'Every result names its official source and verifiedDate; recall texts are the official ' +
       'English/French/Japanese originals — translate for the user but keep the recall/fiche/notification number and ' +
       'link. Counts are not reliability rankings (sales volume, multi-model campaigns). EU Safety Gate is a stub for ' +
-      'now. Every result carries cite.url (a databutler.dev permalink) and its official source.',
+      'now. Every result carries cite.url (a databutler.dev permalink) and its official source. Every recall answer ' +
+      'carries `freshness` (freshness/0.1) for its dataset: `score` 100 until the dataset\'s next scheduled re-fetch ' +
+      'from the official source, 0 once that date has passed without one; `tag` is the compact form to pass on.',
     tools: [
       {
         name: 'uk_mot_reliability',
@@ -331,7 +333,7 @@ module.exports = {
 
   verify: [
     { label: 'call-fr-recalls', kind: 'tool', tool: 'fr_recalls_for_model', args: { brand: 'peugeot', model: '208' }, assert: "d['count']>0 and d['recalls'][0]['link'].startswith('https://rappel.conso.gouv.fr/') and d['freshness']['verifiedDate']" },
-    { label: 'call-uk-recalls', kind: 'tool', tool: 'uk_recalls_for_model', args: { make: 'Vauxhall', model: 'Corsa' }, assert: "d['count']>0 and d['recalls'][0]['link'].startswith('https://www.check-vehicle-recalls.service.gov.uk/') and d['freshness']['verifiedDate']" },
+    { label: 'call-uk-recalls', kind: 'tool', tool: 'uk_recalls_for_model', args: { make: 'Vauxhall', model: 'Corsa' }, assert: "d['count']>0 and d['recalls'][0]['link'].startswith('https://www.check-vehicle-recalls.service.gov.uk/') and d['freshness']['verifiedDate'] and d['freshness']['tag'].startswith('FRESH: ')" },
     { label: 'rest-uk-recalls-search', kind: 'rest', path: 'vehicles/uk/recalls-search', query: 'text=airbag&since=2025-01-01', assert: "'freshness' in d and d['cite']['url'].startswith('https://databutler.dev/r/vehicles/uk/recalls-search?')" },
     { label: 'call-jp-recalls', kind: 'tool', tool: 'jp_recalls_for_model', args: { make: 'toyota', model: 'prius' }, assert: "d['count']>0 and d['recalls'][0]['officialPdf'].startswith('https://renrakuda.mlit.go.jp/mt/recallpdf/')" },
     { label: 'call-mot-search', kind: 'tool', tool: 'uk_mot_vehicle_search', args: { q: 'golf' }, assert: "('vehicles' in d and d['upstreamProvenance']['attribution']=='whatbreaks.uk') or d.get('error')=='upstream unavailable'" },

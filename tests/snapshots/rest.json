@@ -2141,11 +2141,21 @@
       },
       "freshness": {
         "verifiedDate": "2026-12-06",
-        "nextScheduledRefresh": "2027-01-06"
+        "nextScheduledRefresh": "2027-01-06",
+        "v": "freshness/0.1",
+        "verified": "2026-12-06",
+        "cadence": "continuous",
+        "next": "2027-01-06",
+        "origin": "source",
+        "at": "2026-10-04T12:00:00Z",
+        "score": 100,
+        "band": "current",
+        "until": "2027-01-05",
+        "tag": "FRESH: 100 [v2026-12-06 n2027-01-06]"
       },
       "cite": {
         "url": "https://databutler.dev/r/vehicles/uk/recalls?make=vauxhall&model=corsa",
-        "text": "databutler.dev, verified 2026-12-06 against https://www.check-vehicle-recalls.service.gov.uk/"
+        "text": "databutler.dev, verified 2026-12-06 against https://www.check-vehicle-recalls.service.gov.uk/; FRESH: 100 [v2026-12-06 n2027-01-06]"
       }
     }
   },
@@ -2865,11 +2875,21 @@
       "attributionNote": "Official published recall notices (RappelConso, DGCCRF), reused under Licence Ouverte 2.0 — a citation, not an endorsement by the French state or any manufacturer. Fiche counts are not a reliability measure.",
       "freshness": {
         "verifiedDate": "2026-10-02",
-        "nextScheduledRefresh": "2026-11-02"
+        "nextScheduledRefresh": "2026-11-02",
+        "v": "freshness/0.1",
+        "verified": "2026-10-02",
+        "cadence": "continuous",
+        "next": "2026-11-02",
+        "origin": "source",
+        "at": "2026-10-04T12:00:00Z",
+        "score": 100,
+        "band": "current",
+        "until": "2026-11-01",
+        "tag": "FRESH: 100 [v2026-10-02 n2026-11-02]"
       },
       "cite": {
         "url": "https://databutler.dev/r/vehicles/fr/recalls?brand=peugeot&model=208",
-        "text": "databutler.dev, verified 2026-10-02 against https://rappel.conso.gouv.fr/"
+        "text": "databutler.dev, verified 2026-10-02 against https://rappel.conso.gouv.fr/; FRESH: 100 [v2026-10-02 n2026-11-02]"
       }
     }
   },
@@ -2966,11 +2986,21 @@
       "attributionNote": "出典：国土交通省「自動車のリコール・不具合情報」. Official filings and owner-submitted reports; a complaint is a report, not a verified defect, and counts are not normalised by sales volume.",
       "freshness": {
         "verifiedDate": "2026-10-24",
-        "nextScheduledRefresh": "2026-11-24"
+        "nextScheduledRefresh": "2026-11-24",
+        "v": "freshness/0.1",
+        "verified": "2026-10-24",
+        "cadence": "continuous",
+        "next": "2026-11-24",
+        "origin": "source",
+        "at": "2026-10-04T12:00:00Z",
+        "score": 100,
+        "band": "current",
+        "until": "2026-11-23",
+        "tag": "FRESH: 100 [v2026-10-24 n2026-11-24]"
       },
       "cite": {
         "url": "https://databutler.dev/r/vehicles/jp/complaints?make=honda&model=n-box",
-        "text": "databutler.dev, verified 2026-10-24 against https://renrakuda.mlit.go.jp/"
+        "text": "databutler.dev, verified 2026-10-24 against https://renrakuda.mlit.go.jp/; FRESH: 100 [v2026-10-24 n2026-11-24]"
       }
     }
   },

@@ -41,14 +41,21 @@ function citeFor(tool, args, freshness, result) {
   if (freshness) text += freshness.staleness === 'live' ? `, computed live ${freshness.verifiedDate}` : `, verified ${freshness.verifiedDate}`;
   const source = findSource(result);
   if (source) text += ` against ${source}`;
+  if (freshness && typeof freshness.tag === 'string') text += `; ${freshness.tag}`;
   return { url, text };
 }
+
+/** A freshness/0.1 tag (api/_freshness_tag.js) the tool put in its own result body. */
+const isTag = (f) => !!f && typeof f === 'object' && typeof f.v === 'string' && f.v.startsWith('freshness/');
 
 function withEnvelope(tool, args, result) {
   const base = result && typeof result === 'object' && !Array.isArray(result) ? result : { result };
   try {
     // freshness is a dataset key, 'live', or (Verified Facts tools) a function of the call → one of those
-    const freshness = freshnessFor(typeof tool.freshness === 'function' ? tool.freshness(args || {}, base) : tool.freshness);
+    const block = freshnessFor(typeof tool.freshness === 'function' ? tool.freshness(args || {}, base) : tool.freshness);
+    // A result that carries its own Freshness Tag keeps it: the dataset block and the tag merge into one `freshness`
+    // (their field names do not overlap), so neither the v0.1 envelope nor freshness/0.1 is lost.
+    const freshness = isTag(base.freshness) ? { ...(block || {}), ...base.freshness } : block;
     const cite = citeFor(tool, args, freshness, base);
     return { ...ATTRIBUTION, ...base, ...(freshness ? { freshness } : {}), ...(cite ? { cite } : {}) };
   } catch {
