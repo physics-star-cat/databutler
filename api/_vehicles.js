@@ -8,6 +8,8 @@
 const FR = require('../data/vehicles/fr-recalls.json');
 const JP = require('../data/vehicles/jp-recalls.json');
 const UK = require('../data/vehicles/uk-recalls.json');
+const US = require('../data/vehicles/us-recalls.json');
+const USC = require('../data/vehicles/us-complaints.json');
 const { norm, brandSlug, modelPortion, hasWord, ukMakeSlug } = require('./_vehicles_text');
 const { nearest } = require('./_text');
 const { tagOf } = require('./_freshness_tag');
@@ -42,6 +44,17 @@ const UK_ATTRIBUTION = {
     'Contains public sector information licensed under the Open Government Licence v3.0 — DVSA safety recall notices ' +
     'as published (texts unedited); a citation, not an endorsement by DVSA or any manufacturer. Recall counts are not a ' +
     'reliability measure (sales volume, multi-model campaigns).',
+};
+
+const US_ATTRIBUTION = {
+  source: US.source,
+  dataset: US.dataset,
+  datasetUrl: US.datasetUrl,
+  publisher: US.publisher,
+  licence: US.licence,
+  attributionNote:
+    'NHTSA Office of Defects Investigation data as published (recall texts unedited); a citation, not an endorsement by ' +
+    'NHTSA or any manufacturer. Recall and complaint counts are not a reliability measure (sales volume, multi-model campaigns).',
 };
 
 /* ---------------- Freshness Tag ---------------- */
@@ -312,6 +325,184 @@ function ukRecallsSearch({ text, since } = {}) {
   };
 }
 
+/* ---------------- US helpers (NHTSA) ---------------- */
+
+let usMakeIndex = null;
+/** make slug → { names: published make strings, models: Set of published model names } over recalls and complaints. */
+function usMakes() {
+  if (!usMakeIndex) {
+    usMakeIndex = {};
+    const add = (make, model) => {
+      const k = ukMakeSlug(make);
+      if (!k) return;
+      const e = (usMakeIndex[k] = usMakeIndex[k] || { names: new Set(), models: new Set() });
+      e.names.add(make);
+      if (model) e.models.add(model);
+    };
+    for (const r of US.records) for (const v of r.vehicles) add(v[0], v[1]);
+    for (const m of Object.values(USC.models)) add(m.make, m.model);
+  }
+  return usMakeIndex;
+}
+
+function validYear(year) {
+  if (year === undefined || year === null || year === '') return { ok: true, year: null };
+  const y = Number(year);
+  return Number.isInteger(y) && y >= 1949 && y <= 2100 ? { ok: true, year: y } : { ok: false };
+}
+
+const usCompact = (s) => norm(s).replace(/[^a-z0-9]/g, '');
+const usSameModel = (published, query) => usCompact(published) === usCompact(query);
+const usYears = (from, to) => (from === to ? String(from) : `${from}–${to}`);
+const usVehicleObj = ([make, model, yearFrom, yearTo, list]) => ({ make, model, modelYears: list ? list.join(', ') : yearFrom ? usYears(yearFrom, yearTo) : null });
+const usHasYear = (v, y) => (v[4] ? v[4].includes(y) : v[2] !== null && v[2] <= y && y <= v[3]);
+const usByDateDesc = (a, b) => b.date.localeCompare(a.date) || b.no.localeCompare(a.no);
+
+function usRecord(r, matched, matchedBy) {
+  const vs = matched && matched.length ? matched : r.vehicles;
+  const others = matched ? r.vehicles.length - matched.length : 0;
+  return {
+    campaignNumber: r.no,
+    reportReceived: r.date,
+    manufacturer: r.mfr,
+    components: r.components,
+    potentiallyAffected: r.potentiallyAffected,
+    ...(r.ownerNotified ? { ownerNotificationDate: r.ownerNotified } : {}),
+    initiatedBy: r.initiatedBy,
+    ...(r.doNotDrive ? { doNotDrive: true } : {}),
+    ...(r.parkOutside ? { parkOutside: true } : {}),
+    defect: r.defect,
+    consequence: r.consequence,
+    remedy: r.remedy,
+    vehicles: vs.map(usVehicleObj),
+    ...(others > 0 ? { otherVehiclesOnCampaign: others } : {}),
+    link: `${US.recallPageBase}${r.no}`,
+    ...(matchedBy ? { matchedBy } : {}),
+  };
+}
+
+const US_NOTES = {
+  potentiallyAffected: 'the manufacturer\'s estimate for the whole campaign (every make, model and year on it), not this model\'s share.',
+  reportReceived: 'the date NHTSA received the manufacturer\'s Part 573 defect report; ownerNotificationDate is when letters went or are due to go out.',
+  doNotDrive: 'present and true when NHTSA flags the campaign "do not drive"; parkOutside likewise for "park outside" (fire risk).',
+  link: 'link opens the campaign on nhtsa.gov/recalls. For one vehicle\'s open recalls, the owner enters its VIN at nhtsa.gov/recalls.',
+};
+
+function usMakeMiss(make, extra, what) {
+  const makes = usMakes();
+  const mk = ukMakeSlug(make);
+  return {
+    covered: false, ...extra,
+    message: mk ? `no NHTSA ${what} lists make "${make}"` : 'pass a make (and a model)',
+    ...(mk ? { nearest: nearest(mk, Object.keys(makes)) } : {}),
+    coverage: { makes: Object.keys(makes).length, campaigns: US.count, complaints: USC.complaints, dateRange: US.dateRange },
+  };
+}
+
+/** Recall campaigns for a make (+ model, + model year): exact normalised model name or whole-word match. */
+function usRecallsForModel({ make, model, year, since } = {}) {
+  const requested = { make, model, year, since };
+  const mk = ukMakeSlug(make);
+  if (!mk || !usMakes()[mk]) return usMakeMiss(make, { requested }, 'recall campaign or complaint');
+  const y = validYear(year);
+  if (!y.ok) return { covered: false, requested, message: 'year must be a model year such as 2019', example: { make, model, year: 2019 } };
+  const s = validSince(since);
+  if (!s.ok) return { covered: false, requested, message: 'since must be an ISO date YYYY-MM-DD', example: { make, model, since: '2024-01-01' } };
+  const m = norm(model);
+  const hits = [];
+  for (const r of US.records) {
+    if (!r.makeSlugs.includes(mk) || (s.since && r.date < s.since)) continue;
+    const matched = r.vehicles.filter((v) => ukMakeSlug(v[0]) === mk
+      && (!m || usSameModel(v[1], m) || hasWord(norm(v[1]), m))
+      && (!y.year || usHasYear(v, y.year)));
+    if (matched.length) hits.push({ r, matched, matchedBy: !m ? null : matched.some((v) => usSameModel(v[1], m)) ? 'exact' : 'text' });
+  }
+  hits.sort((a, b) => usByDateDesc(a.r, b.r));
+  const modelNames = [...usMakes()[mk].models].sort();
+  return {
+    make: mk, makeNamesInSource: [...usMakes()[mk].names].sort(), model: m || null, modelYear: y.year, since: s.since,
+    count: hits.length, truncated: hits.length > MAX_RESULTS,
+    recalls: hits.slice(0, MAX_RESULTS).map(({ r, matched, matchedBy }) => usRecord(r, matched, matchedBy)),
+    ...(m ? {} : { modelsInSource: modelNames }),
+    ...(hits.length || !m ? {} : {
+      nearestModels: nearest(m, modelNames.map((x) => norm(x))).filter(Boolean),
+      hint: 'no NHTSA vehicle recall in the served window names this model (and year); try us_recalls_search with a keyword, or omit model to list the make\'s model names',
+    }),
+    matching:
+      'exact = the campaign\'s model name equals yours after normalisation (case, spaces and punctuation ignored, so F150 = F-150); text = your model ' +
+      'string appears as a whole word inside it (so "f-150" also matches "F-150 LIGHTNING"). year keeps campaigns whose ' +
+      'model-year range includes it.',
+    notes: US_NOTES,
+    dateRange: US.dateRange, receivedFrom: US.filter.receivedFrom, verifiedDate: US.verifiedDate, ...US_ATTRIBUTION,
+  };
+}
+
+/** Free-text search over make, model, component, defect, consequence and remedy text; optional since date. */
+function usRecallsSearch({ text, since } = {}) {
+  const tokens = norm(text).split(' ').filter(Boolean);
+  if (!tokens.length) {
+    return { covered: false, requested: { text, since }, message: 'pass text to search (e.g. "airbag inflator", "fire battery", "fuel pump")', example: { text: 'airbag', since: '2025-01-01' } };
+  }
+  const s = validSince(since);
+  if (!s.ok) return { covered: false, requested: { text, since }, message: 'since must be an ISO date YYYY-MM-DD', example: { text, since: '2025-01-01' } };
+  const out = US.records.filter((r) => {
+    if (s.since && r.date < s.since) return false;
+    const hay = norm(`${r.mfr} ${r.vehicles.map((v) => `${v[0]} ${v[1]}`).join(' ')} ${r.components.join(' ')} ${r.defect} ${r.consequence} ${r.remedy}`);
+    return tokens.every((t) => hay.includes(t));
+  }).sort(usByDateDesc);
+  return {
+    text, since: s.since, count: out.length, truncated: out.length > MAX_RESULTS,
+    recalls: out.slice(0, MAX_RESULTS).map((r) => usRecord(r)),
+    ...(out.length ? {} : { hint: 'no campaign in the served window contains every word; NHTSA text is English — try a component ("fuel pump", "brake") or a symptom ("fire", "loss of drive power")' }),
+    notes: US_NOTES,
+    dateRange: US.dateRange, receivedFrom: US.filter.receivedFrom, verifiedDate: US.verifiedDate, ...US_ATTRIBUTION,
+  };
+}
+
+/** Owner complaint counts for a make + model (exact model key, else whole-word variants), optionally one model year. */
+function usComplaintsSummary({ make, model, year } = {}) {
+  const requested = { make, model, year };
+  const mk = ukMakeSlug(make);
+  const m = norm(model);
+  if (!mk || !m) return { covered: false, requested, message: 'pass make and model', example: { make: 'Ford', model: 'F-150', year: 2018 } };
+  const y = validYear(year);
+  if (!y.ok) return { covered: false, requested, message: 'year must be a model year such as 2019', example: { make, model, year: 2019 } };
+  const keys = Object.keys(USC.models).filter((k) => k.startsWith(`${mk}|`));
+  if (!keys.length) return usMakeMiss(make, { requested }, 'owner complaint');
+  const mKey = usCompact(m);
+  const exact = keys.filter((k) => k === `${mk}|${mKey}`);
+  const picked = exact.length ? exact : keys.filter((k) => hasWord(norm(USC.models[k].model), m));
+  if (!picked.length) {
+    return {
+      covered: false, requested, message: `no NHTSA owner complaint (model years ${USC.filter.modelYearFrom} on) names ${make} ${model}`,
+      nearest: nearest(mKey, keys.map((k) => k.split('|')[1])),
+    };
+  }
+  const summarise = (k) => {
+    const e = USC.models[k];
+    const years = Object.entries(e.years).filter(([yy]) => !y.year || Number(yy) === y.year);
+    const sum = (i) => years.reduce((n, [, v]) => n + v[i], 0);
+    return {
+      make: e.make, model: e.model,
+      complaints: sum(0), reportingCrash: sum(1), reportingFire: sum(2), reportingInjury: sum(3), reportingDeath: sum(4),
+      byModelYear: years.map(([yy, v]) => ({ modelYear: Number(yy), complaints: v[0], reportingCrash: v[1], reportingFire: v[2], reportingInjury: v[3], reportingDeath: v[4] })),
+      ...(y.year ? {} : { topComponents: e.components.map(([component, count]) => ({ component, count })) }),
+      ...(y.year ? {} : { newest: e.recent.map(([odi, received, modelYear]) => ({ odiNumber: odi, received, modelYear, link: `${USC.complaintApi}${odi}` })) }),
+    };
+  };
+  const models = picked.map(summarise).filter((x) => x.complaints > 0).sort((a, b) => b.complaints - a.complaints).slice(0, 10);
+  if (!models.length) return { covered: false, requested, message: `no NHTSA owner complaint for model year ${y.year} of ${make} ${model}`, yearsWithComplaints: picked.flatMap((k) => Object.keys(USC.models[k].years)).sort() };
+  return {
+    make: mk, model: m, modelYear: y.year, matchedBy: exact.length ? 'exact' : 'text',
+    models,
+    note:
+      'Complaints are unverified owner reports to NHTSA, counted once per make, model and model year (and once per ' +
+      'component listed); reportingCrash/Fire/Injury/Death count complaints whose owner reported one. topComponents and newest cover all model years. Not normalised by sales — a best-seller ' +
+      'collects more reports; compare shapes, not raw counts. newest links to NHTSA\'s record of each complaint.',
+    filter: USC.filter, verifiedDate: USC.verifiedDate, ...US_ATTRIBUTION, dataset: USC.dataset, datasetUrl: USC.datasetUrl,
+  };
+}
+
 /* ---------------- JP helpers ---------------- */
 
 const jpKey = (s) => String(s ?? '').normalize('NFKC').toLowerCase().replace(/[\s\-–—−ー・:：]/g, '');
@@ -426,12 +617,20 @@ function vehiclesCoverage() {
       models: JP.counts.models, recallFilings: JP.counts.recallFilings, complaints: JP.counts.complaints,
       dateRange: JP.dateRange, verifiedDate: JP.verifiedDate, makes,
     },
+    usRecalls: {
+      campaigns: US.count, vehicleRows: US.vehicleRows, dateRange: US.dateRange, receivedFrom: US.filter.receivedFrom,
+      verifiedDate: US.verifiedDate, makes: US.makes, scope: US.filter.type,
+    },
+    usComplaints: {
+      complaints: USC.complaints, models: USC.modelCount, makes: USC.makes, verifiedDate: USC.verifiedDate, scope: USC.filter.rule,
+    },
     euSafetyGate: { status: 'planned (stub tool eu_safety_gate_recalls)', officialSource: EU_SAFETY_GATE_URL },
     notCovered: [
       'EU Safety Gate alerts directly (stub; use fr_recalls_* meanwhile)',
       `UK DVSA recalls launched before ${UK.filter.launchDateFrom} (in the source CSV, not served here)`,
       'UK recall status for an individual VIN or registration (the GOV.UK checker and manufacturers hold that)',
-      'US NHTSA recalls/complaints',
+      `US NHTSA recalls received before ${US.filter.receivedFrom}, and equipment, tyre and child-seat campaigns`,
+      'US recall status for an individual VIN (nhtsa.gov/recalls holds that), and the text of owner complaints',
       'German KBA recalls / TÜV reports',
       `Japanese models outside the ${JP.counts.models} covered (shakendata.com list)`,
       'RappelConso categories other than automobiles/motos/scooters (tyres, bikes, child seats)',
@@ -446,7 +645,10 @@ module.exports = {
   ukRecallsSearch: tagged(UK, ukRecallsSearch),
   jpRecallsForModel: tagged(JP, jpRecallsForModel),
   jpComplaintsSummary: tagged(JP, jpComplaintsSummary),
+  usRecallsForModel: tagged(US, usRecallsForModel),
+  usRecallsSearch: tagged(US, usRecallsSearch),
+  usComplaintsSummary: tagged(USC, usComplaintsSummary),
   datasetFreshness,
   euSafetyGateStub, vehiclesCoverage,
-  FR, JP, UK, EU_SAFETY_GATE_URL, MAX_RESULTS,
+  FR, JP, UK, US, USC, EU_SAFETY_GATE_URL, MAX_RESULTS,
 };

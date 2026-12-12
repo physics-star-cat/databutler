@@ -59,7 +59,10 @@
     "vehicles/uk/mot",
     "vehicles/uk/recalls",
     "vehicles/uk/recalls-search",
-    "vehicles/uk/search"
+    "vehicles/uk/search",
+    "vehicles/us/complaints",
+    "vehicles/us/recalls",
+    "vehicles/us/recalls-search"
   ],
   "cite": [
     "calendar",
@@ -95,7 +98,10 @@
     "vehicles/uk/mot",
     "vehicles/uk/recalls",
     "vehicles/uk/recalls-search",
-    "vehicles/uk/search"
+    "vehicles/uk/search",
+    "vehicles/us/complaints",
+    "vehicles/us/recalls",
+    "vehicles/us/recalls-search"
   ],
   "citeTargets": {
     "uk_rates_lookup": {
@@ -234,6 +240,30 @@
       "queryKeys": [
         "make",
         "model"
+      ]
+    },
+    "us_recalls_for_model": {
+      "path": "vehicles/us/recalls",
+      "queryKeys": [
+        "make",
+        "model",
+        "since",
+        "year"
+      ]
+    },
+    "us_recalls_search": {
+      "path": "vehicles/us/recalls-search",
+      "queryKeys": [
+        "since",
+        "text"
+      ]
+    },
+    "us_complaints_summary": {
+      "path": "vehicles/us/complaints",
+      "queryKeys": [
+        "make",
+        "model",
+        "year"
       ]
     },
     "eu_safety_gate_recalls": {

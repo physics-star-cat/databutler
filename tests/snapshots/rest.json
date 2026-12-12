@@ -479,6 +479,33 @@
       "note": "Verified reference data for AI agents (UK, US and German rates, exam specs, provenance, statistics, vehicles, software support, policy rates). Every figure carries source + verifiedDate."
     }
   },
+  "/api/vehicles/us/recalls": {
+    "status": 400,
+    "body": {
+      "error": "missing ?make=. See /api for usage.",
+      "attribution": "databutler.dev",
+      "docs": "https://databutler.dev/api",
+      "note": "Verified reference data for AI agents (UK, US and German rates, exam specs, provenance, statistics, vehicles, software support, policy rates). Every figure carries source + verifiedDate."
+    }
+  },
+  "/api/vehicles/us/recalls-search": {
+    "status": 400,
+    "body": {
+      "error": "missing ?text=. See /api for usage.",
+      "attribution": "databutler.dev",
+      "docs": "https://databutler.dev/api",
+      "note": "Verified reference data for AI agents (UK, US and German rates, exam specs, provenance, statistics, vehicles, software support, policy rates). Every figure carries source + verifiedDate."
+    }
+  },
+  "/api/vehicles/us/complaints": {
+    "status": 400,
+    "body": {
+      "error": "missing ?make= and ?model=. See /api for usage.",
+      "attribution": "databutler.dev",
+      "docs": "https://databutler.dev/api",
+      "note": "Verified reference data for AI agents (UK, US and German rates, exam specs, provenance, statistics, vehicles, software support, policy rates). Every figure carries source + verifiedDate."
+    }
+  },
   "/api/vehicles/eu/safety-gate": {
     "status": 200,
     "body": {

@@ -6217,5 +6217,27 @@
     "source": "https://renrakuda.mlit.go.jp/",
     "verifiedDate": "2026-12-12",
     "note": "Owner reports received by MLIT since 24 October 2026, counted with the same exact-name matching as before."
+  },
+  {
+    "area": "vehicles",
+    "key": "us-recalls/dataset",
+    "label": "NHTSA vehicle recalls dataset",
+    "from": null,
+    "to": "covered",
+    "effectiveFrom": "2026-12-12",
+    "source": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+    "verifiedDate": "2026-12-12",
+    "note": "First served: NHTSA vehicle recall campaigns received since 1 January 2016 (9,740 campaigns from FLAT_RCL_POST_2010, fetched 2026-12-12), grouped by campaign with make, model and model-year ranges. Equipment, tyre and child-seat campaigns are not served."
+  },
+  {
+    "area": "vehicles",
+    "key": "us-complaints/dataset",
+    "label": "NHTSA owner complaints dataset",
+    "from": null,
+    "to": "covered",
+    "effectiveFrom": "2026-12-12",
+    "source": "https://www.nhtsa.gov/nhtsa-datasets-and-apis",
+    "verifiedDate": "2026-12-12",
+    "note": "First served: NHTSA owner complaint counts for model years 2000 on (1,284,452 complaints from FLAT_CMPL, fetched 2026-12-12) per make, model and model year, with crash, fire, injury and death reports, top components and the newest complaint numbers. No complaint text is kept."
   }
 ]

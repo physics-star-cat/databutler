@@ -98,6 +98,7 @@ const UK_MAKE_NOISE = new Set([
 // Whole-string aliases applied after the noise tokens are gone.
 const UK_MAKE_ALIASES = {
   vw: 'volkswagen',
+  chevy: 'chevrolet',
   'mercedes benz': 'mercedes',
   'brp can am': 'can-am',
   'brp can am 1': 'can-am',

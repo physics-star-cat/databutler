@@ -3,7 +3,7 @@
  * Regenerate data/vehicles/*.json.
  *
  *   node scripts/vehicles.js                 # all three datasets
- *   node scripts/vehicles.js fr | jp | uk    # one
+ *   node scripts/vehicles.js fr | jp | uk | us    # one (us: NHTSA recalls + complaints, scripts/vehicles_us.js)
  *
  * FR and JP derive from the sibling car-site repos' committed pipeline
  * outputs — no network: those repos own the fetchers (and their politeness
@@ -47,6 +47,7 @@ const path = require('node:path');
 const { mergeEntries } = require('../api/_area_kit'); // pure: loads no area module (see scripts/software-eol.js)
 const { previousSnapshot } = require('./_git');
 const { brandSlugs, norm, ukMakeSlug } = require('../api/_vehicles_text');
+const US = require('./vehicles_us');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'data/vehicles');
@@ -527,6 +528,9 @@ const GUARDS = {
   'jp-recalls': [['JP models', (d) => d.counts && d.counts.models], ['MLIT recall filings', (d) => d.counts && d.counts.recallFilings], ['MLIT owner complaints', (d) => d.counts && d.counts.complaints]],
   // The served UK window drops its oldest year each January, so the guard watches the whole source CSV instead.
   'uk-recalls': [['DVSA recalls in the source CSV', (d) => d.sourceCounts && d.sourceCounts.recalls]],
+  // As for the UK, the whole source file: the ten-year window drops a year each January.
+  'us-recalls': [['NHTSA campaigns in the source file', (d) => d.sourceCounts && d.sourceCounts.campaigns]],
+  'us-complaints': [['NHTSA complaint rows in the source file', (d) => d.sourceCounts && d.sourceCounts.rows], ['US complaints counted', (d) => d.complaints]],
 };
 
 function writeDataset(name, data, metrics, opts) {
@@ -548,7 +552,7 @@ async function main() {
   const args = process.argv.slice(2);
   const fetchDirect = args.includes('--fetch');
   const which = args.filter((a) => !a.startsWith('--'))[0] || 'all';
-  if (!['all', 'fr', 'jp', 'uk'].includes(which)) throw new Error(`usage: node scripts/vehicles.js [all|fr|jp|uk] [--fetch] (got "${which}")`);
+  if (!['all', 'fr', 'jp', 'uk', 'us'].includes(which)) throw new Error(`usage: node scripts/vehicles.js [all|fr|jp|uk|us] [--fetch] (got "${which}")`);
   let incoming = [];
   if (which === 'all' || which === 'fr') {
     incoming.push(...writeDataset('fr-recalls', fetchDirect ? await fetchFr() : buildFr(), [
@@ -567,6 +571,14 @@ async function main() {
       ['count', 'DVSA recalls in the served window', (d) => d.count],
       ['model-rows', 'DVSA recall × model rows in the served window', (d) => d.modelRows],
     ]));
+  }
+  if (which === 'all' || which === 'us') {
+    incoming.push(...writeDataset('us-recalls', await US.fetchUsRecalls(UA), [
+      ['count', 'NHTSA vehicle recall campaigns in the served window', (d) => d.count],
+    ], { label: 'NHTSA vehicle recalls' }));
+    incoming.push(...writeDataset('us-complaints', await US.fetchUsComplaints(UA), [
+      ['complaints', 'NHTSA owner complaints counted (model years 2000 on)', (d) => d.complaints],
+    ], { label: 'NHTSA owner complaints' }));
   }
   if (incoming.length) {
     const existing = fs.existsSync(CHANGELOG) ? readJson(CHANGELOG) : [];

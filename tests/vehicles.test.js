@@ -225,9 +225,9 @@ test('MOT proxy: missing params never hit the network', async () => {
 
 /* ---------------- MCP server, front door, REST, citation page ---------------- */
 
-test('/api/mcp/vehicles lists the 9 tools; results carry the envelope with dataset freshness', async () => {
+test('/api/mcp/vehicles lists the 12 tools; results carry the envelope with dataset freshness', async () => {
   const list = await rpc(vehiclesServer, 'tools/list');
-  assert.deepEqual(list.body.result.tools.map((t) => t.name), ['uk_mot_reliability', 'uk_mot_vehicle_search', 'uk_recalls_for_model', 'uk_recalls_search', 'fr_recalls_for_model', 'fr_recalls_search', 'jp_recalls_for_model', 'jp_complaints_summary', 'eu_safety_gate_recalls']);
+  assert.deepEqual(list.body.result.tools.map((t) => t.name), ['uk_mot_reliability', 'uk_mot_vehicle_search', 'uk_recalls_for_model', 'uk_recalls_search', 'fr_recalls_for_model', 'fr_recalls_search', 'jp_recalls_for_model', 'jp_complaints_summary', 'us_recalls_for_model', 'us_recalls_search', 'us_complaints_summary', 'eu_safety_gate_recalls']);
   const init = await rpc(vehiclesServer, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '0' } });
   assert.equal(init.body.result.serverInfo.name, 'databutler-vehicles');
   const fr = await callTool(vehiclesServer, 'fr_recalls_for_model', { brand: 'peugeot', model: '208' });

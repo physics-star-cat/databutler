@@ -53,7 +53,7 @@
       "displayName": "databutler-vehicles",
       "type": "application/mcp-server-card+json",
       "url": "https://databutler.dev/api/mcp/vehicles/server-card",
-      "description": "UK MOT failure data and official UK, French, Japanese and EU vehicle recalls."
+      "description": "UK MOT failure data, official UK, US, French, Japanese and EU vehicle recalls and owner complaints."
     },
     {
       "identifier": "urn:air:databutler.dev:mcp:databutler-tax",

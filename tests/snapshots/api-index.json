@@ -42,7 +42,9 @@
       "frRecalls": "1842 RappelConso automobile fiches, verified 2026-12-12",
       "jpRecalls": "3294 MLIT filings + 40388 owner complaints across 313 models, verified 2026-12-12",
       "ukMot": "530 UK model generations (live proxy to whatbreaks.uk)",
-      "ukRecalls": "4975 DVSA safety recalls launched since 2016-01-01, verified 2026-12-06"
+      "ukRecalls": "4975 DVSA safety recalls launched since 2016-01-01, verified 2026-12-06",
+      "usComplaints": "1284452 NHTSA owner complaints across 6340 makes and models, verified 2026-12-12",
+      "usRecalls": "9740 NHTSA vehicle recall campaigns received since 2016-01-01, verified 2026-12-12"
     }
   },
   "description": "Verified reference data for AI agents. Every figure carries an official source URL and a verifiedDate — built for the questions agents misquote from memory. No auth, CORS-open. Country-prefixed: /api/uk/*; more countries later.",
@@ -299,6 +301,33 @@
         "q": "free text, e.g. golf"
       }
     },
+    "GET /api/vehicles/us/complaints": {
+      "description": "NHTSA owner complaints (1284452 counted, model years 2000 on): counts by model year, crash/fire/injury/death reports, top components, newest complaint numbers.",
+      "example": "https://databutler.dev/api/vehicles/us/complaints?make=tesla&model=model%20y",
+      "params": {
+        "make": "e.g. Tesla",
+        "model": "e.g. Model Y",
+        "year": "optional model year"
+      }
+    },
+    "GET /api/vehicles/us/recalls": {
+      "description": "Official US vehicle safety recalls (NHTSA ODI; 9740 vehicle campaigns received 2016-01-01 → 2026-12-10) for a make (+ model, + model year): campaign number, report date, components, units potentially affected, defect, consequence and remedy text, nhtsa.gov link.",
+      "example": "https://databutler.dev/api/vehicles/us/recalls?make=ford&model=f-150&year=2021",
+      "params": {
+        "make": "e.g. Ford, Chevy, Tesla",
+        "model": "optional, e.g. F-150 (omit to list the make and its model names)",
+        "since": "optional YYYY-MM-DD",
+        "year": "optional model year"
+      }
+    },
+    "GET /api/vehicles/us/recalls-search": {
+      "description": "Keyword search across all served NHTSA vehicle recall campaigns (English text), newest first, optional since date.",
+      "example": "https://databutler.dev/api/vehicles/us/recalls-search?text=fuel%20pump&since=2025-01-01",
+      "params": {
+        "since": "optional YYYY-MM-DD",
+        "text": "e.g. fuel pump"
+      }
+    },
     "GET /changes": {
       "description": "The changelog as a page: every verified change to UK tax/NI thresholds, exam specs, official vehicle datasets, software end-of-life dates, central-bank policy rates, US federal tax thresholds, German tax and social-insurance thresholds, UK car tax (VED) and MOT rules, UK exam dates, public holidays, tax-year and daylight-saving dates, UK government service steps, fees and processing times, Japanese car inspection (車検) statutory costs and car taxes, Japanese minimum wages, social-insurance rates, pensions, benefits, holidays and tax thresholds, UK CPI and CPIH inflation and US CPI-U inflation, newest first by month — area, from → to, effectiveFrom, official source, maintainer note, verifiedDate. Indexable, cached 1 h at the edge.",
       "example": "https://databutler.dev/changes?area=vehicles",
@@ -384,7 +413,7 @@
     "POST /api/mcp/uk-vehicle-rules": "Remote MCP server — tool uk_vehicle_rules_lookup.",
     "POST /api/mcp/us-inflation": "Remote MCP server — tool us_inflation_lookup.",
     "POST /api/mcp/us-rates": "Remote MCP server — tool us_rates_lookup (US federal rates and thresholds, tax year 2026; committed data read from the IRS and SSA documents).",
-    "POST /api/mcp/vehicles": "Remote MCP server — uk_mot_reliability, uk_mot_vehicle_search (live via whatbreaks.uk), uk_recalls_for_model, uk_recalls_search (DVSA), fr_recalls_for_model, fr_recalls_search, jp_recalls_for_model, jp_complaints_summary, eu_safety_gate_recalls (stub)."
+    "POST /api/mcp/vehicles": "Remote MCP server — uk_mot_reliability, uk_mot_vehicle_search (live via whatbreaks.uk), uk_recalls_for_model, uk_recalls_search (DVSA), us_recalls_for_model, us_recalls_search, us_complaints_summary (NHTSA), fr_recalls_for_model, fr_recalls_search, jp_recalls_for_model, jp_complaints_summary, eu_safety_gate_recalls (stub)."
   },
   "name": "Data Butler",
   "note": "Verified reference data for AI agents (UK, US and German rates, exam specs, provenance, statistics, vehicles, software support, policy rates). Every figure carries source + verifiedDate.",

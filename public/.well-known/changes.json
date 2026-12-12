@@ -4,7 +4,7 @@
     "name": "Data Butler",
     "url": "https://databutler.dev/"
   },
-  "updated": "2026-11-01",
+  "updated": "2026-12-12",
   "coverageStart": "2026-08-31",
   "areas": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "name": "vehicles",
-      "description": "Official vehicle recall datasets: DVSA (UK), RappelConso (France) and MLIT (Japan) recalls and complaints; EU Safety Gate is a stub.",
+      "description": "Official vehicle recall datasets: DVSA (UK), NHTSA (US), RappelConso (France) and MLIT (Japan) recalls, US and Japanese owner complaints; EU Safety Gate is a stub.",
       "cadence": "Monthly."
     },
     {

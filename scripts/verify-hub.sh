@@ -24,7 +24,7 @@ check rest-changes "$(curl -sS "$BASE/api/changes?since=2026-06-01&area=uk-rates
 # sync-areas:checks start
 check tools/list "$(rpc '{"jsonrpc":"2.0","id":2,"method":"tools/list"}')" \
   "[t['name'] for t in d['result']['tools']]==['uk_rates_lookup','exam_topic_paper','domain_provenance','package_provenance','take_home_pay','what_changed_since','get_fact','resolve_fact','coverage','catalogue','call']"
-check catalogue "$(inner "$(tool catalogue '{}')")" "d['count']==36"
+check catalogue "$(inner "$(tool catalogue '{}')")" "d['count']==39"
 # uk-rates
 check rates "$(inner "$(tool uk_rates_lookup '{"category":"income-tax"}')")" \
   "d['freshness']['staleness'] in ('fresh','due','overdue') and d['cite']['url']=='https://databutler.dev/r/uk/rates?category=income-tax'"
@@ -54,6 +54,9 @@ check call-jp-recalls "$(inner "$(tool call '{"tool":"jp_recalls_for_model","arg
   "d['count']>0 and d['recalls'][0]['officialPdf'].startswith('https://renrakuda.mlit.go.jp/mt/recallpdf/')"
 check call-mot-search "$(inner "$(tool call '{"tool":"uk_mot_vehicle_search","arguments":{"q":"golf"}}')")" \
   "('vehicles' in d and d['upstreamProvenance']['attribution']=='whatbreaks.uk') or d.get('error')=='upstream unavailable'"
+check call-us-recalls "$(inner "$(tool call '{"tool":"us_recalls_for_model","arguments":{"make":"Ford","model":"F-150","year":2021}}')")" \
+  "d['count']>0 and d['recalls'][0]['link'].startswith('https://www.nhtsa.gov/recalls?nhtsaId=') and d['freshness']['tag'].startswith('FRESH: ')"
+check rest-us-complaints "$(curl -sS "$BASE/api/vehicles/us/complaints?make=tesla&model=model%20y")" "d['models'][0]['complaints']>0 and 'freshness' in d and d['cite']['url'].startswith('https://databutler.dev/r/vehicles/us/complaints?')"
 check rest-fr-recalls "$(curl -sS "$BASE/api/vehicles/fr/recalls?brand=peugeot&model=208")" "'freshness' in d and d['cite']['url'].startswith('https://databutler.dev/r/vehicles/fr/recalls?')"
 # tax
 check take-home-uk "$(inner "$(tool take_home_pay '{"country":"uk","gross":50000}')")" \

@@ -23,7 +23,7 @@ test('registry: per-vertical servers list the same tool names as before, no extr
     'uk-exams': ['exam_topic_paper', 'exam_spec_lookup', 'exam_paper_index'],
     provenance: ['domain_provenance', 'package_provenance'],
     stats: ['descriptive_stats', 'distribution', 'hypothesis_test', 'confidence_interval', 'bayes_update', 'linear_regression'],
-    vehicles: ['uk_mot_reliability', 'uk_mot_vehicle_search', 'uk_recalls_for_model', 'uk_recalls_search', 'fr_recalls_for_model', 'fr_recalls_search', 'jp_recalls_for_model', 'jp_complaints_summary', 'eu_safety_gate_recalls'],
+    vehicles: ['uk_mot_reliability', 'uk_mot_vehicle_search', 'uk_recalls_for_model', 'uk_recalls_search', 'fr_recalls_for_model', 'fr_recalls_search', 'jp_recalls_for_model', 'jp_complaints_summary', 'us_recalls_for_model', 'us_recalls_search', 'us_complaints_summary', 'eu_safety_gate_recalls'],
     tax: ['take_home_pay'],
     'software-eol': ['support_status', 'support_timeline'],
     'policy-rates': ['policy_rate'],
