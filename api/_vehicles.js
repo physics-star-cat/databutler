@@ -433,7 +433,7 @@ function vehiclesCoverage() {
       'UK recall status for an individual VIN or registration (the GOV.UK checker and manufacturers hold that)',
       'US NHTSA recalls/complaints',
       'German KBA recalls / TÜV reports',
-      'Japanese models outside the 75 covered (shakendata.com list)',
+      `Japanese models outside the ${JP.counts.models} covered (shakendata.com list)`,
       'RappelConso categories other than automobiles/motos/scooters (tyres, bikes, child seats)',
     ],
   };

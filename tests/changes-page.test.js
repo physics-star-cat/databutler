@@ -134,13 +134,20 @@ test('live changelog: each script area\'s first-derivation entries are present i
 test('live data: the dataset entries match what the data files say', () => {
   const FR = require('../data/vehicles/fr-recalls.json'), JP = require('../data/vehicles/jp-recalls.json');
   const fr = CHANGELOG.find((e) => e.key === 'fr-recalls/dataset');
-  assert.equal(fr.source, FR.source); assert.equal(fr.effectiveFrom, FR.verifiedDate);
-  assert.match(fr.note, new RegExp(FR.count.toLocaleString('en-GB')));
+  assert.equal(fr.source, FR.source);
   // The dataset entry describes the first derivation; after a refresh the newest metric-move entries
   // carry the current counts (scripts/vehicles.js appends them), so check whichever applies.
+  const latest = (k) => CHANGELOG.filter((e) => e.key === k).sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom)).at(-1);
+  const frCount = latest('fr-recalls/count');
+  if (frCount) {
+    assert.equal(frCount.to, FR.count); assert.equal(frCount.effectiveFrom, FR.verifiedDate);
+    assert.ok(frCount.note, 'refresh entries need a reviewed note');
+  } else {
+    assert.equal(fr.effectiveFrom, FR.verifiedDate);
+    assert.match(fr.note, new RegExp(FR.count.toLocaleString('en-GB')));
+  }
   const jp = CHANGELOG.find((e) => e.key === 'jp-recalls/dataset');
   assert.equal(jp.source, JP.source);
-  const latest = (k) => CHANGELOG.filter((e) => e.key === k).sort((a, b) => a.effectiveFrom.localeCompare(b.effectiveFrom)).at(-1);
   const filings = latest('jp-recalls/recall-filings');
   const complaints = latest('jp-recalls/complaints');
   if (filings || complaints) {

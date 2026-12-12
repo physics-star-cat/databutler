@@ -6173,5 +6173,49 @@
     "source": "https://www.gov.uk/biometric-residence-permits",
     "verifiedDate": "2026-12-12",
     "note": "gov.uk/biometric-residence-permits rewritten 9 December 2026: the lost or stolen BRP section, with its \"fined up to £1,000\" warning, is gone (the part now redirects), so the figure is withdrawn. Previous wording: National Archives capture 8 December 2026."
+  },
+  {
+    "area": "vehicles",
+    "key": "fr-recalls/count",
+    "label": "RappelConso automobile fiches",
+    "from": 1663,
+    "to": 1842,
+    "effectiveFrom": "2026-12-12",
+    "source": "https://rappel.conso.gouv.fr/",
+    "verifiedDate": "2026-12-12",
+    "note": "First direct refresh from data.economie.gouv.fr (scripts/vehicles.js fr --fetch), replacing the 2 October 2026 snapshot taken via the controle-technique repo: 184 fiches added (newest dated 11 December 2026) and 5 no longer in the export (sr/01505/25, sr/03806/24, a12/00785/23, a11/00078/23, a12/00381/23 — withdrawn or reissued by RappelConso)."
+  },
+  {
+    "area": "vehicles",
+    "key": "fr-recalls/curated-fiches",
+    "label": "fiches matched to curated models",
+    "from": 568,
+    "to": 566,
+    "effectiveFrom": "2026-12-12",
+    "source": "https://rappel.conso.gouv.fr/",
+    "verifiedDate": "2026-12-12",
+    "note": "Two curated fiches (sr/01505/25 Citroën/DS C3 and DS3 Takata airbags; a11/00078/23 Citroën/DS multi-model) are no longer in the RappelConso export; the curated index carries forward by fiche id, so fiches published since 2 October are matched by the whole-word text match."
+  },
+  {
+    "area": "vehicles",
+    "key": "jp-recalls/recall-filings",
+    "label": "MLIT recall filings matched to covered models",
+    "from": 3283,
+    "to": 3294,
+    "effectiveFrom": "2026-12-12",
+    "source": "https://renrakuda.mlit.go.jp/",
+    "verifiedDate": "2026-12-12",
+    "note": "First direct refresh from the MLIT renrakuda API (scripts/vehicles.js jp --fetch), replacing the 24 October 2026 snapshot taken via the shaken-data repo; same model list and name matching (data/vehicles/jp-models.json). Newest filing dated 28 October 2026."
+  },
+  {
+    "area": "vehicles",
+    "key": "jp-recalls/complaints",
+    "label": "MLIT owner complaints across covered models",
+    "from": 39954,
+    "to": 40388,
+    "effectiveFrom": "2026-12-12",
+    "source": "https://renrakuda.mlit.go.jp/",
+    "verifiedDate": "2026-12-12",
+    "note": "Owner reports received by MLIT since 24 October 2026, counted with the same exact-name matching as before."
   }
 ]

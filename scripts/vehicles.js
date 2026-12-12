@@ -13,6 +13,21 @@
  *   ../car_websites/shaken-data/data/mlit/summary.json
  *       (refresh there first: `node data/fetch-mlit.js`; override dir with MLIT_DIR)
  *
+ * --fetch (fr, jp): fetch from the official source instead, with no sibling repo — what the monthly
+ * workflow runs (.github/workflows/refresh-datasets.yml):
+ *   fr  RappelConso V2 open data, one export request to data.economie.gouv.fr (Explore v2.1). The curated
+ *       model index is carried forward from the committed file (fiche ids are stable); new fiches are
+ *       found by the query-time whole-word text match until the next sibling-repo derivation.
+ *   jp  MLIT renrakuda API: every recall filing and owner report for each maker in
+ *       data/vehicles/jp-models.json (exported from shaken-data by scripts/dev/jp-models-manifest.mjs),
+ *       matched to models exactly as shaken-data's fetch-mlit.js matches them. ~700 ms between
+ *       requests (MLIT publishes no rate limit); several thousand requests, so allow 30–60 minutes.
+ *
+ * Drop guard: a build whose size falls more than 10% below the committed file (FR fiches; JP models,
+ * filings or complaints; UK recalls in the whole source CSV) is refused and nothing is written —
+ * a partial upstream answer must not replace a full dataset. VEHICLES_ALLOW_DROP=1 overrides, for a
+ * drop that has been checked by hand.
+ *
  * UK has no sibling repo: `uk` downloads DVSA's bulk recalls CSV (one
  * request, ~8 MB, Open Government Licence v3.0) straight from the
  * check-vehicle-recalls service, identifying itself as databutler.dev. Set
@@ -49,7 +64,10 @@ const UA = 'databutler.dev data curation (+https://databutler.dev)';
 // the source CSV, which the dataset metadata links.
 const UK_YEARS_BACK = 10;
 
+const MAX_DROP = 0.10;
+
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const day = (iso) => String(iso).slice(0, 10);
 function plusOneMonth(isoDay) {
   const d = new Date(`${isoDay}T00:00:00Z`);
@@ -59,9 +77,66 @@ function plusOneMonth(isoDay) {
 
 /* ---------------- FR: RappelConso ---------------- */
 
+const RAPPELCONSO_DATASET = 'rappelconso-v2-gtin-espaces';
+const RAPPELCONSO_API = `https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/${RAPPELCONSO_DATASET}`;
+const RAPPELCONSO_SUB_CATEGORY = 'automobiles, motos, scooters';
+
 function buildFr() {
   const raw = readJson(path.join(RAPPELCONSO_DIR, 'raw-automobiles.json'));
   const summary = readJson(path.join(RAPPELCONSO_DIR, 'summary.json'));
+  // Curated model index: the sibling site's reviewed alias matching (568
+  // fiches → 94 models on 2026-10-02). Stored as fiche ids so the record is
+  // never duplicated.
+  const curatedModels = {};
+  for (const [slug, m] of Object.entries(summary.models)) {
+    curatedModels[slug] = { make: m.make, model: m.model, ficheIds: m.recalls.map((r) => r.id) };
+  }
+  return buildFrFrom(raw, curatedModels);
+}
+
+/** One export request for the whole sub-category (the exports endpoint is unpaginated). */
+async function fetchFrRaw() {
+  const qs = new URLSearchParams({ where: `sous_categorie_produit="${RAPPELCONSO_SUB_CATEGORY}"`, order_by: 'date_publication desc' });
+  const url = `${RAPPELCONSO_API}/exports/json?${qs}`;
+  const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+  if (!r.ok) throw new Error(`RappelConso export: HTTP ${r.status} for ${url}`);
+  const rows = await r.json();
+  if (!Array.isArray(rows) || !rows.length) throw new Error('RappelConso export: expected a non-empty JSON array');
+  for (const k of ['id', 'numero_fiche', 'date_publication', 'marque_produit', 'lien_vers_la_fiche_rappel']) {
+    if (rows.some((x) => x[k] === undefined)) throw new Error(`RappelConso export: field ${k} missing — the dataset schema changed`);
+  }
+  return {
+    dataset: RAPPELCONSO_DATASET,
+    dataset_url: `https://data.economie.gouv.fr/explore/dataset/${RAPPELCONSO_DATASET}/`,
+    source: 'https://rappel.conso.gouv.fr/',
+    publisher: 'DGCCRF (open data RappelConso)',
+    licence: 'Licence Ouverte 2.0 (Etalab)',
+    filter: { sous_categorie_produit: RAPPELCONSO_SUB_CATEGORY },
+    fetched: new Date().toISOString(),
+    records: rows,
+  };
+}
+
+/** --fetch: straight from data.economie.gouv.fr; the curated index carries forward from the committed file. */
+async function fetchFr() {
+  const raw = await fetchFrRaw();
+  const prev = readJson(path.join(OUT_DIR, 'fr-recalls.json'));
+  const ids = new Set(raw.records.map((r) => r.id));
+  const curatedModels = {};
+  for (const [slug, m] of Object.entries(prev.curatedModels || {})) {
+    curatedModels[slug] = { ...m, ficheIds: m.ficheIds.filter((id) => ids.has(id)) };
+  }
+  return buildFrFrom(raw, curatedModels, {
+    curatedAsOf: prev.curatedAsOf || prev.verifiedDate,
+    verificationMethod:
+      'Full export of the RappelConso V2 open-data sub-category "automobiles, motos, scooters" via the ' +
+      'data.economie.gouv.fr Explore v2.1 API on `fetched`, by scripts/vehicles.js fr --fetch; records are reshaped, ' +
+      'never edited. curatedModels is controle-technique-fiabilite.com\'s reviewed brand/model alias matching as of ' +
+      '`curatedAsOf`, carried forward by fiche id; fiches published since are matched by the whole-word text match.',
+  });
+}
+
+function buildFrFrom(raw, curatedModels, { verificationMethod, curatedAsOf } = {}) {
   const records = raw.records.map((r) => ({
     id: r.id,
     fiche: r.numero_fiche,
@@ -76,14 +151,6 @@ function buildFr() {
     ...(r.conduites_a_tenir_par_le_consommateur ? { advice: r.conduites_a_tenir_par_le_consommateur } : {}),
     link: r.lien_vers_la_fiche_rappel,
   })).sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
-
-  // Curated model index: the sibling site's reviewed alias matching (568
-  // fiches → 94 models on 2026-10-02). Stored as fiche ids so the record is
-  // never duplicated.
-  const curatedModels = {};
-  for (const [slug, m] of Object.entries(summary.models)) {
-    curatedModels[slug] = { make: m.make, model: m.model, ficheIds: m.recalls.map((r) => r.id) };
-  }
   const dates = records.map((r) => r.date).sort();
   const verifiedDate = day(raw.fetched);
   return {
@@ -96,10 +163,11 @@ function buildFr() {
     fetched: raw.fetched,
     verifiedDate,
     nextScheduledRefresh: plusOneMonth(verifiedDate),
-    verificationMethod:
+    verificationMethod: verificationMethod ||
       'Full export of the RappelConso V2 open-data sub-category "automobiles, motos, scooters" via the ' +
       'data.economie.gouv.fr Explore v2.1 API on `fetched`, as committed in the controle-technique repo; ' +
       'records are reshaped, never edited. curatedModels is that site\'s reviewed brand/model alias matching.',
+    ...(curatedAsOf ? { curatedAsOf } : {}),
     count: records.length,
     dateRange: { from: dates[0], to: dates[dates.length - 1] },
     curatedModelCount: Object.keys(curatedModels).length,
@@ -124,7 +192,111 @@ const titleCase = (s) => s.split('-').map((w) => w.charAt(0).toUpperCase() + w.s
 const jpDate = (d) => String(d || '').replace(/\//g, '-'); // 2026/01/28 → 2026-01-28
 
 function buildJp() {
-  const summary = readJson(path.join(MLIT_DIR, 'summary.json'));
+  return buildJpFrom(readJson(path.join(MLIT_DIR, 'summary.json')));
+}
+
+const MLIT_API = 'https://renrakuda.mlit.go.jp/mt/mt-estraier.cgi';
+const MLIT_DELAY_MS = 700;
+const MLIT_PAGE = 100;
+const MLIT_MAX_COMPLAINTS = 500; // sampled per model for the by-device breakdown, newest first
+
+/** shaken-data's normalize (data/mlit-api.js): NFKC, no spaces, dashes and ー → "-", upper case. */
+const mlitNorm = (s) => String(s ?? '').normalize('NFKC').replace(/[\s　]/g, '').replace(/[−–—―ー]/g, '-').toUpperCase();
+
+async function mlitGet(params) {
+  const qs = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== null && v !== undefined && v !== ''));
+  const url = `${MLIT_API}?${qs}`;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      // The API can end its data array with a trailing comma; MLIT's own front end strips it too.
+      const json = JSON.parse((await r.text()).replace(/,\s*(\]\s*\}\s*)$/, '$1'));
+      return json.data ?? [];
+    } catch (e) {
+      if (attempt >= 4) throw new Error(`MLIT ${url}: ${e.message}`);
+      await sleep(MLIT_DELAY_MS * 2 ** attempt * 2);
+    }
+  }
+}
+
+/** Every row of one query, newest first; refuses an answer shorter than the total MLIT reports. */
+async function mlitAll(params, label) {
+  const all = [];
+  let total = null;
+  for (let offset = 1; ; offset += MLIT_PAGE) {
+    const rows = await mlitGet({ ...params, offset, limit: MLIT_PAGE });
+    for (let i = rows.length - 1; i >= 0; i--) if (rows[i] && rows[i].count !== undefined) { total = parseInt(rows[i].count, 10); break; }
+    const items = rows.filter((r) => r && (r.recall_data_car_mlit_id !== undefined || r.release_data_car_mlit_control_no !== undefined));
+    all.push(...items);
+    await sleep(MLIT_DELAY_MS);
+    if (!items.length || (total !== null && all.length >= total)) break;
+  }
+  if (total !== null && all.length < total) throw new Error(`MLIT ${label}: got ${all.length} of ${total} rows`);
+  console.log(`  ${label}: ${all.length}`);
+  return all;
+}
+
+/** shaken-data's matchRecalls: a filing counts for a model when a 通称名 on any typeList, maker name removed and split on ／（）, equals a target. */
+function matchMlitRecalls(recalls, targets) {
+  return recalls.filter((rec) => {
+    const names = new Set();
+    for (const [k, v] of Object.entries(rec)) {
+      if (!/^typeList\d*$/.test(k) || !Array.isArray(v)) continue;
+      for (const tl of v) {
+        const cn = String(tl.recall_type_data_car_mlit_common_name ?? '').replace(tl.recall_type_data_car_mlit_car_name_code ?? '', '').replace(/[「」]/g, '');
+        for (const part of cn.split(/[／（）]/)) if (part) names.add(mlitNorm(part));
+      }
+    }
+    return targets.some((t) => names.has(t));
+  });
+}
+
+/** --fetch: the shaken-data summary.json shape, built from renrakuda.mlit.go.jp for the models in jp-models.json. */
+async function fetchJpSummary(manifest = readJson(path.join(OUT_DIR, 'jp-models.json'))) {
+  const makers = [...new Set(Object.values(manifest.models).map((m) => m.mlitMaker))];
+  const recallsBy = {}, complaintsBy = {};
+  for (const maker of makers) {
+    recallsBy[maker] = await mlitAll({ blog_id: 4, class: 'recalldatacar', car_name_code: maker, order_by: 'recall_data_car_mlit_notification_date', order_condition: 'STRD' }, `${maker} recall filings`);
+    complaintsBy[maker] = await mlitAll({ blog_id: 4, class: 'releasedatacar', release_data_car_mlit_car_name: maker, order_by: 'release_data_car_mlit_reception_date', order_condition: 'STRD' }, `${maker} owner reports`);
+  }
+  const models = {};
+  for (const [id, m] of Object.entries(manifest.models)) {
+    const recalls = matchMlitRecalls(recallsBy[m.mlitMaker], m.recallTargets).map((rec) => ({
+      notification_no: rec.recall_data_car_mlit_notification_no,
+      date: rec.recall_data_car_mlit_notification_date,
+      device: rec.recall_data_car_mlit_defective_device,
+      car_count: rec.recall_data_car_mlit_recall_car_count,
+      situation: rec.recall_data_car_mlit_situation_explanatory_text,
+      measures: rec.recall_data_car_mlit_measures_explanatory_text,
+      is_recall: rec.recall_data_car_mlit_recall_campaign_flag === '1',
+    }));
+    const names = new Set(m.complaintNames);
+    const items = complaintsBy[m.mlitMaker].filter((c) => names.has(mlitNorm(c.release_data_car_mlit_car_common_name)));
+    const sample = items.slice(0, MLIT_MAX_COMPLAINTS);
+    const byDevice = {};
+    for (const c of sample) { const d = c.release_data_car_mlit_defective_device || '不明'; byDevice[d] = (byDevice[d] ?? 0) + 1; }
+    models[id] = {
+      make: m.make, model: m.model, mlit_complaint_name: m.complaintLabel,
+      recall_count: recalls.length, recalls,
+      complaint_total: items.length, complaint_sampled: sample.length, complaint_by_device: byDevice,
+    };
+  }
+  return { generated: new Date().toISOString(), models };
+}
+
+async function fetchJp() {
+  const manifest = readJson(path.join(OUT_DIR, 'jp-models.json'));
+  return buildJpFrom(await fetchJpSummary(manifest), {
+    verificationMethod:
+      'Recall filings (class=recalldatacar) and owner reports (class=releasedatacar) pulled per maker from the MLIT ' +
+      'renrakuda API on `fetched` by scripts/vehicles.js jp --fetch, and matched to models exactly as the shaken-data ' +
+      `pipeline matches them, using its reviewed names exported to data/vehicles/jp-models.json (shaken-data@${manifest.exportedFrom.commit}); ` +
+      'the newest ≤500 reports per model are sampled for the by-device breakdown. Reshaped here, never edited.',
+  });
+}
+
+function buildJpFrom(summary, { verificationMethod } = {}) {
   const recalls = {};
   const models = {};
   let links = 0, complaints = 0;
@@ -171,7 +343,7 @@ function buildJp() {
     fetched: summary.generated,
     verifiedDate,
     nextScheduledRefresh: plusOneMonth(verifiedDate),
-    verificationMethod:
+    verificationMethod: verificationMethod ||
       'Recall filings (class=recalldatacar) pulled per maker and matched to models by MLIT common name; ' +
       'complaints (class=releasedatacar) counted per model with the newest ≤500 sampled for the by-device ' +
       'breakdown — the shaken-data repo pipeline as committed. Reshaped here, never edited.',
@@ -335,9 +507,36 @@ function datasetEntries(name, prev, data, metrics, { label = name, today = new D
   return entries;
 }
 
+/**
+ * Refuse a build that shrank by more than MAX_DROP against the committed file on any guarded size; pure.
+ * Returns the list of problems (empty = fine).
+ */
+function dropProblems(prev, data, guards, maxDrop = MAX_DROP) {
+  if (!prev) return [];
+  const out = [];
+  for (const [label, get] of guards) {
+    const before = get(prev), after = get(data);
+    if (typeof before !== 'number' || typeof after !== 'number' || before <= 0) continue;
+    if (after < before * (1 - maxDrop)) out.push(`${label}: ${before} → ${after} (−${Math.round((1 - after / before) * 1000) / 10}%)`);
+  }
+  return out;
+}
+
+const GUARDS = {
+  'fr-recalls': [['RappelConso automobile fiches', (d) => d.count]],
+  'jp-recalls': [['JP models', (d) => d.counts && d.counts.models], ['MLIT recall filings', (d) => d.counts && d.counts.recallFilings], ['MLIT owner complaints', (d) => d.counts && d.counts.complaints]],
+  // The served UK window drops its oldest year each January, so the guard watches the whole source CSV instead.
+  'uk-recalls': [['DVSA recalls in the source CSV', (d) => d.sourceCounts && d.sourceCounts.recalls]],
+};
+
 function writeDataset(name, data, metrics, opts) {
   const out = path.join(OUT_DIR, `${name}.json`);
   const prev = previousSnapshot(`data/vehicles/${name}.json`); // the committed file: a re-run before committing appends nothing new
+  const drops = dropProblems(prev, data, GUARDS[name] || []);
+  if (drops.length && process.env.VEHICLES_ALLOW_DROP !== '1') {
+    throw new Error(`${name}: refusing to write — more than ${MAX_DROP * 100}% smaller than the committed file (${drops.join('; ')}). ` +
+      'A partial upstream answer is the usual cause; nothing was written. VEHICLES_ALLOW_DROP=1 overrides after a check by hand.');
+  }
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(out, JSON.stringify(data) + '\n');
   const kb = Math.round(Buffer.byteLength(JSON.stringify(data)) / 1024);
@@ -346,17 +545,19 @@ function writeDataset(name, data, metrics, opts) {
 }
 
 async function main() {
-  const which = process.argv[2] || 'all';
-  if (!['all', 'fr', 'jp', 'uk'].includes(which)) throw new Error(`usage: node scripts/vehicles.js [all|fr|jp|uk] (got "${which}")`);
+  const args = process.argv.slice(2);
+  const fetchDirect = args.includes('--fetch');
+  const which = args.filter((a) => !a.startsWith('--'))[0] || 'all';
+  if (!['all', 'fr', 'jp', 'uk'].includes(which)) throw new Error(`usage: node scripts/vehicles.js [all|fr|jp|uk] [--fetch] (got "${which}")`);
   let incoming = [];
   if (which === 'all' || which === 'fr') {
-    incoming.push(...writeDataset('fr-recalls', buildFr(), [
+    incoming.push(...writeDataset('fr-recalls', fetchDirect ? await fetchFr() : buildFr(), [
       ['count', 'RappelConso automobile fiches', (d) => d.count],
       ['curated-fiches', 'fiches matched to curated models', (d) => d.curatedFicheCount],
     ], { label: 'RappelConso automobile recalls' }));
   }
   if (which === 'all' || which === 'jp') {
-    incoming.push(...writeDataset('jp-recalls', buildJp(), [
+    incoming.push(...writeDataset('jp-recalls', fetchDirect ? await fetchJp() : buildJp(), [
       ['recall-filings', 'MLIT recall filings matched to covered models', (d) => d.counts.recallFilings],
       ['complaints', 'MLIT owner complaints across covered models', (d) => d.counts.complaints],
     ], { label: 'MLIT recall filings and owner complaints' }));
@@ -377,4 +578,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message || e); process.exit(1); });
-module.exports = { buildFr, buildJp, buildUk, buildUkFrom, parseCsv, ukDate, datasetEntries, MODELS_EN, MAKES_EN, DVSA_CSV_URL, UK_YEARS_BACK };
+module.exports = { buildFr, buildFrFrom, buildJp, buildJpFrom, matchMlitRecalls, mlitNorm, dropProblems, GUARDS, buildUk, buildUkFrom, parseCsv, ukDate, datasetEntries, MODELS_EN, MAKES_EN, DVSA_CSV_URL, UK_YEARS_BACK };

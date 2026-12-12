@@ -1,0 +1,6571 @@
+{
+ "note": "Model list and reviewed MLIT name matching exported from the shakendata.com repo (scripts/dev/jp-models-manifest.mjs). recallTargets and complaintNames are already normalised (NFKC, no spaces, dashes → \"-\", upper case) and are matched exactly.",
+ "exportedFrom": {
+  "repo": "shaken-data",
+  "commit": "dc72b4e",
+  "exported": "2026-12-12"
+ },
+ "normalize": "NFKC; remove whitespace and U+3000; [−–—―ー] → \"-\"; upper case",
+ "count": 313,
+ "models": {
+  "bmw-1-series": {
+   "make": "BMW",
+   "model": "1シリーズ",
+   "mlitMaker": "ＢＭＷ",
+   "recallTargets": [
+    "1シリ-ズ",
+    "BMW120I",
+    "120I",
+    "BMW116I",
+    "116I",
+    "BMW118I",
+    "118I",
+    "BMW130I",
+    "130I",
+    "BMW118D",
+    "118D",
+    "BMW135Iク-ペ",
+    "135Iク-ペ"
+   ],
+   "complaintNames": [
+    "116I",
+    "120I",
+    "118I",
+    "135I",
+    "BMW116I",
+    "BMW118I",
+    "118D",
+    "130I",
+    "BMW118D",
+    "135Iク-ペ",
+    "116Iスポ-ツ",
+    "116ISPORT",
+    "120Iカブリオレ",
+    "116IMスポ-ツ",
+    "120IMスポ-ツ",
+    "130IMスポ-ツ",
+    "120Iク-ペ",
+    "120Iスポ-ツ",
+    "113I",
+    "116ISTYLE",
+    "118IM",
+    "BMW120I",
+    "BMW130I",
+    "BMW135Iク-ペ",
+    "1シリ-ズ"
+   ],
+   "complaintLabel": "116I ほか24表記"
+  },
+  "bmw-2-series": {
+   "make": "BMW",
+   "model": "2シリーズ",
+   "mlitMaker": "ＢＭＷ",
+   "recallTargets": [
+    "2シリ-ズ",
+    "BMW220I",
+    "220I"
+   ],
+   "complaintNames": [
+    "BMW218DGRANTOURER",
+    "218D",
+    "BMW218DACTIVETOURER",
+    "218I",
+    "218Dアクティブツアラ-",
+    "218Dグランツアラ-",
+    "218IACTIVETOUR",
+    "BMW218IACTIVETOURER",
+    "218DGRANTOURER",
+    "220I",
+    "BMW218Iグランク-ペ",
+    "218Iアクティブツアラ-",
+    "218IACTIVE",
+    "218IACTIVETOURER",
+    "BMW218Dグランツアラ-",
+    "235I",
+    "218DMスポ-ツ",
+    "220Iグランツアラ-",
+    "BMW225IXDR.A.T.",
+    "BMW218IGRANTOURER",
+    "BMW220I",
+    "2シリ-ズ"
+   ],
+   "complaintLabel": "ＢＭＷ　２１８ｄ　Ｇｒａｎ　Ｔｏｕｒｅｒ ほか21表記"
+  },
+  "bmw-3-series": {
+   "make": "BMW",
+   "model": "3シリーズ",
+   "mlitMaker": "ＢＭＷ",
+   "recallTargets": [
+    "3シリ-ズ",
+    "BMW320I",
+    "320I",
+    "BMW330I",
+    "330I",
+    "BMW328I",
+    "328I",
+    "BMW318I",
+    "318I",
+    "BMW320D",
+    "320D",
+    "BMW325I",
+    "325I",
+    "BMW325Iツ-リング",
+    "325Iツ-リング",
+    "BMW323I",
+    "323I",
+    "BMW320DXDRIVE",
+    "320DXDRIVE",
+    "BMW335I",
+    "335I",
+    "BMW318Iツ-リング",
+    "318Iツ-リング",
+    "BMW320Iツ-リング",
+    "320Iツ-リング",
+    "BMW335Iカブリオレ",
+    "335Iカブリオレ",
+    "BMW320Iク-ペ",
+    "320Iク-ペ",
+    "BMW335Iク-ペ",
+    "335Iク-ペ"
+   ],
+   "complaintNames": [
+    "320I",
+    "318I",
+    "335I",
+    "320D",
+    "325I",
+    "323I",
+    "320Iツ-リング",
+    "BMW320D",
+    "BMW320I",
+    "330I",
+    "318Iツ-リング",
+    "335Iツ-リング",
+    "320IMスポ-ツ",
+    "325Iツ-リング",
+    "BMW318I",
+    "328I",
+    "335Iク-ペ",
+    "BMW320DXDRIVETR.",
+    "335Iカブリオレ",
+    "320IXドライブ",
+    "BMW320DXDRIVE",
+    "BMW330E",
+    "325Iク-ペ",
+    "BMW320Iグランツ-リスモ",
+    "BMW320Iク-ペ",
+    "330E",
+    "320Dツ-リング",
+    "320DMスポ-ツ",
+    "BMW323I",
+    "BMW320Dグランツ-リスモ",
+    "318IM-SPORT",
+    "320Iク-ペ",
+    "318IMスポ-ツ",
+    "328Iツ-リングワゴン",
+    "318Iツ-リングMスポ-ツ",
+    "320Dツ-リングワゴン",
+    "323IM",
+    "320ILSXSRYL",
+    "320IXDRIVE",
+    "320DLUXURY",
+    "335IMスポ-ツ",
+    "335ILCI",
+    "328IMSPORTS",
+    "320IMSPORT",
+    "320Iラグジュアリ-",
+    "330EMSPORT",
+    "330IMスポ-ツ",
+    "340I",
+    "320Dツ-リングMスポ-ツ",
+    "320DXDRIVE",
+    "320DMSPORT",
+    "320ITURING",
+    "328IMスポ-ツ",
+    "320Iダイナミックパッケ-ジ",
+    "BMW335Iカブリオレ",
+    "BMW328I",
+    "BMW335I",
+    "BMW318Iツ-リングラグジュアリ-",
+    "BMW335Iク-ペ",
+    "BMW320ITOURING",
+    "320IA",
+    "BMW330I",
+    "BMW325I",
+    "BMW325Iツ-リング",
+    "BMW318Iツ-リング",
+    "BMW320Iツ-リング",
+    "3シリ-ズ"
+   ],
+   "complaintLabel": "320I ほか66表記"
+  },
+  "bmw-5-series": {
+   "make": "BMW",
+   "model": "5シリーズ",
+   "mlitMaker": "ＢＭＷ",
+   "recallTargets": [
+    "5シリ-ズ",
+    "BMW523I",
+    "523I",
+    "BMW530I",
+    "530I",
+    "BMW523D",
+    "523D",
+    "BMW528I",
+    "528I",
+    "BMW530Iツ-リング",
+    "530Iツ-リング",
+    "BMW523Iツ-リング",
+    "523Iツ-リング",
+    "BMW550I",
+    "550I",
+    "BMW523Dツ-リング",
+    "523Dツ-リング",
+    "BMW528Iツ-リング",
+    "528Iツ-リング",
+    "BMW525I",
+    "525I",
+    "BMW535I",
+    "535I",
+    "BMW523DXDRIVE",
+    "523DXDRIVE",
+    "BMW540I",
+    "540I",
+    "BMW525Iツ-リング",
+    "525Iツ-リング"
+   ],
+   "complaintNames": [
+    "525I",
+    "530I",
+    "528I",
+    "523I",
+    "525Iツ-リング",
+    "523D",
+    "BMW523D",
+    "545I",
+    "540I",
+    "528Iツ-リング",
+    "530Iツ-リング",
+    "535I",
+    "BMW523I",
+    "BMW523Dツ-リング",
+    "550I",
+    "530E",
+    "BMW523Iツ-リング",
+    "530IMスポ-ツ",
+    "530EMスポ-ツ",
+    "523Iツ-リング",
+    "525IMスポ-ツ",
+    "525Iツ-リングワゴン",
+    "523DT",
+    "523Dツ-リング",
+    "BMW525Iツ-リング",
+    "523Dツ-リングラジュアリ-",
+    "BMW535IXDRIVEツ-リング",
+    "525IM-SPORTS",
+    "BMW528I",
+    "BMW535Iツ-リング",
+    "BMW535I",
+    "BMW530I",
+    "BMW523DXDRIVEツ-リング",
+    "530IAR",
+    "BMW523DXDRIVE",
+    "BMW530EMスポ-ツ",
+    "525Iハイライン",
+    "BMW530Iツ-リング",
+    "BMW550I",
+    "BMW528Iツ-リング",
+    "BMW525I",
+    "523DXDRIVE",
+    "BMW540I",
+    "5シリ-ズ"
+   ],
+   "complaintLabel": "525I ほか43表記"
+  },
+  "bmw-7-series": {
+   "make": "BMW",
+   "model": "7シリーズ",
+   "mlitMaker": "ＢＭＷ",
+   "recallTargets": [
+    "7シリ-ズ",
+    "BMW740I",
+    "740I",
+    "BMW740DXDRIVE",
+    "740DXDRIVE",
+    "BMW750I",
+    "750I"
+   ],
+   "complaintNames": [
+    "760LI",
+    "740I",
+    "745I",
+    "750I",
+    "735I",
+    "750LI",
+    "740LI",
+    "BMW750LI",
+    "740D",
+    "BMW740I",
+    "BMW740LDXDRIVE",
+    "BMW740EIPERFOMANCE",
+    "BMW740DXDRIVE",
+    "760I",
+    "745LI",
+    "740DXDRIVE",
+    "BMW750I",
+    "7シリ-ズ"
+   ],
+   "complaintLabel": "７６０Ｌｉ ほか17表記"
+  },
+  "bmw-k1600": {
+   "make": "BMW",
+   "model": "K1600",
+   "mlitMaker": "ＢＭＷ",
+   "recallTargets": [
+    "K1600",
+    "BMWK1600GTL",
+    "K1600GTL",
+    "BMWK1300S",
+    "K1300S",
+    "BMWK1600GT",
+    "K1600GT",
+    "BMWK1300R",
+    "K1300R"
+   ],
+   "complaintNames": [
+    "K1300GT",
+    "K1600B",
+    "K1300S",
+    "K1600GT",
+    "K1300R",
+    "BMWK1600B",
+    "BMWK1600BGA",
+    "BMWK1600GT",
+    "BMWK1600GTL",
+    "K1600GTL",
+    "BMWK1300S",
+    "BMWK1300R",
+    "K1600"
+   ],
+   "complaintLabel": "Ｋ１３００ＧＴ ほか12表記"
+  },
+  "bmw-r1200": {
+   "make": "BMW",
+   "model": "R1200/R1250 (GS・RT ほか)",
+   "mlitMaker": "ＢＭＷ",
+   "recallTargets": [
+    "R1200/R1250(GS・RTほか)",
+    "BMWR1200GS",
+    "R1200GS"
+   ],
+   "complaintNames": [
+    "R1200RT",
+    "R1200GS",
+    "R1150RT",
+    "R1200ST",
+    "R1150GS",
+    "R1150RS",
+    "BMWR1250GS",
+    "R1200GS-A",
+    "R1200R",
+    "R1200RS",
+    "R1200S",
+    "R1200",
+    "R1150R",
+    "R1200GSアドベンチャ-",
+    "R1100RT",
+    "BMWR1200GS",
+    "R1150GSアドベンチャ-",
+    "R1250GS-A",
+    "R1250R",
+    "R1250RT",
+    "R1150Rロ-ドスタ-",
+    "R1250G",
+    "BMWR1250GS-A",
+    "BMWR1200R",
+    "BMWR1250RT",
+    "BMWR1200GS-A",
+    "R1200/R1250(GS・RTほか)"
+   ],
+   "complaintLabel": "Ｒ１２００ＲＴ ほか26表記"
+  },
+  "bmw-x1": {
+   "make": "BMW",
+   "model": "X1",
+   "mlitMaker": "ＢＭＷ",
+   "recallTargets": [
+    "X1",
+    "BMWX1XDRIVE20I",
+    "X1XDRIVE20I",
+    "BMWX1XDRIVE25I",
+    "X1XDRIVE25I",
+    "BMWX1XDRIVE18D",
+    "X1XDRIVE18D",
+    "BMWX1SDRIVE18I",
+    "X1SDRIVE18I"
+   ],
+   "complaintNames": [
+    "X1",
+    "BMWX1XDRIVE18D",
+    "BMWX1SDRIVE18I",
+    "BMWX1XDRIVE20I",
+    "X1XDRIVE",
+    "X1スポ-ツハイライン",
+    "X1XDRIVE20I",
+    "X118D",
+    "X1XDRIVE18DM",
+    "BMWX1",
+    "BMWX1SDRIVE20I",
+    "BMWX1XDRIVE20D",
+    "BMWX1XDRIVE25I",
+    "X1XDRIVE25I",
+    "X1XDRIVE18D",
+    "X1SDRIVE18I"
+   ],
+   "complaintLabel": "X1 ほか15表記"
+  },
+  "bmw-x3": {
+   "make": "BMW",
+   "model": "X3",
+   "mlitMaker": "ＢＭＷ",
+   "recallTargets": [
+    "X3",
+    "BMWX3XDRIVE20D",
+    "X3XDRIVE20D",
+    "BMWX3XDRIVE20I",
+    "X3XDRIVE20I"
+   ],
+   "complaintNames": [
+    "X3",
+    "BMWX3XDRIVE20D",
+    "BMWX3XDRIVE20I",
+    "X3XDRIVE20D",
+    "X3XDRIVE20DXLI",
+    "X3XDRIVE20DXL",
+    "X320D",
+    "BMWX3XDRIVE28I",
+    "X3XDRIVE20I"
+   ],
+   "complaintLabel": "X3 ほか8表記"
+  },
+  "bmw-x5": {
+   "make": "BMW",
+   "model": "X5",
+   "mlitMaker": "ＢＭＷ",
+   "recallTargets": [
+    "X5",
+    "BMWX5XDRIVE35D",
+    "X5XDRIVE35D",
+    "BMWX5XDRIVE50I",
+    "X5XDRIVE50I",
+    "BMWX5XDRIVE35I",
+    "X5XDRIVE35I",
+    "BMWX5"
+   ],
+   "complaintNames": [
+    "X5",
+    "BMWX5XDRIVE35D",
+    "X5XDRIVE35D",
+    "X5XDRIVE35I",
+    "X535DMスポ-ツ",
+    "X5D35",
+    "BMWX5XDRIVE50I",
+    "X5XDRIVE50I",
+    "BMWX5XDRIVE35I",
+    "BMWX5"
+   ],
+   "complaintLabel": "X5 ほか9表記"
+  },
+  "bmw-z4": {
+   "make": "BMW",
+   "model": "Z4",
+   "mlitMaker": "ＢＭＷ",
+   "recallTargets": [
+    "Z4",
+    "BMWZ4SDRIVE20I",
+    "Z4SDRIVE20I"
+   ],
+   "complaintNames": [
+    "Z4",
+    "Z435I",
+    "Z423I",
+    "Z4Mク-ペ",
+    "Z4ク-ペ",
+    "Z4SDRIVE23",
+    "Z4SDRIVE23I",
+    "Z42.3I",
+    "BMWZ4Mロ-ドスタ-",
+    "BMWZ4SDRIVE20I",
+    "BMWZ4SDRIVE23I",
+    "BMWZ4M40I",
+    "Z4SDRIVE20I"
+   ],
+   "complaintLabel": "Z4 ほか12表記"
+  },
+  "ktm-adventure": {
+   "make": "KTM",
+   "model": "ADVENTURE",
+   "mlitMaker": "ＫＴＭ",
+   "recallTargets": [
+    "ADVENTURE",
+    "1290SUPERADVENTURE",
+    "990ADVENTURE",
+    "950ADVENTSRE",
+    "990ADVENTSRE",
+    "390ADVENTURER",
+    "790ADVENTURE",
+    "790ADVENTURER",
+    "1190ADVENTURE",
+    "1190ADVENTURER",
+    "640ADVENTSRE",
+    "640ADVENTURE"
+   ],
+   "complaintNames": [
+    "950ADVENTSRE",
+    "790ADVENTURER.",
+    "790ADVENTURE",
+    "1290SUPERADVENTURE",
+    "990ADVENTURE",
+    "990ADVENTSRE",
+    "390ADVENTURER",
+    "790ADVENTURER",
+    "1190ADVENTURE",
+    "1190ADVENTURER",
+    "640ADVENTSRE",
+    "640ADVENTURE",
+    "ADVENTURE"
+   ],
+   "complaintLabel": "950ADVENTSRE ほか12表記"
+  },
+  "ktm-duke": {
+   "make": "KTM",
+   "model": "DUKE",
+   "mlitMaker": "ＫＴＭ",
+   "recallTargets": [
+    "DUKE",
+    "1290SUPERDUKER",
+    "690DUKE",
+    "125DUKE",
+    "390DUKE",
+    "990SUPERDUKER",
+    "990SUPERDUKE",
+    "990DUKE",
+    "250DUKE",
+    "690DUKER",
+    "1290SUPERDUKEGT",
+    "690DUKELDW47"
+   ],
+   "complaintNames": [
+    "200DUKE",
+    "690DUKE",
+    "125DUKE",
+    "790DUKE",
+    "390DUKE",
+    "KTM790DUKE",
+    "KTM390DUKE",
+    "1290SUPERDUKER",
+    "990SUPERDUKER",
+    "990SUPERDUKE",
+    "990DUKE",
+    "250DUKE",
+    "690DUKER",
+    "1290SUPERDUKEGT",
+    "690DUKELDW47",
+    "DUKE"
+   ],
+   "complaintLabel": "２００ＤＵＫＥ ほか15表記"
+  },
+  "ktm-exc": {
+   "make": "KTM",
+   "model": "EXC",
+   "mlitMaker": "ＫＴＭ",
+   "recallTargets": [
+    "EXC",
+    "200EXC",
+    "250EXC",
+    "250EXC-F",
+    "450EXC",
+    "500EXC",
+    "125EXC6DAYS",
+    "250EXC6DAYS",
+    "250EXC-F6DAYS",
+    "350EXC-F6DAYS",
+    "500EXC6DAYS",
+    "250EXCSIXDAYS",
+    "250EXC-FSIXDAYS",
+    "350EXC-F",
+    "350EXC-FSIXDAYS",
+    "400EXC",
+    "450EXCSIXDAYS",
+    "500EXCSIXDAYS",
+    "530EXCSIXDAYS",
+    "525EXCRRCA44"
+   ],
+   "complaintNames": [
+    "250EXC-F",
+    "200EXC",
+    "250EXC",
+    "450EXC",
+    "500EXC",
+    "125EXC6DAYS",
+    "250EXC6DAYS",
+    "250EXC-F6DAYS",
+    "350EXC-F6DAYS",
+    "500EXC6DAYS",
+    "250EXCSIXDAYS",
+    "250EXC-FSIXDAYS",
+    "350EXC-F",
+    "350EXC-FSIXDAYS",
+    "400EXC",
+    "450EXCSIXDAYS",
+    "500EXCSIXDAYS",
+    "530EXCSIXDAYS",
+    "525EXCRRCA44",
+    "EXC"
+   ],
+   "complaintLabel": "250EXC-F ほか19表記"
+  },
+  "audi-a1": {
+   "make": "アウディ",
+   "model": "A1",
+   "mlitMaker": "アウディ",
+   "recallTargets": [
+    "A1"
+   ],
+   "complaintNames": [
+    "A1",
+    "A1スポ-ツバック",
+    "アウディA1",
+    "A1TFSI",
+    "A1スポ-ツパック",
+    "アウディA1CC30T"
+   ],
+   "complaintLabel": "A1 ほか5表記"
+  },
+  "audi-a3": {
+   "make": "アウディ",
+   "model": "A3",
+   "mlitMaker": "アウディ",
+   "recallTargets": [
+    "A3",
+    "アウディA31.4TFSI",
+    "A31.4TFSI",
+    "アウディA3SB1.4T90KW",
+    "A3SB1.4T90KW",
+    "アウディA31.8T",
+    "A31.8T",
+    "アウディA31.8",
+    "A31.8",
+    "アウディA3セダン90KW",
+    "A3セダン90KW"
+   ],
+   "complaintNames": [
+    "A3",
+    "A3スポ-ツバック",
+    "アウディA330T",
+    "アウディA3セダン90KW",
+    "A3クワトロ",
+    "アウディA31.4TFSI",
+    "A31.4TFSI",
+    "A31.8Tスポ-ツバック",
+    "アウディA3SB1.4T90KW",
+    "A3スポ-ツ1.4FSI",
+    "A3TFSIクワトロ",
+    "A3スポ-ツバック1.4T",
+    "A3スポ-ツバック2.0T",
+    "A31.8TFSI",
+    "A3セダン",
+    "アウディA3SB",
+    "アウディA3",
+    "A3103KW",
+    "アウディA3SB30T",
+    "A31.4",
+    "アウディA31.8T",
+    "A3SB",
+    "アウディA3セダン1.8TQ",
+    "A3SB1.4T90KW",
+    "A31.8T",
+    "アウディA31.8",
+    "A31.8",
+    "A3セダン90KW"
+   ],
+   "complaintLabel": "A3 ほか27表記"
+  },
+  "audi-a4": {
+   "make": "アウディ",
+   "model": "A4",
+   "mlitMaker": "アウディ",
+   "recallTargets": [
+    "A4",
+    "アウディA4オ-ルロ-ド",
+    "A4オ-ルロ-ド",
+    "アウディA41.8",
+    "A41.8",
+    "アウディA42.6",
+    "A42.6",
+    "アウディA42.8クワトロ",
+    "A42.8クワトロ",
+    "アウディA41.4T",
+    "A41.4T",
+    "アウディA41.8Tクワトロ",
+    "A41.8Tクワトロ",
+    "アウディA445TQ",
+    "A445TQ",
+    "アウディA435T",
+    "A435T",
+    "アウディA42.4",
+    "A42.4",
+    "アウディA42.0TQ",
+    "A42.0TQ",
+    "アウディA42.0T",
+    "A42.0T"
+   ],
+   "complaintNames": [
+    "A4",
+    "A4アバント",
+    "A4アヴァント",
+    "A4アバントクワトロ",
+    "A4オ-ルロ-ド",
+    "A4オ-ルロ-ドクワトロ",
+    "アウディA4アバント2.0TQ",
+    "アウディA4オ-ルロ-ド",
+    "A4カブリオレ",
+    "A4セダン",
+    "A4クワトロ",
+    "A42.0クアトロ",
+    "アウディA435T",
+    "アウディA435TDI",
+    "アウディA42.0TQ",
+    "アウディA42.0T",
+    "A4アバント2.0クワトロ",
+    "A4クアトロスポ-ツSライン",
+    "A42.0TFSI",
+    "A42.0タ-ボクワトロ",
+    "A4アバントクワトロSLINE",
+    "A4アバント2.0TFSI",
+    "A42.0",
+    "A4アバントクアトロ",
+    "A4クアトロ",
+    "A4アバントQ2.0TFSI",
+    "A4アバントクアトロS",
+    "A4Sライン",
+    "A4アバント2.0TQ",
+    "A4セダン2.0クワトロ",
+    "A41.8T",
+    "アウディA4アバント2.0T",
+    "A4アバントクワトロ2.0T",
+    "アウディA4アバント2.0TFSIQ",
+    "アウディA4アバント1.8T",
+    "アウディA41.4T",
+    "アウディA4",
+    "アウディA445TQ",
+    "アウディA41.8",
+    "A41.8",
+    "アウディA42.6",
+    "A42.6",
+    "アウディA42.8クワトロ",
+    "A42.8クワトロ",
+    "A41.4T",
+    "アウディA41.8Tクワトロ",
+    "A41.8Tクワトロ",
+    "A445TQ",
+    "A435T",
+    "アウディA42.4",
+    "A42.4",
+    "A42.0TQ",
+    "A42.0T"
+   ],
+   "complaintLabel": "A4 ほか52表記"
+  },
+  "audi-a5": {
+   "make": "アウディ",
+   "model": "A5",
+   "mlitMaker": "アウディ",
+   "recallTargets": [
+    "A5",
+    "アウディA5SB2.0TQ",
+    "A5SB2.0TQ",
+    "アウディA5SB45TQ",
+    "A5SB45TQ",
+    "アウディA5カブリオレ2.0TQ",
+    "A5カブリオレ2.0TQ"
+   ],
+   "complaintNames": [
+    "A5",
+    "A5スポ-ツバック",
+    "アウディA5",
+    "アウディA5SB2.0TQ",
+    "A5カブリオレ",
+    "A5スポ-ツバッククワトロ",
+    "A52.0TFSIクワトロ",
+    "A5ク-ペ",
+    "アウディA53.2Q",
+    "アウディA5SB45TQ",
+    "A5SB2.0TQ",
+    "A5SB45TQ",
+    "アウディA5カブリオレ2.0TQ",
+    "A5カブリオレ2.0TQ"
+   ],
+   "complaintLabel": "A5 ほか13表記"
+  },
+  "audi-a6": {
+   "make": "アウディ",
+   "model": "A6",
+   "mlitMaker": "アウディ",
+   "recallTargets": [
+    "A6",
+    "アウディA655TQ",
+    "A655TQ",
+    "アウディA645TQ",
+    "A645TQ",
+    "アウディA63.0TQ",
+    "A63.0TQ",
+    "アウディA640TDIQ",
+    "A640TDIQ",
+    "アウディA6オ-ルロ-ド",
+    "A6オ-ルロ-ド"
+   ],
+   "complaintNames": [
+    "A6",
+    "A6アバント",
+    "A6オ-ルロ-ド",
+    "アウディA645TQ",
+    "アウディA63.0TQ",
+    "アウディA6アバント2.8Q",
+    "アウディA640TDIQ",
+    "アウディA62.0TQ",
+    "A6ハイブリッド",
+    "A6オ-ルロ-ドクワトロ",
+    "A6・A8",
+    "A6アバント2.8FSI",
+    "A6オ-ルロ-ドクアトロ",
+    "A6ALLROAD",
+    "A6ディ-ゼル",
+    "アウディA6オ-ルロ-ド3.2Qエアサス",
+    "アウディA6オ-ルロ-ド",
+    "A6セダン",
+    "アウディA655TQ",
+    "アウディA6アバント",
+    "A655TQ",
+    "A645TQ",
+    "A63.0TQ",
+    "A640TDIQ"
+   ],
+   "complaintLabel": "A6 ほか23表記"
+  },
+  "audi-q3": {
+   "make": "アウディ",
+   "model": "Q3",
+   "mlitMaker": "アウディ",
+   "recallTargets": [
+    "Q3",
+    "アウディQ31.4T",
+    "Q31.4T",
+    "アウディQ32.0TQ132KW",
+    "Q32.0TQ132KW",
+    "アウディQ32.0TQ162KW",
+    "Q32.0TQ162KW"
+   ],
+   "complaintNames": [
+    "Q3",
+    "アウディQ335T",
+    "Q31.4TFSI",
+    "Q3スポ-ツ",
+    "アウディQ335TDIQ",
+    "アウディQ31.4T",
+    "Q31.4T",
+    "アウディQ32.0TQ132KW",
+    "Q32.0TQ132KW",
+    "アウディQ32.0TQ162KW",
+    "Q32.0TQ162KW"
+   ],
+   "complaintLabel": "Q3 ほか10表記"
+  },
+  "audi-q5": {
+   "make": "アウディ",
+   "model": "Q5",
+   "mlitMaker": "アウディ",
+   "recallTargets": [
+    "Q5",
+    "アウディQ52.0TQ",
+    "Q52.0TQ",
+    "アウディQ540TDIQ",
+    "Q540TDIQ",
+    "アウディQ545TQ",
+    "Q545TQ",
+    "アウディQ545TQエアサス",
+    "Q545TQエアサス",
+    "アウディQ540TDIQエアサス",
+    "Q540TDIQエアサス"
+   ],
+   "complaintNames": [
+    "Q5",
+    "アウディQ52.0TQ",
+    "アウディQ5TDIQ",
+    "アウディQ540TDIQ",
+    "Q52.0TQ",
+    "Q540TDIQ",
+    "アウディQ545TQ",
+    "Q545TQ",
+    "アウディQ545TQエアサス",
+    "Q545TQエアサス",
+    "アウディQ540TDIQエアサス",
+    "Q540TDIQエアサス"
+   ],
+   "complaintLabel": "Q5 ほか11表記"
+  },
+  "audi-q7": {
+   "make": "アウディ",
+   "model": "Q7",
+   "mlitMaker": "アウディ",
+   "recallTargets": [
+    "Q7",
+    "アウディQ755TQエアサス",
+    "Q755TQエアサス",
+    "アウディQ755TQ",
+    "Q755TQ",
+    "アウディQ73.0TQエアサス",
+    "Q73.0TQエアサス",
+    "アウディQ73.0TQ",
+    "Q73.0TQ",
+    "アウディQ745TQエアサス",
+    "Q745TQエアサス"
+   ],
+   "complaintNames": [
+    "Q7",
+    "Q72.0TQ",
+    "Q755TFSIクワトロ",
+    "Q73.0T",
+    "アウディQ755TQ",
+    "アウディQ755TQエアサス",
+    "Q755TQエアサス",
+    "Q755TQ",
+    "アウディQ73.0TQエアサス",
+    "Q73.0TQエアサス",
+    "アウディQ73.0TQ",
+    "Q73.0TQ",
+    "アウディQ745TQエアサス",
+    "Q745TQエアサス"
+   ],
+   "complaintLabel": "Q7 ほか13表記"
+  },
+  "audi-tt": {
+   "make": "アウディ",
+   "model": "TT",
+   "mlitMaker": "アウディ",
+   "recallTargets": [
+    "TT",
+    "アウディTTS",
+    "TTS"
+   ],
+   "complaintNames": [
+    "TT",
+    "TTク-ペ",
+    "TTロ-ドスタ-",
+    "アウディTTク-ペ1.8T",
+    "アウディTT2.0TQ",
+    "アウディTT45TQ",
+    "アウディTTSロ-ドスタ-",
+    "TTタ-ボ",
+    "TTコンバ-チブル",
+    "TTSク-ペ",
+    "TTク-ペクワトロ",
+    "TTS-LINE",
+    "TTRS",
+    "アウディTTク-ペ2.0TQ",
+    "TTS",
+    "アウディTTロ-ドスタ-3.2Q",
+    "アウディTTロ-ドスタ-2.0TQ",
+    "アウディTT1.8T",
+    "アウディTTS"
+   ],
+   "complaintLabel": "TT ほか18表記"
+  },
+  "kawasaki-klx": {
+   "make": "カワサキ",
+   "model": "KLX",
+   "mlitMaker": "カワサキ",
+   "recallTargets": [
+    "KLX",
+    "KLX250",
+    "KLX125",
+    "KLX230",
+    "KLX230S"
+   ],
+   "complaintNames": [
+    "KLX230",
+    "KLX250",
+    "KLX230S",
+    "KLX230SM",
+    "KLX125",
+    "KLX"
+   ],
+   "complaintLabel": "KLX230 ほか5表記"
+  },
+  "kawasaki-ninja-250": {
+   "make": "カワサキ",
+   "model": "Ninja 250",
+   "mlitMaker": "カワサキ",
+   "recallTargets": [
+    "NINJA250",
+    "ニンジャ250R",
+    "ニンジャ250ABSSEVE",
+    "ニンジャ250",
+    "ニンジャ250ABS"
+   ],
+   "complaintNames": [
+    "NINJA250SL",
+    "ニンジャ250R",
+    "ニンジャ250",
+    "NINJA250R",
+    "NINJA250",
+    "ニンジャ250SL",
+    "ニンジャ250ABS",
+    "ニンジャ250ABSSEVE"
+   ],
+   "complaintLabel": "Ｎｉｎｊａ２５０　ＳＬ ほか7表記"
+  },
+  "kawasaki-ninja-h2": {
+   "make": "カワサキ",
+   "model": "Ninja H2",
+   "mlitMaker": "カワサキ",
+   "recallTargets": [
+    "NINJAH2",
+    "NINJAH2SX他",
+    "NINJAH2CARBON",
+    "NINJAH2SX",
+    "NINJAH2SXSE",
+    "NINJAH2SXSE+"
+   ],
+   "complaintNames": [
+    "NINJAH2",
+    "NINJAH2SXSE",
+    "NINJAH2SXSE+",
+    "NINJAH2SX他",
+    "NINJAH2CARBON",
+    "NINJAH2SX"
+   ],
+   "complaintLabel": "Ninja H2 ほか5表記"
+  },
+  "kawasaki-ninja-zx-10r": {
+   "make": "カワサキ",
+   "model": "Ninja ZX-10R",
+   "mlitMaker": "カワサキ",
+   "recallTargets": [
+    "NINJAZX-10R",
+    "NINJAZX-10RR",
+    "NINJAZX-10RSE"
+   ],
+   "complaintNames": [
+    "ZX-10R",
+    "NINJAZX-10R",
+    "NINJAZX-10RR",
+    "NINJAZX-10RSE"
+   ],
+   "complaintLabel": "ＺＸ－１０Ｒ ほか3表記"
+  },
+  "kawasaki-w800": {
+   "make": "カワサキ",
+   "model": "W800",
+   "mlitMaker": "カワサキ",
+   "recallTargets": [
+    "W800",
+    "W800STREET",
+    "W800CAFE"
+   ],
+   "complaintNames": [
+    "W800",
+    "W800STREET",
+    "W800CAFE"
+   ],
+   "complaintLabel": "W800 ほか2表記"
+  },
+  "kawasaki-z900rs": {
+   "make": "カワサキ",
+   "model": "Z900RS",
+   "mlitMaker": "カワサキ",
+   "recallTargets": [
+    "Z900RS",
+    "Z900RSCAFE"
+   ],
+   "complaintNames": [
+    "Z900RS",
+    "Z900RS50TH",
+    "Z900RSCAFE"
+   ],
+   "complaintLabel": "Z900RS ほか2表記"
+  },
+  "jeep-grand-cherokee": {
+   "make": "ジープ",
+   "model": "グランドチェロキー",
+   "mlitMaker": "ジープ",
+   "recallTargets": [
+    "グランドチェロキ-",
+    "グランドチェロキ-L",
+    "ジ-プ・グランドチェロキ-",
+    "・グランドチェロキ-"
+   ],
+   "complaintNames": [
+    "グランドチェロキ-",
+    "グランドチェロキ-Sリミテッド",
+    "グランドチェロキ-L",
+    "ジ-プ・グランドチェロキ-",
+    "・グランドチェロキ-"
+   ],
+   "complaintLabel": "グランドチェロキ- ほか4表記"
+  },
+  "jeep-wrangler": {
+   "make": "ジープ",
+   "model": "ラングラー",
+   "mlitMaker": "ジープ",
+   "recallTargets": [
+    "ラングラ-",
+    "ラングラ-アンリミテッド",
+    "ラングラ-・アンリミテッド",
+    "ジ-プ・ラングラ-アンリミテッド",
+    "・ラングラ-アンリミテッド",
+    "ジ-プ・ラングラ-",
+    "・ラングラ-"
+   ],
+   "complaintNames": [
+    "ラングラ-アンリミテッド",
+    "ラングラ-",
+    "ラングラ-サハラ",
+    "ラングラ-ルビコン",
+    "JLラングラ-アンリミテッド",
+    "ラングラ-JL",
+    "ジ-プラングラ-",
+    "ラングラ-JKアンリミテッド",
+    "ラングラ-・アンリミテッド",
+    "ジ-プ・ラングラ-アンリミテッド",
+    "・ラングラ-アンリミテッド",
+    "ジ-プ・ラングラ-",
+    "・ラングラ-"
+   ],
+   "complaintLabel": "ラングラ-アンリミテッド ほか12表記"
+  },
+  "jeep-renegade": {
+   "make": "ジープ",
+   "model": "レネゲード",
+   "mlitMaker": "ジープ",
+   "recallTargets": [
+    "レネゲ-ド"
+   ],
+   "complaintNames": [
+    "レネゲ-ド",
+    "レネゲ-ドトレイルホ-ク",
+    "レネゲ-ト"
+   ],
+   "complaintLabel": "レネゲ-ド ほか2表記"
+  },
+  "citroen-c3": {
+   "make": "シトロエン",
+   "model": "C3",
+   "mlitMaker": "シトロエン",
+   "recallTargets": [
+    "C3",
+    "C3エアクロス",
+    "C3プルリエル"
+   ],
+   "complaintNames": [
+    "C3",
+    "C3エアクロス",
+    "C3エクスクル-シブ",
+    "C3SHINE",
+    "C3プルリエル"
+   ],
+   "complaintLabel": "C3 ほか4表記"
+  },
+  "citroen-c4": {
+   "make": "シトロエン",
+   "model": "C4",
+   "mlitMaker": "シトロエン",
+   "recallTargets": [
+    "C4",
+    "C4カクタス"
+   ],
+   "complaintNames": [
+    "C4",
+    "C4VTS",
+    "C4カクタス",
+    "C4エクスクル-シブ",
+    "C41.6T",
+    "C4PICASSO"
+   ],
+   "complaintLabel": "C4 ほか5表記"
+  },
+  "citroen-c4-picasso": {
+   "make": "シトロエン",
+   "model": "C4ピカソ",
+   "mlitMaker": "シトロエン",
+   "recallTargets": [
+    "C4ピカソ",
+    "C4スペ-スツアラ-"
+   ],
+   "complaintNames": [
+    "C4ピカソ",
+    "グランドC4ピカソ",
+    "C4スペ-スツアラ-",
+    "C4グランドピカソ",
+    "グランドC4スペ-スツアラ-",
+    "C4ピカソシャイン"
+   ],
+   "complaintLabel": "C4ピカソ ほか5表記"
+  },
+  "jaguar-xf": {
+   "make": "ジャガー",
+   "model": "XF",
+   "mlitMaker": "ジャガー",
+   "recallTargets": [
+    "XF",
+    "XFAWD",
+    "XFR",
+    "XFスポ-ツブレ-ク",
+    "XF3.0",
+    "XFPREMISMLSXSRY",
+    "XF4.2",
+    "XFSSPERV8",
+    "XF250PS",
+    "XFPREM.LUX",
+    "XF300PS/XE250PS",
+    "XF300PS",
+    "XF200PS",
+    "XFPORT."
+   ],
+   "complaintNames": [
+    "XF",
+    "XFスポ-ツブレイク",
+    "XFPREM.LUX.4.2V8",
+    "XFAWD",
+    "XFR",
+    "XFスポ-ツブレ-ク",
+    "XF3.0",
+    "XFPREMISMLSXSRY",
+    "XF4.2",
+    "XFSSPERV8",
+    "XF250PS",
+    "XFPREM.LUX",
+    "XF300PS/XE250PS",
+    "XF300PS",
+    "XF200PS",
+    "XFPORT."
+   ],
+   "complaintLabel": "XF ほか15表記"
+  },
+  "suzuki-kei": {
+   "make": "スズキ",
+   "model": "Kei",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "KEI",
+    "KEIワ-クス",
+    "KEIスポ-ツ"
+   ],
+   "complaintNames": [
+    "KEI",
+    "KEIワ-クス",
+    "KEIスポ-ツ"
+   ],
+   "complaintLabel": "ＫＥＩ ほか2表記"
+  },
+  "suzuki-sx4": {
+   "make": "スズキ",
+   "model": "SX4",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "SX4",
+    "SX4S-CROSS"
+   ],
+   "complaintNames": [
+    "SX4",
+    "SX4S-CROSS"
+   ],
+   "complaintLabel": "SX4 ほか1表記"
+  },
+  "suzuki-address": {
+   "make": "スズキ",
+   "model": "アドレス",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "アドレス",
+    "アドレス110",
+    "アドレスV50",
+    "アドレスV125"
+   ],
+   "complaintNames": [
+    "アドレスV125G",
+    "アドレスV125",
+    "アドレス125",
+    "アドレス110",
+    "アドレスV50",
+    "アドレスV125S",
+    "アドレスV50G",
+    "アドレス50",
+    "アドレス125S",
+    "アドレス",
+    "アドレスV50UZ50X"
+   ],
+   "complaintLabel": "アドレスＶ１２５Ｇ ほか10表記"
+  },
+  "suzuki-alto": {
+   "make": "スズキ",
+   "model": "アルト",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "アルト",
+    "アルトワ-クス",
+    "アルトタ-ボRS",
+    "アルトバン",
+    "アルトエコ",
+    "アルトX",
+    "アルトFAGS"
+   ],
+   "complaintNames": [
+    "アルト",
+    "アルトワ-クス",
+    "アルトタ-ボRS",
+    "アルトバン",
+    "アルトエコ",
+    "アルトX",
+    "アルトFAGS"
+   ],
+   "complaintLabel": "アルト ほか6表記"
+  },
+  "suzuki-ignis": {
+   "make": "スズキ",
+   "model": "イグニス",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "イグニス"
+   ],
+   "complaintNames": [
+    "イグニス"
+   ],
+   "complaintLabel": "イグニス"
+  },
+  "suzuki-escudo": {
+   "make": "スズキ",
+   "model": "エスクード",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "エスク-ド"
+   ],
+   "complaintNames": [
+    "エスク-ド"
+   ],
+   "complaintLabel": "エスクード"
+  },
+  "suzuki-every": {
+   "make": "スズキ",
+   "model": "エブリイ",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "エブリイ",
+    "エブリィ",
+    "エブリイバン",
+    "エブリイプラス"
+   ],
+   "complaintNames": [
+    "エブリイ",
+    "エブリイバン",
+    "エブリイプラス",
+    "エブリィ"
+   ],
+   "complaintLabel": "エブリイ ほか3表記"
+  },
+  "suzuki-every-wagon": {
+   "make": "スズキ",
+   "model": "エブリイワゴン",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "エブリイワゴン",
+    "エブリイワゴンスポ-ツ"
+   ],
+   "complaintNames": [
+    "エブリイワゴン",
+    "エブリイワゴンスポ-ツ"
+   ],
+   "complaintLabel": "エブリイ　ワゴン ほか1表記"
+  },
+  "suzuki-kizashi": {
+   "make": "スズキ",
+   "model": "キザシ",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "キザシ"
+   ],
+   "complaintNames": [
+    "キザシ"
+   ],
+   "complaintLabel": "キザシ"
+  },
+  "suzuki-carry": {
+   "make": "スズキ",
+   "model": "キャリイ",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "キャリイ"
+   ],
+   "complaintNames": [
+    "キャリイ"
+   ],
+   "complaintLabel": "キャリイ"
+  },
+  "suzuki-xbee": {
+   "make": "スズキ",
+   "model": "クロスビー",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "クロスビ-",
+    "XBEE"
+   ],
+   "complaintNames": [
+    "クロスビ-",
+    "XBEE"
+   ],
+   "complaintLabel": "クロスビー ほか1表記"
+  },
+  "suzuki-jimny": {
+   "make": "スズキ",
+   "model": "ジムニー",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "ジムニ-",
+    "ジムニ-ワイド"
+   ],
+   "complaintNames": [
+    "ジムニ-",
+    "ジムニ-ワイド"
+   ],
+   "complaintLabel": "ジムニー ほか1表記"
+  },
+  "suzuki-jimny-sierra": {
+   "make": "スズキ",
+   "model": "ジムニーシエラ",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "ジムニ-シエラ"
+   ],
+   "complaintNames": [
+    "ジムニ-シエラ"
+   ],
+   "complaintLabel": "ジムニー　シエラ"
+  },
+  "suzuki-swift": {
+   "make": "スズキ",
+   "model": "スイフト",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "スイフト",
+    "スイフトRS",
+    "スイフトハイブリッド",
+    "スイフトスポ-ツ",
+    "スイフトハイブリッドRS",
+    "スイフトRSハイブリッド"
+   ],
+   "complaintNames": [
+    "スイフト",
+    "スイフトRS",
+    "スイフトハイブリッド",
+    "スイフトスポ-ツ",
+    "スイフトハイブリッドRS",
+    "スイフトRSハイブリッド"
+   ],
+   "complaintLabel": "ｽｲﾌﾄ ほか5表記"
+  },
+  "suzuki-skywave": {
+   "make": "スズキ",
+   "model": "スカイウェイブ",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "スカイウェイブ"
+   ],
+   "complaintNames": [
+    "スカイウェイブ",
+    "スカイウェイブ250",
+    "スカイウェイブ650",
+    "スカイウェイブ400",
+    "スカイウェイブ250S",
+    "スカイウェイブ650トライク",
+    "スカイウェイブ650LX",
+    "スカイウェイブ250タイプM",
+    "スカイウェイブM",
+    "スカイウェイブ250LTD",
+    "スカイウェイブタイプM"
+   ],
+   "complaintLabel": "スカイウェイブ ほか10表記"
+  },
+  "suzuki-spacia": {
+   "make": "スズキ",
+   "model": "スペーシア",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "スペ-シア",
+    "スペ-シアカスタム",
+    "スペ-シアハイブリッド",
+    "スペ-シアカスタムハイブリッド",
+    "スペ-シアカスタムタ-ボ"
+   ],
+   "complaintNames": [
+    "スペ-シア",
+    "スペ-シアカスタム",
+    "スペ-シアハイブリッド",
+    "スペ-シアカスタムハイブリッド",
+    "スペ-シアカスタムタ-ボ"
+   ],
+   "complaintLabel": "スペーシア ほか4表記"
+  },
+  "suzuki-cervo": {
+   "make": "スズキ",
+   "model": "セルボ",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "セルボ"
+   ],
+   "complaintNames": [
+    "セルボ"
+   ],
+   "complaintLabel": "セルボ"
+  },
+  "suzuki-solio": {
+   "make": "スズキ",
+   "model": "ソリオ",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "ソリオ",
+    "ソリオバンディット",
+    "ソリオハイブリッド"
+   ],
+   "complaintNames": [
+    "ソリオ",
+    "ソリオバンディット",
+    "ソリオハイブリッド"
+   ],
+   "complaintLabel": "ソリオ ほか2表記"
+  },
+  "suzuki-hustler": {
+   "make": "スズキ",
+   "model": "ハスラー",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "ハスラ-"
+   ],
+   "complaintNames": [
+    "ハスラ-"
+   ],
+   "complaintLabel": "ハスラー"
+  },
+  "suzuki-palette": {
+   "make": "スズキ",
+   "model": "パレット",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "パレット",
+    "パレットSW"
+   ],
+   "complaintNames": [
+    "パレット",
+    "パレットSW"
+   ],
+   "complaintLabel": "パレット ほか1表記"
+  },
+  "suzuki-lapin": {
+   "make": "スズキ",
+   "model": "ラパン",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "ラパン",
+    "アルトラパン"
+   ],
+   "complaintNames": [
+    "アルトラパン",
+    "ラパン"
+   ],
+   "complaintLabel": "アルトラパン ほか1表記"
+  },
+  "suzuki-landy": {
+   "make": "スズキ",
+   "model": "ランディ",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "ランディ"
+   ],
+   "complaintNames": [
+    "ランディ"
+   ],
+   "complaintLabel": "ランディ"
+  },
+  "suzuki-lets": {
+   "make": "スズキ",
+   "model": "レッツ",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "レッツ"
+   ],
+   "complaintNames": [
+    "レッツ4",
+    "レッツ",
+    "レッツ5",
+    "レッツ2",
+    "レッツ4バスケット",
+    "レッツ5G",
+    "レッツ2STD",
+    "レッツフォ-バスケット"
+   ],
+   "complaintLabel": "レッツ４ ほか7表記"
+  },
+  "suzuki-wagon-r": {
+   "make": "スズキ",
+   "model": "ワゴンR",
+   "mlitMaker": "スズキ",
+   "recallTargets": [
+    "ワゴンR",
+    "ワゴンRスティングレ-",
+    "ワゴンRハイブリッド",
+    "ワゴンRワイド",
+    "ワゴンRプラス"
+   ],
+   "complaintNames": [
+    "ワゴンR",
+    "ワゴンRスティングレ-",
+    "ワゴンRハイブリッド",
+    "ワゴンRワイド",
+    "ワゴンRプラス"
+   ],
+   "complaintLabel": "ワゴンR ほか4表記"
+  },
+  "subaru-brz": {
+   "make": "スバル",
+   "model": "BRZ",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "BRZ"
+   ],
+   "complaintNames": [
+    "BRZ"
+   ],
+   "complaintLabel": "BRZ"
+  },
+  "subaru-wrx": {
+   "make": "スバル",
+   "model": "WRX",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "WRX",
+    "WRXSTI",
+    "WRX-STI",
+    "インプレッサWRXSTI",
+    "インプレッサWRX"
+   ],
+   "complaintNames": [
+    "WRX",
+    "WRXSTI",
+    "WRX-STI",
+    "インプレッサWRXSTI",
+    "インプレッサWRX"
+   ],
+   "complaintLabel": "ＷＲＸ ほか4表記"
+  },
+  "subaru-xv": {
+   "make": "スバル",
+   "model": "XV",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "XV",
+    "XVハイブリッド",
+    "XVHYBRID",
+    "インプレッサXV"
+   ],
+   "complaintNames": [
+    "XV",
+    "XVハイブリッド",
+    "XVHYBRID",
+    "インプレッサXV"
+   ],
+   "complaintLabel": "XV ほか3表記"
+  },
+  "subaru-outback": {
+   "make": "スバル",
+   "model": "アウトバック",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "アウトバック",
+    "レガシィアウトバック",
+    "レガシィランカスタ-"
+   ],
+   "complaintNames": [
+    "アウトバック",
+    "レガシィアウトバック",
+    "レガシィランカスタ-"
+   ],
+   "complaintLabel": "アウトバック ほか2表記"
+  },
+  "subaru-impreza": {
+   "make": "スバル",
+   "model": "インプレッサ",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "インプレッサ",
+    "インプレッサスポ-ツ",
+    "インプレッサG4",
+    "インプレッサSTI",
+    "インプレッサSPORT",
+    "インプレッサワゴン",
+    "インプレッサスポ-ツワゴン"
+   ],
+   "complaintNames": [
+    "インプレッサ",
+    "インプレッサスポ-ツ",
+    "インプレッサG4",
+    "インプレッサSTI",
+    "インプレッサSPORT",
+    "インプレッサワゴン",
+    "インプレッサスポ-ツワゴン"
+   ],
+   "complaintLabel": "インプレッサ ほか6表記"
+  },
+  "subaru-exiga": {
+   "make": "スバル",
+   "model": "エクシーガ",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "エクシ-ガ",
+    "エクシ-ガGT",
+    "エクシ-ガSTI"
+   ],
+   "complaintNames": [
+    "エクシ-ガ",
+    "エクシ-ガGT",
+    "エクシ-ガSTI"
+   ],
+   "complaintLabel": "エクシーガ ほか2表記"
+  },
+  "subaru-justy": {
+   "make": "スバル",
+   "model": "ジャスティ",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "ジャスティ"
+   ],
+   "complaintNames": [
+    "ジャスティ"
+   ],
+   "complaintLabel": "ジャスティ"
+  },
+  "subaru-solterra": {
+   "make": "スバル",
+   "model": "ソルテラ",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "ソルテラ"
+   ],
+   "complaintNames": [
+    "ソルテラ"
+   ],
+   "complaintLabel": "ソルテラ"
+  },
+  "subaru-dias": {
+   "make": "スバル",
+   "model": "ディアス",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "ディアス",
+    "ディアスワゴン",
+    "サンバ-ディアス",
+    "サンバ-ディアスワゴン"
+   ],
+   "complaintNames": [
+    "ディアス",
+    "ディアスワゴン",
+    "サンバ-ディアス",
+    "サンバ-ディアスワゴン"
+   ],
+   "complaintLabel": "ディアス ほか3表記"
+  },
+  "subaru-trezia": {
+   "make": "スバル",
+   "model": "トレジア",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "トレジア"
+   ],
+   "complaintNames": [
+    "トレジア"
+   ],
+   "complaintLabel": "トレジア"
+  },
+  "subaru-forester": {
+   "make": "スバル",
+   "model": "フォレスター",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "フォレスタ-"
+   ],
+   "complaintNames": [
+    "フォレスタ-"
+   ],
+   "complaintLabel": "フォレスター"
+  },
+  "subaru-pleo": {
+   "make": "スバル",
+   "model": "プレオ",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "プレオ",
+    "プレオカスタム",
+    "プレオバン"
+   ],
+   "complaintNames": [
+    "プレオ",
+    "プレオカスタム",
+    "プレオバン",
+    "プレオプラス"
+   ],
+   "complaintLabel": "プレオ ほか3表記"
+  },
+  "subaru-levorg": {
+   "make": "スバル",
+   "model": "レヴォーグ",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "レヴォ-グ",
+    "レヴォ-グSTISPORT"
+   ],
+   "complaintNames": [
+    "レヴォ-グ",
+    "レヴォ-グSTISPORT"
+   ],
+   "complaintLabel": "レヴォーグ ほか1表記"
+  },
+  "subaru-legacy": {
+   "make": "スバル",
+   "model": "レガシィ",
+   "mlitMaker": "スバル",
+   "recallTargets": [
+    "レガシィ",
+    "レガシィツ-リングワゴン",
+    "レガシィB4",
+    "レガシィワゴン",
+    "レガシィGT",
+    "レガシィセダン"
+   ],
+   "complaintNames": [
+    "レガシィ",
+    "レガシィツ-リングワゴン",
+    "レガシィB4",
+    "レガシィワゴン",
+    "レガシィGT",
+    "レガシィセダン"
+   ],
+   "complaintLabel": "レガシィ ほか5表記"
+  },
+  "daihatsu-atrai": {
+   "make": "ダイハツ",
+   "model": "アトレー",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "アトレ-",
+    "アトレ-ワゴン",
+    "アトレ-カスタムタ-ボRS",
+    "アトレ-タ-ボ"
+   ],
+   "complaintNames": [
+    "アトレ-",
+    "アトレ-カスタムタ-ボRS",
+    "アトレ-タ-ボ",
+    "アトレ-ワゴン"
+   ],
+   "complaintLabel": "アトレー ほか3表記"
+  },
+  "daihatsu-wake": {
+   "make": "ダイハツ",
+   "model": "ウェイク",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "ウェイク"
+   ],
+   "complaintNames": [
+    "ウェイク"
+   ],
+   "complaintLabel": "ウェイク"
+  },
+  "daihatsu-esse": {
+   "make": "ダイハツ",
+   "model": "エッセ",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "エッセ",
+    "エッセカスタム"
+   ],
+   "complaintNames": [
+    "エッセ",
+    "エッセカスタム"
+   ],
+   "complaintLabel": "エッセ ほか1表記"
+  },
+  "daihatsu-cast": {
+   "make": "ダイハツ",
+   "model": "キャスト",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "キャスト",
+    "キャストスポ-ツ"
+   ],
+   "complaintNames": [
+    "キャスト",
+    "キャストスポ-ツ"
+   ],
+   "complaintLabel": "キャスト ほか1表記"
+  },
+  "daihatsu-canbus": {
+   "make": "ダイハツ",
+   "model": "キャンバス",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "キャンバス",
+    "ム-ヴキャンバス"
+   ],
+   "complaintNames": [
+    "ム-ヴキャンバス",
+    "キャンバス"
+   ],
+   "complaintLabel": "ムーヴキャンバス ほか1表記"
+  },
+  "daihatsu-sonica": {
+   "make": "ダイハツ",
+   "model": "ソニカ",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "ソニカ"
+   ],
+   "complaintNames": [
+    "ソニカ"
+   ],
+   "complaintLabel": "ソニカ"
+  },
+  "daihatsu-taft": {
+   "make": "ダイハツ",
+   "model": "タフト",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "タフト"
+   ],
+   "complaintNames": [
+    "タフト"
+   ],
+   "complaintLabel": "タフト"
+  },
+  "daihatsu-tanto": {
+   "make": "ダイハツ",
+   "model": "タント",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "タント",
+    "タントカスタム",
+    "タントカスタムRS",
+    "タントカスタムRSタ-ボ"
+   ],
+   "complaintNames": [
+    "タント",
+    "タントカスタム",
+    "タントカスタムRS",
+    "タントカスタムRSタ-ボ"
+   ],
+   "complaintLabel": "タント ほか3表記"
+  },
+  "daihatsu-tanto-exe": {
+   "make": "ダイハツ",
+   "model": "タントエグゼ",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "タントエグゼ"
+   ],
+   "complaintNames": [
+    "タントエグゼ"
+   ],
+   "complaintLabel": "タント　エグゼ"
+  },
+  "daihatsu-terios-kid": {
+   "make": "ダイハツ",
+   "model": "テリオスキッド",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "テリオスキッド"
+   ],
+   "complaintNames": [
+    "テリオスキッド"
+   ],
+   "complaintLabel": "テリオス　キッド"
+  },
+  "daihatsu-thor": {
+   "make": "ダイハツ",
+   "model": "トール",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "ト-ル"
+   ],
+   "complaintNames": [
+    "ト-ル"
+   ],
+   "complaintLabel": "トール"
+  },
+  "daihatsu-hijet": {
+   "make": "ダイハツ",
+   "model": "ハイゼット",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "ハイゼット",
+    "ハイゼットカ-ゴ",
+    "ハイゼットトラック",
+    "ハイゼットバン",
+    "ハイゼットタ-ボ"
+   ],
+   "complaintNames": [
+    "ハイゼット",
+    "ハイゼットバン",
+    "ハイゼットタ-ボ",
+    "ハイゼットカ-ゴ",
+    "ハイゼットトラック"
+   ],
+   "complaintLabel": "ハイゼット ほか4表記"
+  },
+  "daihatsu-mira": {
+   "make": "ダイハツ",
+   "model": "ミラ",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "ミラ",
+    "ミラカスタム",
+    "ミラタ-ボ",
+    "ミラカスタムRS",
+    "ミラバン"
+   ],
+   "complaintNames": [
+    "ミラ",
+    "ミラカスタム",
+    "ミラタ-ボ",
+    "ミラカスタムRS",
+    "ミラバン"
+   ],
+   "complaintLabel": "ミラ ほか4表記"
+  },
+  "daihatsu-mira-e-s": {
+   "make": "ダイハツ",
+   "model": "ミライース",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "ミライ-ス"
+   ],
+   "complaintNames": [
+    "ミライ-ス"
+   ],
+   "complaintLabel": "ミラ イース"
+  },
+  "daihatsu-mira-tocot": {
+   "make": "ダイハツ",
+   "model": "ミラトコット",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "ミラトコット",
+    "トコット"
+   ],
+   "complaintNames": [
+    "トコット",
+    "ミラトコット"
+   ],
+   "complaintLabel": "トコット ほか1表記"
+  },
+  "daihatsu-move": {
+   "make": "ダイハツ",
+   "model": "ムーブ",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "ム-ブ",
+    "ム-ヴ",
+    "ム-ヴカスタム",
+    "ム-ヴRS"
+   ],
+   "complaintNames": [
+    "ム-ヴ",
+    "ム-ヴカスタム",
+    "ム-ヴRS",
+    "ム-ブ"
+   ],
+   "complaintLabel": "ムーヴ ほか3表記"
+  },
+  "daihatsu-rocky": {
+   "make": "ダイハツ",
+   "model": "ロッキー",
+   "mlitMaker": "ダイハツ",
+   "recallTargets": [
+    "ロッキ-"
+   ],
+   "complaintNames": [
+    "ロッキ-"
+   ],
+   "complaintLabel": "ロッキー"
+  },
+  "tesla-model-3": {
+   "make": "テスラ",
+   "model": "モデル3",
+   "mlitMaker": "テスラ",
+   "recallTargets": [
+    "モデル3",
+    "MODEL3",
+    "MODEL3RWD",
+    "MODEL3AWD"
+   ],
+   "complaintNames": [
+    "MODEL3",
+    "モデル3",
+    "モデル3AWD",
+    "MODEL3AWD",
+    "モデル3RWD",
+    "MODEL3RWD"
+   ],
+   "complaintLabel": "MODEL3 ほか5表記"
+  },
+  "ducati-diavel": {
+   "make": "ドゥカティ",
+   "model": "ディアベル",
+   "mlitMaker": "ドゥカティ",
+   "recallTargets": [
+    "ディアベル",
+    "DIAVEL",
+    "DIAVELCARBON",
+    "XDIAVELS",
+    "DIAVELAMG",
+    "XDIAVEL",
+    "DIAVELCROMO",
+    "DIAVELDARK",
+    "DIAVELSTRIPE",
+    "DIAVELSTRADA",
+    "ディアベルV4",
+    "Xディアベル",
+    "XディアベルS"
+   ],
+   "complaintNames": [
+    "ディアベル",
+    "Xディアベル",
+    "XディアベルS",
+    "ディアベルダ-ク",
+    "XDIAVEL",
+    "ディアベルAMG",
+    "ディアベルストラ-ダ",
+    "DIAVEL",
+    "DIAVELCARBON",
+    "XDIAVELS",
+    "DIAVELAMG",
+    "DIAVELCROMO",
+    "DIAVELDARK",
+    "DIAVELSTRIPE",
+    "DIAVELSTRADA",
+    "ディアベルV4"
+   ],
+   "complaintLabel": "ディアベル ほか15表記"
+  },
+  "ducati-panigale": {
+   "make": "ドゥカティ",
+   "model": "パニガーレ",
+   "mlitMaker": "ドゥカティ",
+   "recallTargets": [
+    "パニガ-レ",
+    "パニガ-レV4",
+    "パニガ-レV4S",
+    "パニガ-レV4スペチャ-レ",
+    "パニガ-レV4R",
+    "パニガ-レV4/V4S/V4トリコロ-レ",
+    "パニガ-レV4/パニガ-レV4S",
+    "パニガ-レV4/V4S/V4SP",
+    "パニガ-レV4パニガ-レV4S",
+    "パニガ-レV4SP2",
+    "パニガ-レV42022WCR",
+    "パニガ-レV2",
+    "パニガ-レR"
+   ],
+   "complaintNames": [
+    "パニガ-レ959",
+    "パニガ-レR",
+    "パニガ-レV4S",
+    "パニガ-レV4",
+    "パニガ-レV4スペチャ-レ",
+    "パニガ-レV4R",
+    "パニガ-レV4/V4S/V4トリコロ-レ",
+    "パニガ-レV4/パニガ-レV4S",
+    "パニガ-レV4/V4S/V4SP",
+    "パニガ-レV4パニガ-レV4S",
+    "パニガ-レV4SP2",
+    "パニガ-レV42022WCR",
+    "パニガ-レV2",
+    "パニガ-レ"
+   ],
+   "complaintLabel": "パニガーレ９５９ ほか13表記"
+  },
+  "ducati-multistrada": {
+   "make": "ドゥカティ",
+   "model": "ムルティストラーダ",
+   "mlitMaker": "ドゥカティ",
+   "recallTargets": [
+    "ムルティストラ-ダ",
+    "MULTISTRADA1200",
+    "MULTISTRADA1200SSPORT",
+    "MULTISTRADA1200SPIKESPEAK",
+    "MULTISTRADA1200ABS",
+    "MULTISTRADA1200STOSRINGEDITION",
+    "MULTISTRADA1200SSPORTEDITION",
+    "MULTISTRADA1200S",
+    "ムルティストラ-ダV4S",
+    "ムルティストラ-ダ1260S",
+    "ムルティストラ-ダ1260PP",
+    "ムルティストラ-ダ1200S/PP",
+    "ムルティストラ-ダ1200/S",
+    "ムルティストラ-ダ1200/S/PP",
+    "ムルティストラ-ダ1200S",
+    "ムルティストラ-ダ1200エンデュ-ロ",
+    "ムルティストラ-ダ950",
+    "MULTISTRADA1200STOSRING",
+    "MULTISTRADA1200SGRANTSRISMO"
+   ],
+   "complaintNames": [
+    "ムルティストラ-ダ1200",
+    "ムルティストラ-ダ",
+    "MULTISTRADA1200",
+    "ムルティストラ-ダ1260S",
+    "ムルティストラ-ダ1200S",
+    "ムルティストラ-ダ1200エンデュ-ロ",
+    "MULTISTRADA1200SSPORT",
+    "MULTISTRADA1200SPIKESPEAK",
+    "MULTISTRADA1200ABS",
+    "MULTISTRADA1200STOSRINGEDITION",
+    "MULTISTRADA1200SSPORTEDITION",
+    "MULTISTRADA1200S",
+    "ムルティストラ-ダV4S",
+    "ムルティストラ-ダ1260PP",
+    "ムルティストラ-ダ1200S/PP",
+    "ムルティストラ-ダ1200/S",
+    "ムルティストラ-ダ1200/S/PP",
+    "ムルティストラ-ダ950",
+    "MULTISTRADA1200STOSRING",
+    "MULTISTRADA1200SGRANTSRISMO"
+   ],
+   "complaintLabel": "ムルティストラーダ１２００ ほか19表記"
+  },
+  "ducati-monster": {
+   "make": "ドゥカティ",
+   "model": "モンスター",
+   "mlitMaker": "ドゥカティ",
+   "recallTargets": [
+    "モンスタ-",
+    "MONSTER1100EVO",
+    "MONSTER796ABS",
+    "モンスタ-1200",
+    "モンスタ-821",
+    "モンスタ-1200S",
+    "モンスタ-1200R",
+    "モンスタ-1200S/Sストライプ"
+   ],
+   "complaintNames": [
+    "モンスタ-1200",
+    "モンスタ-1200S",
+    "モンスタ-1100EVO",
+    "MONSTER1100EVO",
+    "モンスタ-696",
+    "モンスタ-S4R",
+    "モンスタ-",
+    "MONSTER1200",
+    "モンスタ-937",
+    "MONSTER796ABS",
+    "モンスタ-821",
+    "モンスタ-1200R",
+    "モンスタ-1200S/Sストライプ"
+   ],
+   "complaintLabel": "モンスタ-1200 ほか12表記"
+  },
+  "toyota-bb": {
+   "make": "トヨタ",
+   "model": "bB",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "BB"
+   ],
+   "complaintNames": [
+    "BB"
+   ],
+   "complaintLabel": "bB"
+  },
+  "toyota-c-hr": {
+   "make": "トヨタ",
+   "model": "C-HR",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "C-HR",
+    "C-HRハイブリッド"
+   ],
+   "complaintNames": [
+    "C-HR",
+    "C-HRハイブリッド"
+   ],
+   "complaintLabel": "C-HR ほか1表記"
+  },
+  "toyota-gr86": {
+   "make": "トヨタ",
+   "model": "GR86",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "GR86"
+   ],
+   "complaintNames": [
+    "GR86"
+   ],
+   "complaintLabel": "GR86"
+  },
+  "toyota-jpn-taxi": {
+   "make": "トヨタ",
+   "model": "JPN TAXI",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "JPNTAXI",
+    "JPNタクシ-",
+    "ジャパンタクシ-"
+   ],
+   "complaintNames": [
+    "JPNTAXI",
+    "JPNタクシ-",
+    "ジャパンタクシ-"
+   ],
+   "complaintLabel": "JPN TAXI ほか2表記"
+  },
+  "toyota-rav4": {
+   "make": "トヨタ",
+   "model": "RAV4",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "RAV4",
+    "RAV4ハイブリッド",
+    "RAV4PHV"
+   ],
+   "complaintNames": [
+    "RAV4",
+    "RAV4ハイブリッド",
+    "RAV4PHV"
+   ],
+   "complaintLabel": "RAV4 ほか2表記"
+  },
+  "toyota-aqua": {
+   "make": "トヨタ",
+   "model": "アクア",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "アクア"
+   ],
+   "complaintNames": [
+    "アクア"
+   ],
+   "complaintLabel": "アクア"
+  },
+  "toyota-allion": {
+   "make": "トヨタ",
+   "model": "アリオン",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "アリオン"
+   ],
+   "complaintNames": [
+    "アリオン"
+   ],
+   "complaintLabel": "アリオン"
+  },
+  "toyota-alphard": {
+   "make": "トヨタ",
+   "model": "アルファード",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "アルファ-ド",
+    "アルファ-ドハイブリッド"
+   ],
+   "complaintNames": [
+    "アルファ-ド",
+    "アルファ-ドハイブリッド"
+   ],
+   "complaintLabel": "アルファード ほか1表記"
+  },
+  "toyota-ist": {
+   "make": "トヨタ",
+   "model": "イスト",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "イスト",
+    "IST"
+   ],
+   "complaintNames": [
+    "イスト",
+    "IST"
+   ],
+   "complaintLabel": "イスト ほか1表記"
+  },
+  "toyota-vanguard": {
+   "make": "トヨタ",
+   "model": "ヴァンガード",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ヴァンガ-ド"
+   ],
+   "complaintNames": [
+    "ヴァンガ-ド"
+   ],
+   "complaintLabel": "ヴァンガード"
+  },
+  "toyota-wish": {
+   "make": "トヨタ",
+   "model": "ウィッシュ",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ウィッシュ"
+   ],
+   "complaintNames": [
+    "ウィッシュ"
+   ],
+   "complaintLabel": "ウィッシュ"
+  },
+  "toyota-vitz": {
+   "make": "トヨタ",
+   "model": "ヴィッツ",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ヴィッツ"
+   ],
+   "complaintNames": [
+    "ヴィッツ"
+   ],
+   "complaintLabel": "ヴィッツ"
+  },
+  "toyota-vellfire": {
+   "make": "トヨタ",
+   "model": "ヴェルファイア",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ヴェルファイア",
+    "ヴェルファイアハイブリッド"
+   ],
+   "complaintNames": [
+    "ヴェルファイア",
+    "ヴェルファイアハイブリッド"
+   ],
+   "complaintLabel": "ヴェルファイア ほか1表記"
+  },
+  "toyota-voxy": {
+   "make": "トヨタ",
+   "model": "ヴォクシー",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ヴォクシ-",
+    "ヴォクシ-ハイブリッド"
+   ],
+   "complaintNames": [
+    "ヴォクシ-",
+    "ヴォクシ-ハイブリッド"
+   ],
+   "complaintLabel": "ヴォクシー ほか1表記"
+  },
+  "toyota-esquire": {
+   "make": "トヨタ",
+   "model": "エスクァイア",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "エスクァイア",
+    "エスクァイアハイブリッド"
+   ],
+   "complaintNames": [
+    "エスクァイア",
+    "エスクァイアハイブリッド"
+   ],
+   "complaintLabel": "エスクァイア ほか1表記"
+  },
+  "toyota-estima": {
+   "make": "トヨタ",
+   "model": "エスティマ",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "エスティマ",
+    "エスティマハイブリッド"
+   ],
+   "complaintNames": [
+    "エスティマ",
+    "エスティマハイブリッド"
+   ],
+   "complaintLabel": "エスティマ ほか1表記"
+  },
+  "toyota-auris": {
+   "make": "トヨタ",
+   "model": "オーリス",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "オ-リス",
+    "オ-リスハイブリッド"
+   ],
+   "complaintNames": [
+    "オ-リス",
+    "オ-リスハイブリッド"
+   ],
+   "complaintLabel": "オーリス ほか1表記"
+  },
+  "toyota-camry": {
+   "make": "トヨタ",
+   "model": "カムリ",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "カムリ",
+    "カムリハイブリッド"
+   ],
+   "complaintNames": [
+    "カムリ",
+    "カムリハイブリッド"
+   ],
+   "complaintLabel": "カムリ ほか1表記"
+  },
+  "toyota-corolla": {
+   "make": "トヨタ",
+   "model": "カローラ",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "カロ-ラ",
+    "カロ-ラハイブリッド",
+    "カロ-ラツ-リング",
+    "カロ-ラツ-リングワゴン",
+    "カロ-ラセダン",
+    "カロ-ラワゴン",
+    "カロ-ラバン"
+   ],
+   "complaintNames": [
+    "カロ-ラ",
+    "カロ-ラハイブリッド",
+    "カロ-ラツ-リング",
+    "カロ-ラツ-リングワゴン",
+    "カロ-ラセダン",
+    "カロ-ラワゴン",
+    "カロ-ラバン"
+   ],
+   "complaintLabel": "カローラ ほか6表記"
+  },
+  "toyota-corolla-axio": {
+   "make": "トヨタ",
+   "model": "カローラアクシオ",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "カロ-ラアクシオ",
+    "カロ-ラアクシオハイブリッド"
+   ],
+   "complaintNames": [
+    "カロ-ラアクシオ",
+    "カロ-ラアクシオハイブリッド"
+   ],
+   "complaintLabel": "カローラ　アクシオ ほか1表記"
+  },
+  "toyota-corolla-cross": {
+   "make": "トヨタ",
+   "model": "カローラクロス",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "カロ-ラクロス"
+   ],
+   "complaintNames": [
+    "カロ-ラクロス"
+   ],
+   "complaintLabel": "カローラクロス"
+  },
+  "toyota-corolla-sport": {
+   "make": "トヨタ",
+   "model": "カローラスポーツ",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "カロ-ラスポ-ツ",
+    "カロ-ラスポ-ツハイブリッド"
+   ],
+   "complaintNames": [
+    "カロ-ラスポ-ツ",
+    "カロ-ラスポ-ツハイブリッド"
+   ],
+   "complaintLabel": "カローラ　スポーツ ほか1表記"
+  },
+  "toyota-corolla-fielder": {
+   "make": "トヨタ",
+   "model": "カローラフィールダー",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "カロ-ラフィ-ルダ-",
+    "カロ-ラフィ-ルダ-ハイブリッド"
+   ],
+   "complaintNames": [
+    "カロ-ラフィ-ルダ-",
+    "カロ-ラフィ-ルダ-ハイブリッド"
+   ],
+   "complaintLabel": "カローラ　フィールダー ほか1表記"
+  },
+  "toyota-crown": {
+   "make": "トヨタ",
+   "model": "クラウン",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "クラウン",
+    "クラウンハイブリッド",
+    "クラウンクロスオ-バ-",
+    "クラウンスポ-ツ",
+    "クラウンアスリ-ト",
+    "クラウンロイヤルサル-ン",
+    "クラウンエステ-ト",
+    "クラウンアスリ-トハイブリッド"
+   ],
+   "complaintNames": [
+    "クラウン",
+    "クラウンハイブリッド",
+    "クラウンクロスオ-バ-",
+    "クラウンスポ-ツ",
+    "クラウンアスリ-ト",
+    "クラウンロイヤルサル-ン",
+    "クラウンエステ-ト",
+    "クラウンアスリ-トハイブリッド"
+   ],
+   "complaintLabel": "クラウン ほか7表記"
+  },
+  "toyota-sienta": {
+   "make": "トヨタ",
+   "model": "シエンタ",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "シエンタ",
+    "シエンタハイブリッド"
+   ],
+   "complaintNames": [
+    "シエンタ",
+    "シエンタハイブリッド"
+   ],
+   "complaintLabel": "シエンタ ほか1表記"
+  },
+  "toyota-spade": {
+   "make": "トヨタ",
+   "model": "スペイド",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "スペイド"
+   ],
+   "complaintNames": [
+    "スペイド"
+   ],
+   "complaintLabel": "スペイド"
+  },
+  "toyota-townace": {
+   "make": "トヨタ",
+   "model": "タウンエース",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "タウンエ-ス",
+    "タウンエ-スバン"
+   ],
+   "complaintNames": [
+    "タウンエ-ス",
+    "タウンエ-スバン"
+   ],
+   "complaintLabel": "タウンエース ほか1表記"
+  },
+  "toyota-noah": {
+   "make": "トヨタ",
+   "model": "ノア",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ノア",
+    "ノアハイブリッド"
+   ],
+   "complaintNames": [
+    "ノア",
+    "ノアハイブリッド"
+   ],
+   "complaintLabel": "ノア ほか1表記"
+  },
+  "toyota-hiace": {
+   "make": "トヨタ",
+   "model": "ハイエース",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ハイエ-ス",
+    "ハイエ-スバン",
+    "ハイエ-スワゴン",
+    "ハイエ-スワイドワゴン"
+   ],
+   "complaintNames": [
+    "ハイエ-ス",
+    "ハイエ-スバン",
+    "ハイエ-スワゴン",
+    "ハイエ-スワイドワゴン"
+   ],
+   "complaintLabel": "ハイエース ほか3表記"
+  },
+  "toyota-passo": {
+   "make": "トヨタ",
+   "model": "パッソ",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "パッソ",
+    "パッソMODA"
+   ],
+   "complaintNames": [
+    "パッソ",
+    "パッソMODA"
+   ],
+   "complaintLabel": "パッソ ほか1表記"
+  },
+  "toyota-harrier": {
+   "make": "トヨタ",
+   "model": "ハリアー",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ハリア-",
+    "ハリア-ハイブリッド"
+   ],
+   "complaintNames": [
+    "ハリア-",
+    "ハリア-ハイブリッド"
+   ],
+   "complaintLabel": "ハリアー ほか1表記"
+  },
+  "toyota-prius": {
+   "make": "トヨタ",
+   "model": "プリウス",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "プリウス",
+    "プリウスPHV",
+    "プリウスPHEV"
+   ],
+   "complaintNames": [
+    "プリウス",
+    "プリウスPHV",
+    "プリウスPHEV"
+   ],
+   "complaintLabel": "プリウス ほか2表記"
+  },
+  "toyota-premio": {
+   "make": "トヨタ",
+   "model": "プレミオ",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "プレミオ"
+   ],
+   "complaintNames": [
+    "プレミオ"
+   ],
+   "complaintLabel": "プレミオ"
+  },
+  "toyota-mark-x": {
+   "make": "トヨタ",
+   "model": "マークX",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "マ-クX",
+    "マ-クエックス"
+   ],
+   "complaintNames": [
+    "マ-クX",
+    "マ-クエックス"
+   ],
+   "complaintLabel": "マークX ほか1表記"
+  },
+  "toyota-yaris": {
+   "make": "トヨタ",
+   "model": "ヤリス",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ヤリス",
+    "ヤリスハイブリッド"
+   ],
+   "complaintNames": [
+    "ヤリス",
+    "ヤリスハイブリッド"
+   ],
+   "complaintLabel": "ヤリス ほか1表記"
+  },
+  "toyota-yaris-cross": {
+   "make": "トヨタ",
+   "model": "ヤリスクロス",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ヤリスクロス"
+   ],
+   "complaintNames": [
+    "ヤリスクロス"
+   ],
+   "complaintLabel": "ヤリス　クロス"
+  },
+  "toyota-raize": {
+   "make": "トヨタ",
+   "model": "ライズ",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ライズ"
+   ],
+   "complaintNames": [
+    "ライズ"
+   ],
+   "complaintLabel": "ライズ"
+  },
+  "toyota-ractis": {
+   "make": "トヨタ",
+   "model": "ラクティス",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ラクティス"
+   ],
+   "complaintNames": [
+    "ラクティス"
+   ],
+   "complaintLabel": "ラクティス"
+  },
+  "toyota-land-cruiser": {
+   "make": "トヨタ",
+   "model": "ランドクルーザー",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ランドクル-ザ-",
+    "ランドクル-ザ-100",
+    "ランドクル-ザ-70",
+    "ランドクル-ザ-80",
+    "ランドクル-ザ-ワゴン"
+   ],
+   "complaintNames": [
+    "ランドクル-ザ-",
+    "ランドクル-ザ-100",
+    "ランドクル-ザ-70",
+    "ランドクル-ザ-80",
+    "ランドクル-ザ-ワゴン"
+   ],
+   "complaintLabel": "ランドクルーザー ほか4表記"
+  },
+  "toyota-land-cruiser-prado": {
+   "make": "トヨタ",
+   "model": "ランドクルーザープラド",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ランドクル-ザ-プラド"
+   ],
+   "complaintNames": [
+    "ランドクル-ザ-プラド"
+   ],
+   "complaintLabel": "ランドクルーザー　プラド"
+  },
+  "toyota-roomy": {
+   "make": "トヨタ",
+   "model": "ルーミー",
+   "mlitMaker": "トヨタ",
+   "recallTargets": [
+    "ル-ミ-",
+    "ル-ミ-カスタム",
+    "ル-ミ-カスタムGT"
+   ],
+   "complaintNames": [
+    "ル-ミ-",
+    "ル-ミ-カスタム",
+    "ル-ミ-カスタムGT"
+   ],
+   "complaintLabel": "ルーミー ほか2表記"
+  },
+  "triumph-street-triple": {
+   "make": "トライアンフ",
+   "model": "ストリートトリプル",
+   "mlitMaker": "トライアンフ",
+   "recallTargets": [
+    "ストリ-トトリプル",
+    "ストリ-トトリプルR",
+    "ストリ-トトリプルRS",
+    "ストリ-トトリプルRLOW"
+   ],
+   "complaintNames": [
+    "ストリ-トトリプルR",
+    "ストリ-トトリプル",
+    "ストリ-トトリプル85",
+    "ストリ-トトリプルRS",
+    "ストリ-トトリプルRLOW"
+   ],
+   "complaintLabel": "ストリ-トトリプルR ほか4表記"
+  },
+  "triumph-speed-triple": {
+   "make": "トライアンフ",
+   "model": "スピードトリプル",
+   "mlitMaker": "トライアンフ",
+   "recallTargets": [
+    "スピ-ドトリプル",
+    "スピ-ドトリプルRS",
+    "スピ-ドトリプルRR",
+    "スピ-ドトリプルRABS",
+    "スピ-ドトリプルS",
+    "スピ-ドトリプルR",
+    "スピ-ドトリプル1050"
+   ],
+   "complaintNames": [
+    "スピ-ドトリプルRS",
+    "スピ-ドトリプル",
+    "スピ-ドトリプルRR",
+    "スピ-ドトリプルRABS",
+    "スピ-ドトリプルS",
+    "スピ-ドトリプルR",
+    "スピ-ドトリプル1050"
+   ],
+   "complaintLabel": "スピ-ドトリプルRS ほか6表記"
+  },
+  "triumph-thruxton": {
+   "make": "トライアンフ",
+   "model": "スラクストン",
+   "mlitMaker": "トライアンフ",
+   "recallTargets": [
+    "スラクストン",
+    "スラクストンR",
+    "スラクストンTFC",
+    "スラクストンEFI"
+   ],
+   "complaintNames": [
+    "スラクストンRS",
+    "スラクストン",
+    "スラクストンR",
+    "スラクストンTFC",
+    "スラクストンEFI"
+   ],
+   "complaintLabel": "スラクストンＲＳ ほか4表記"
+  },
+  "triumph-tiger": {
+   "make": "トライアンフ",
+   "model": "タイガー",
+   "mlitMaker": "トライアンフ",
+   "recallTargets": [
+    "タイガ-",
+    "タイガ-800ABS",
+    "タイガ-スポ-ツ",
+    "タイガ-800",
+    "タイガ-800XC",
+    "タイガ-800XCABS",
+    "タイガ-エクスプロ-ラ-",
+    "タイガ-エクスプロ-ラ-XC",
+    "タイガ-1200GTPRO",
+    "タイガ-1200GTエクスプロ-ラ",
+    "タイガ-900GT",
+    "タイガ-900GTプロ",
+    "タイガ-900ラリ-",
+    "タイガ-900ラリ-プロ",
+    "タイガ-1200XRT",
+    "タイガ-1200XCA",
+    "タイガ-1200デザ-トエディション"
+   ],
+   "complaintNames": [
+    "タイガ-エクスプロ-ラ-",
+    "タイガ-800",
+    "タイガ-800ABS",
+    "タイガ-800XCX",
+    "タイガ-800XC",
+    "タイガ-1200XRT",
+    "タイガ-スポ-ツ",
+    "タイガ-800XCABS",
+    "タイガ-エクスプロ-ラ-XC",
+    "タイガ-",
+    "タイガ-1200GTPRO",
+    "タイガ-1200GTエクスプロ-ラ",
+    "タイガ-900GT",
+    "タイガ-900GTプロ",
+    "タイガ-900ラリ-",
+    "タイガ-900ラリ-プロ",
+    "タイガ-1200XCA",
+    "タイガ-1200デザ-トエディション"
+   ],
+   "complaintLabel": "タイガ-エクスプロ-ラ- ほか17表記"
+  },
+  "triumph-daytona": {
+   "make": "トライアンフ",
+   "model": "デイトナ",
+   "mlitMaker": "トライアンフ",
+   "recallTargets": [
+    "デイトナ",
+    "デイトナ675",
+    "デイトナ675R",
+    "デイトナT595",
+    "デイトナ600",
+    "デイトナ660",
+    "デイトナ675RABS",
+    "デイトナ955I"
+   ],
+   "complaintNames": [
+    "デイトナ675",
+    "デイトナ675SE",
+    "デイトナ600",
+    "デイトナ",
+    "デイトナ675R",
+    "デイトナT595",
+    "デイトナ660",
+    "デイトナ675RABS",
+    "デイトナ955I"
+   ],
+   "complaintLabel": "デイトナ675 ほか8表記"
+  },
+  "triumph-bonneville": {
+   "make": "トライアンフ",
+   "model": "ボンネビル",
+   "mlitMaker": "トライアンフ",
+   "recallTargets": [
+    "ボンネビル",
+    "T100",
+    "T120",
+    "ボンネビルT100",
+    "ボンネビルT120",
+    "ボンネビルアメリカ",
+    "ボンネビルブラックエディション"
+   ],
+   "complaintNames": [
+    "ボンネビル",
+    "ボンネビルT100",
+    "ボンネビルT120",
+    "ボンネビルスピ-ドマスタ-",
+    "T100",
+    "T120",
+    "ボンネビルアメリカ",
+    "ボンネビルブラックエディション"
+   ],
+   "complaintLabel": "ボンネビル ほか7表記"
+  },
+  "harley-davidson-ultra": {
+   "make": "ハーレーダビッドソン",
+   "model": "ウルトラ / エレクトラグライド",
+   "mlitMaker": "ハーレーダビッドソン",
+   "recallTargets": [
+    "ウルトラ/エレクトラグライド",
+    "ウルトラリミテッド",
+    "ウルトラリミテッドロ-",
+    "エレクトラグライドウルトラクラシックロ-",
+    "エレクトラグライドウルトラクラシック",
+    "エレクトラグライド・スタンダ-ド",
+    "FLHTC",
+    "FLHTCエレクトラグライド・クラシック",
+    "エレクトラグライド・クラシック",
+    "FLHTCUS/C",
+    "FLHTCU4-CVO"
+   ],
+   "complaintNames": [
+    "FLHTCU",
+    "エレクトラグライド",
+    "ウルトラ",
+    "FLHTCUSE6",
+    "FLHTCUI1450",
+    "FLHTCUI",
+    "FLHTCUエレクトラグライド",
+    "ウルトラリミテッド",
+    "ウルトラリミテッドロ-",
+    "エレクトラグライドウルトラクラシックロ-",
+    "エレクトラグライドウルトラクラシック",
+    "エレクトラグライド・スタンダ-ド",
+    "FLHTC",
+    "FLHTCエレクトラグライド・クラシック",
+    "エレクトラグライド・クラシック",
+    "FLHTCUS/C",
+    "FLHTCU4-CVO",
+    "ウルトラ/エレクトラグライド"
+   ],
+   "complaintLabel": "ＦＬＨＴＣＵ ほか17表記"
+  },
+  "harley-davidson-street-glide": {
+   "make": "ハーレーダビッドソン",
+   "model": "ストリートグライド",
+   "mlitMaker": "ハーレーダビッドソン",
+   "recallTargets": [
+    "ストリ-トグライド",
+    "CVOストリ-トグライド",
+    "ストリ-トグライドスペシャル",
+    "FLHXストリ-トグライド"
+   ],
+   "complaintNames": [
+    "FLHXストリ-トグライド",
+    "ストリ-トグライド",
+    "FLHXS",
+    "CVOストリ-トグライド",
+    "FLHX",
+    "FLHXSE2-CVO",
+    "ストリ-トグライドスペシャル"
+   ],
+   "complaintLabel": "FLHXストリ-トグライド ほか6表記"
+  },
+  "harley-davidson-sportster": {
+   "make": "ハーレーダビッドソン",
+   "model": "スポーツスター",
+   "mlitMaker": "ハーレーダビッドソン",
+   "recallTargets": [
+    "スポ-ツスタ-",
+    "XL1200Cスポ-ツスタ-1200カスタム"
+   ],
+   "complaintNames": [
+    "スポ-ツスタ-",
+    "XL1200Rスポ-ツスタ-",
+    "XL883スポ-ツスタ-",
+    "XL883Rスポ-ツスタ-",
+    "スポ-ツスタ-1200R",
+    "スポ-ツスタ-883",
+    "スポ-ツスタ-1200L",
+    "XL1200C",
+    "XL1200Cスポ-ツスタ-",
+    "XL1200X",
+    "883スポ-ツスタ-",
+    "スポ-ツスタ-883R",
+    "XL883Lスポ-ツスタ-",
+    "スポ-ツスタ-XL883N",
+    "XL1200NS",
+    "スポ-ツスタ-S",
+    "XL1200Cスポ-ツスタ-1200カスタム"
+   ],
+   "complaintLabel": "スポーツスター ほか16表記"
+  },
+  "harley-davidson-fat-boy": {
+   "make": "ハーレーダビッドソン",
+   "model": "ファットボーイ",
+   "mlitMaker": "ハーレーダビッドソン",
+   "recallTargets": [
+    "ファットボ-イ",
+    "FLSTFファットボ-イ",
+    "ファットボ-イロ-",
+    "ファットボ-イS"
+   ],
+   "complaintNames": [
+    "FLSTFファットボ-イ",
+    "ファットボ-イFLFB",
+    "ファットボ-イ",
+    "ファットボ-イロ-",
+    "FLFBファットボ-イ",
+    "ソフテイルファットボ-イ114",
+    "ファットボ-イS"
+   ],
+   "complaintLabel": "FLSTFファットボ-イ ほか6表記"
+  },
+  "harley-davidson-road-king": {
+   "make": "ハーレーダビッドソン",
+   "model": "ロードキング",
+   "mlitMaker": "ハーレーダビッドソン",
+   "recallTargets": [
+    "ロ-ドキング",
+    "FLHRロ-ドキング",
+    "ロ-ドキングクラシック",
+    "CVOロ-ドキング",
+    "FLHR",
+    "ロ-ドキングスペシャル"
+   ],
+   "complaintNames": [
+    "ロ-ドキング・クラシック",
+    "ロ-ドキング",
+    "FLHRロ-ドキング",
+    "ロ-ドキングクラシック",
+    "CVOロ-ドキング",
+    "FLHR",
+    "ロ-ドキングスペシャル"
+   ],
+   "complaintLabel": "ロードキング・クラシック ほか6表記"
+  },
+  "harley-davidson-road-glide": {
+   "make": "ハーレーダビッドソン",
+   "model": "ロードグライド",
+   "mlitMaker": "ハーレーダビッドソン",
+   "recallTargets": [
+    "ロ-ドグライド",
+    "ロ-ドグライドスペシャル",
+    "CVOロ-ドグライド",
+    "ロ-ドグライドウルトラ",
+    "FLTRロ-ドグライド",
+    "CVOロ-ドグライドウルトラ",
+    "FLTR3-CVOファクトリ-カスタム・ロ-ドグライド"
+   ],
+   "complaintNames": [
+    "ロ-ドグライド",
+    "ロ-ドグライドスペシャル",
+    "FLTR3CVOロ-ドグライド",
+    "FLTRロ-ドグライド",
+    "ロ-ドグライドウルトラ",
+    "CVOロ-ドグライド",
+    "CVOロ-ドグライドウルトラ",
+    "FLTR3-CVOファクトリ-カスタム・ロ-ドグライド"
+   ],
+   "complaintLabel": "ロ-ドグライド ほか7表記"
+  },
+  "fiat-500": {
+   "make": "フィアット",
+   "model": "500",
+   "mlitMaker": "フィアット",
+   "recallTargets": [
+    "500",
+    "500C"
+   ],
+   "complaintNames": [
+    "500",
+    "500C",
+    "500ツインエア",
+    "500チンクエチェント",
+    "500アバルト",
+    "フィアット500",
+    "500ツインエアポップ",
+    "500Cツインエア",
+    "500ラウンジ",
+    "500ポップ",
+    "500TWINAIRPOP",
+    "500S",
+    "フィアット500ツインエア",
+    "500チンクチェント"
+   ],
+   "complaintLabel": "500 ほか13表記"
+  },
+  "fiat-panda": {
+   "make": "フィアット",
+   "model": "パンダ",
+   "mlitMaker": "フィアット",
+   "recallTargets": [
+    "パンダ",
+    "パンダ1.1"
+   ],
+   "complaintNames": [
+    "パンダ",
+    "パンダイ-ジ-",
+    "パンダ4X4",
+    "フィアットパンダ4×4",
+    "パンダ4×4",
+    "パンダ1.1"
+   ],
+   "complaintLabel": "パンダ ほか5表記"
+  },
+  "volkswagen-t-cross": {
+   "make": "フォルクスワーゲン",
+   "model": "T-Cross",
+   "mlitMaker": "フォルクスワーゲン",
+   "recallTargets": [
+    "T-CROSS",
+    "VWT-CROSS1.0/85KW"
+   ],
+   "complaintNames": [
+    "VWT-CROSS1.0/85KW",
+    "T-CROSS",
+    "T-CROSSTSI",
+    "VWT-CROSS"
+   ],
+   "complaintLabel": "VWT-CROSS1.0/85KW ほか3表記"
+  },
+  "volkswagen-up": {
+   "make": "フォルクスワーゲン",
+   "model": "up!",
+   "mlitMaker": "フォルクスワーゲン",
+   "recallTargets": [
+    "UP!"
+   ],
+   "complaintNames": [
+    "アップ",
+    "VWUP!1.0/55KW",
+    "UP!",
+    "アップ!",
+    "VWUP!GTI1.0/85KW",
+    "VWUP!"
+   ],
+   "complaintLabel": "アップ ほか5表記"
+  },
+  "volkswagen-golf": {
+   "make": "フォルクスワーゲン",
+   "model": "ゴルフ",
+   "mlitMaker": "フォルクスワーゲン",
+   "recallTargets": [
+    "ゴルフ",
+    "VWゴルフGLI",
+    "VWゴルフVR6",
+    "VWゴルフ1.2/77KW",
+    "VWゴルフCLI",
+    "VWゴルフCLディ-ゼル",
+    "VWゴルフ1.4/103KW",
+    "ゴルフTDI/110KW",
+    "ゴルフGTI2.0/180KW",
+    "VWゴルフGTI16V",
+    "VWゴルフ1.4/90KW",
+    "VWゴルフオ-ルトラック1.8/132KW",
+    "VWゴルフGTI/162KW",
+    "VWゴルフ1.4/118KW"
+   ],
+   "complaintNames": [
+    "ゴルフ",
+    "ゴルフGTI",
+    "VWゴルフ1.4/103KW",
+    "VWゴルフ1.2/77KW",
+    "ゴルフ5",
+    "ゴルフ1.5/110KW",
+    "ゴルフ4",
+    "VWゴルフ1.4/90KW",
+    "VWゴルフGTI/162KW",
+    "ゴルフR",
+    "ゴルフプラス",
+    "ゴルフ1.0/81KW",
+    "ゴルフGTI2.0/180KW",
+    "ゴルフGT",
+    "ゴルフR32",
+    "ゴルフTSI",
+    "ゴルフオ-ルトラック",
+    "VWゴルフR2.0/206KW",
+    "ゴルフTDI/110KW",
+    "ゴルフハイライン",
+    "ゴルフR2.0/228KW",
+    "ゴルフオ-ルトラック1.8/132KW",
+    "ゴルフGLI",
+    "ゴルフTSIハイライン",
+    "ゴルフGTTSI",
+    "ゴルフGTE",
+    "ゴルフ6",
+    "ゴルフコンフォ-トライン",
+    "ゴルフTSIコンフォ-トライン",
+    "ゴルフトレンドライン",
+    "VWゴルフ1.4/118KW",
+    "ゴルフR2.0/235KW",
+    "ゴルフ4GTI",
+    "ゴルフR2.0/245KW",
+    "ゴルフ5GTI",
+    "ゴルフGT-TSI",
+    "ゴルフラウンジ",
+    "ゴルフ1.4TSI",
+    "ゴルフTSITL",
+    "ゴルフGTIADIDAS",
+    "ゴルフTSIトレンドライン",
+    "ゴルフTSIコンフォ-ト",
+    "ゴルフCL",
+    "VWゴルフGTI/169KW",
+    "ゴルフRライン",
+    "VWゴルフR2.0/228KW",
+    "ゴルフ3",
+    "VWゴルフ1.4/125KW",
+    "VWゴルフ",
+    "ゴルフCLI",
+    "ゴルフ3GLI",
+    "ゴルフGTIピレリ",
+    "VWゴルフGLI",
+    "VWゴルフVR6",
+    "VWゴルフCLI",
+    "VWゴルフCLディ-ゼル",
+    "VWゴルフGTI16V",
+    "VWゴルフオ-ルトラック1.8/132KW"
+   ],
+   "complaintLabel": "ｺﾞﾙﾌ ほか57表記"
+  },
+  "volkswagen-golf-variant": {
+   "make": "フォルクスワーゲン",
+   "model": "ゴルフヴァリアント",
+   "mlitMaker": "フォルクスワーゲン",
+   "recallTargets": [
+    "ゴルフヴァリアント",
+    "VWゴルフヴァリアント1.2/77KW",
+    "VWゴルフヴァリアント1.4/103KW",
+    "VWゴルフヴァリアント1.4/90KW",
+    "VWゴルフヴァリアント1.4/118KW",
+    "ゴルフヴァリアントTDI/110KW"
+   ],
+   "complaintNames": [
+    "ゴルフヴァリアント",
+    "ゴルフワゴン",
+    "VWゴルフヴァリアント1.4/103KW",
+    "ゴルフバリアント",
+    "ゴルフヴァリアント1.5/110KW",
+    "ゴルフヴァリアントTDI/110KW",
+    "VWゴルフヴァリアント1.2/77KW",
+    "ゴルフヴァリアント1.0/81KW",
+    "ゴルフ4ワゴン",
+    "ゴルフワゴンGLI",
+    "ゴルフRヴァリアント",
+    "ゴルフヴァリアントTSI",
+    "ゴルフヴァリアント1.4/103KW",
+    "VWゴルフヴァリアント",
+    "ゴルフRヴァリアント2.0/235KW",
+    "ゴルフバリアントGTI",
+    "ゴルフヴァリアントTSIコンフ",
+    "ゴルフヴァリアントハイライン",
+    "ゴルフヴァリアント2.0TSI",
+    "ゴルフヴァリアントHR",
+    "ゴルフヴァリアントCL",
+    "ゴルフバリアントTSI",
+    "VWゴルフヴァリアント1.4/90KW",
+    "VWゴルフヴァリアント1.4/118KW"
+   ],
+   "complaintLabel": "ゴルフ　ヴァリアント ほか23表記"
+  },
+  "volkswagen-golf-touran": {
+   "make": "フォルクスワーゲン",
+   "model": "ゴルフトゥーラン",
+   "mlitMaker": "フォルクスワーゲン",
+   "recallTargets": [
+    "ゴルフトゥ-ラン",
+    "VWトゥ-ラン1.4/103KW",
+    "ゴルフトゥ-ラン1.4/110KW"
+   ],
+   "complaintNames": [
+    "ゴルフトゥ-ラン",
+    "ゴルフトゥ-ラン1.4/110KW",
+    "ゴルフトゥ-ラン1.5/110KW",
+    "ゴルフトゥ-ランGLI",
+    "ゴルフトゥ-ランハイライン",
+    "ゴルフトゥ-ランTSI",
+    "ゴルフトゥ-ランRライン",
+    "VWゴルフトゥ-ラン1.4103KW",
+    "VWゴルフトゥ-ラン1.4/103KW",
+    "ゴルフトゥ-ラン1.6FSI",
+    "VWトゥ-ラン1.4/103KW"
+   ],
+   "complaintLabel": "ゴルフトゥーラン ほか10表記"
+  },
+  "volkswagen-sharan": {
+   "make": "フォルクスワーゲン",
+   "model": "シャラン",
+   "mlitMaker": "フォルクスワーゲン",
+   "recallTargets": [
+    "シャラン"
+   ],
+   "complaintNames": [
+    "シャラン",
+    "VWシャラン1.4110KW",
+    "シャラン1.4/110KW",
+    "シャランHIGHLINE",
+    "シャランTDI/130KW"
+   ],
+   "complaintLabel": "シャラン ほか4表記"
+  },
+  "volkswagen-tiguan": {
+   "make": "フォルクスワーゲン",
+   "model": "ティグアン",
+   "mlitMaker": "フォルクスワーゲン",
+   "recallTargets": [
+    "ティグアン",
+    "ティグアン1.5TSI",
+    "ティグアン2.0TDI",
+    "VWティグアン2.0T"
+   ],
+   "complaintNames": [
+    "ティグアン",
+    "ティグアン1.5TSI",
+    "ティグアンTDI/110KW",
+    "ティグアン1.5/110KW",
+    "ティグアン1.4/110KW",
+    "ティグアンR2.0/235KW",
+    "ティグアン2.0TDI",
+    "VWティグアン2.0T"
+   ],
+   "complaintLabel": "ティグアン ほか7表記"
+  },
+  "volkswagen-touareg": {
+   "make": "フォルクスワーゲン",
+   "model": "トゥアレグ",
+   "mlitMaker": "フォルクスワーゲン",
+   "recallTargets": [
+    "トゥアレグ",
+    "VWトゥアレグ",
+    "VWトゥアレグ4.2V8エアサス",
+    "VWトゥアレグ4.2V8",
+    "VWトゥアレグ3.2V6"
+   ],
+   "complaintNames": [
+    "トゥアレグ",
+    "トゥアレグハイブリッド",
+    "トゥアレグV6",
+    "トゥアレグW12",
+    "トゥアレグV8",
+    "トゥアレグ3.6V6",
+    "VWトゥアレグ3.2V6エアサス",
+    "VWトゥアレグV63.0HYBRID",
+    "VWトゥアレグ",
+    "VWトゥアレグ4.2V8エアサス",
+    "VWトゥアレグ4.2V8",
+    "VWトゥアレグ3.2V6"
+   ],
+   "complaintLabel": "トゥアレグ ほか11表記"
+  },
+  "volkswagen-passat": {
+   "make": "フォルクスワーゲン",
+   "model": "パサート",
+   "mlitMaker": "フォルクスワーゲン",
+   "recallTargets": [
+    "パサ-ト",
+    "VWパサ-ト2.0",
+    "パサ-ト1.5TSI",
+    "VWパサ-トV6シンクロ",
+    "VWパサ-トヴァリアント1.4T",
+    "VWパサ-トセダン2.0",
+    "VWパサ-トヴァリアント2.0",
+    "VWパサ-トヴァリアント2.0",
+    "VWパサ-トセダン2.0T",
+    "VWパサ-トヴァリアント2.0T",
+    "VWパサ-トヴァリアント2.0T",
+    "VWパサ-トセダン3.2V64M",
+    "VWパサ-トヴァリアント3.2V64M",
+    "VWパサ-トヴァリアント3.2V64M",
+    "パサ-トGTE",
+    "パサ-ト2.0TDI",
+    "VWパサ-トセダン1.4T"
+   ],
+   "complaintNames": [
+    "パサ-ト",
+    "パサ-トヴァリアント",
+    "パサ-トワゴン",
+    "パサ-トW8",
+    "パサ-トバリアント",
+    "VWパサ-トセダン1.4T",
+    "パサ-トヴァリアント1.4/110KW",
+    "パサ-トセダンTDI/140KW",
+    "パサ-トオ-ルトラック",
+    "パサ-トV64モ-ション",
+    "パサ-トセダン",
+    "パサ-トセダン2.0/162KW",
+    "パサ-トワゴンV5",
+    "パサ-トW8ワゴン",
+    "パサ-トV64MOTION",
+    "パサ-トヴァリアントTSI",
+    "パサ-トハイライン",
+    "パサ-トヴァリアント1.4T",
+    "パサ-トTDI",
+    "パサ-トCC",
+    "パサ-トバリアントTDI",
+    "パサ-トオ-ルトラックTDI/140KW",
+    "VWパサ-トヴァリアント1.8T",
+    "VWパサ-トCC2.0T",
+    "パサ-ト4モ-ション",
+    "VWパサ-トヴァリアント",
+    "パサ-トヴァリアントTDI/140KW",
+    "パサ-トヴァリアントGTE",
+    "パサ-トワゴンV6",
+    "パサ-トセダン1.4/110KW",
+    "VWパサ-ト2.0",
+    "パサ-ト1.5TSI",
+    "VWパサ-トV6シンクロ",
+    "VWパサ-トヴァリアント1.4T",
+    "VWパサ-トセダン2.0",
+    "VWパサ-トヴァリアント2.0",
+    "VWパサ-トヴァリアント2.0",
+    "VWパサ-トセダン2.0T",
+    "VWパサ-トヴァリアント2.0T",
+    "VWパサ-トヴァリアント2.0T",
+    "VWパサ-トセダン3.2V64M",
+    "VWパサ-トヴァリアント3.2V64M",
+    "VWパサ-トヴァリアント3.2V64M",
+    "パサ-トGTE",
+    "パサ-ト2.0TDI"
+   ],
+   "complaintLabel": "パサート ほか44表記"
+  },
+  "volkswagen-beetle": {
+   "make": "フォルクスワーゲン",
+   "model": "ビートル",
+   "mlitMaker": "フォルクスワーゲン",
+   "recallTargets": [
+    "ビ-トル",
+    "VWザ・ビ-トル1.2/77KW",
+    "VWザ・ビ-トル2.0T",
+    "VWザ・ビ-トルカブリオレ1.2",
+    "VWニュ-ビ-トル",
+    "ザ・ビ-トルDUNE1.4/110KW"
+   ],
+   "complaintNames": [
+    "ニュ-ビ-トル",
+    "ザ・ビ-トル",
+    "VWザ・ビ-トル1.2/77KW",
+    "ザ・ビ-トルデザイン",
+    "ニュ-ビ-トルカブリオレ",
+    "ニュ-ビ-トルカブリオ",
+    "ビ-トル",
+    "ザ・ビ-トルカブリオレ",
+    "VWザ・ビ-トルカブリオレ1.2",
+    "VWザ・ビ-トル2.0T",
+    "VWニュ-ビ-トル",
+    "ザ・ビ-トルDUNE1.4/110KW"
+   ],
+   "complaintLabel": "ニュービートル ほか11表記"
+  },
+  "volkswagen-polo": {
+   "make": "フォルクスワーゲン",
+   "model": "ポロ",
+   "mlitMaker": "フォルクスワーゲン",
+   "recallTargets": [
+    "ポロ",
+    "ポロ1.0/70KW",
+    "VWポロ1.2/66KW",
+    "VWポロ1.4",
+    "VWポロ1.6",
+    "VWポロ1.4/63KW",
+    "VWポロ1.2/77KW",
+    "VWポロBLUEGT/110KW",
+    "VWポロGTI1.8/141KW",
+    "VWポロGTI1.4/132KW",
+    "VWポロBLUEGT"
+   ],
+   "complaintNames": [
+    "ポロ",
+    "ポロGTI",
+    "ポロ1.0/70KW",
+    "VWポロ1.2/66KW",
+    "ポロTSI",
+    "VWポロ1.277KW",
+    "ポロ1.2TSI",
+    "VWポロBLUEGT",
+    "VWポロGTI1.4/132KW",
+    "VWポロGTI1.8/141KW",
+    "ポロGT",
+    "ポロスポ-ツライン",
+    "ポロBLSEGT",
+    "ポロブル-GT",
+    "ポロ1.6スポ-ツライン",
+    "ポロ1.2",
+    "ポロGTI2.0/147KW",
+    "ポロRライン",
+    "ポロGTI2.0/152KW",
+    "VWポロ1.4",
+    "VWポロ1.6",
+    "VWポロ1.4/63KW",
+    "VWポロ1.2/77KW",
+    "VWポロBLUEGT/110KW"
+   ],
+   "complaintLabel": "ポロ ほか23表記"
+  },
+  "peugeot-2008": {
+   "make": "プジョー",
+   "model": "2008",
+   "mlitMaker": "プジョー",
+   "recallTargets": [
+    "2008",
+    "E-2008"
+   ],
+   "complaintNames": [
+    "2008",
+    "E-2008",
+    "2008GTライン"
+   ],
+   "complaintLabel": "2008 ほか2表記"
+  },
+  "peugeot-208": {
+   "make": "プジョー",
+   "model": "208",
+   "mlitMaker": "プジョー",
+   "recallTargets": [
+    "208",
+    "E-208"
+   ],
+   "complaintNames": [
+    "208",
+    "E-208",
+    "208アリュ-ル",
+    "208XY",
+    "208シエロ",
+    "208ファ-ストセレクション",
+    "208GT"
+   ],
+   "complaintLabel": "208 ほか6表記"
+  },
+  "peugeot-3008": {
+   "make": "プジョー",
+   "model": "3008",
+   "mlitMaker": "プジョー",
+   "recallTargets": [
+    "3008",
+    "3008HYBRID4"
+   ],
+   "complaintNames": [
+    "3008",
+    "3008HYBRID4",
+    "3008GTBLUEHDI"
+   ],
+   "complaintLabel": "3008 ほか2表記"
+  },
+  "peugeot-308": {
+   "make": "プジョー",
+   "model": "308",
+   "mlitMaker": "プジョー",
+   "recallTargets": [
+    "308",
+    "308SW",
+    "308HYBRID",
+    "308CC",
+    "308SWグリフ"
+   ],
+   "complaintNames": [
+    "308",
+    "308SW",
+    "308CC",
+    "308シエロ",
+    "308HB",
+    "308アリュ-ル",
+    "308アリュ-ルブル-HDI",
+    "プジョ-308",
+    "308ブル-HDIアリュ-ル",
+    "308HYBRID",
+    "308SWグリフ"
+   ],
+   "complaintLabel": "308 ほか10表記"
+  },
+  "peugeot-5008": {
+   "make": "プジョー",
+   "model": "5008",
+   "mlitMaker": "プジョー",
+   "recallTargets": [
+    "5008"
+   ],
+   "complaintNames": [
+    "5008",
+    "5008GT",
+    "5008GTラインブル-HD"
+   ],
+   "complaintLabel": "5008 ほか2表記"
+  },
+  "peugeot-508": {
+   "make": "プジョー",
+   "model": "508",
+   "mlitMaker": "プジョー",
+   "recallTargets": [
+    "508",
+    "508HYBRID",
+    "508SW"
+   ],
+   "complaintNames": [
+    "508SW",
+    "508",
+    "508HYBRID",
+    "508SWグリフ",
+    "プジョ-508SWグリフ"
+   ],
+   "complaintLabel": "508SW ほか4表記"
+  },
+  "porsche-911": {
+   "make": "ポルシェ",
+   "model": "911",
+   "mlitMaker": "ポルシェ",
+   "recallTargets": [
+    "911",
+    "911CARRERA",
+    "911CARRERAS",
+    "911CARRERAGTS",
+    "911GT3",
+    "911TURBO",
+    "ポルシェ911タ-ボ",
+    "911タ-ボ",
+    "911CARRERA4GTS",
+    "911CARRERA4",
+    "911TARGA4S",
+    "911CARRERA4S",
+    "911TARGA4",
+    "911TURBOS",
+    "ポルシェ911カレラ4",
+    "911カレラ4",
+    "911GT3RS",
+    "911カレラ",
+    "911カレラカブリオレ",
+    "ポルシェ911カレラ",
+    "ポルシェ911カレラ4カブリオレ",
+    "911カレラ4カブリオレ",
+    "ポルシェ911カレラ2",
+    "911カレラ2",
+    "911CARRERAT",
+    "911TARGA4GTS",
+    "911DAKAR",
+    "911TSRBOS",
+    "911TSRBO",
+    "ポルシェ911カレラ2カブリオレ",
+    "911カレラ2カブリオレ"
+   ],
+   "complaintNames": [
+    "911",
+    "911カレラ",
+    "911CARRERA",
+    "911カレラS",
+    "911カレラ4S",
+    "911カレラ4",
+    "911CARRERAS",
+    "911カレラ2",
+    "911CARRERA4",
+    "911カレラタ-ボ",
+    "911カレラ2カブリオレ",
+    "911タ-ボ",
+    "911カレラカブリオレ",
+    "911GT3RS",
+    "ポルシェ911カレラS",
+    "ポルシェ911カレラ",
+    "911GT3TOURING",
+    "911TARGA4",
+    "911TURBO",
+    "911カレラ4カブリオレ",
+    "911カレラSク-ペ",
+    "911CARRERAGTS",
+    "911GT3",
+    "ポルシェ911タ-ボ",
+    "911CARRERA4GTS",
+    "911TARGA4S",
+    "911CARRERA4S",
+    "911TURBOS",
+    "ポルシェ911カレラ4",
+    "ポルシェ911カレラ4カブリオレ",
+    "ポルシェ911カレラ2",
+    "911CARRERAT",
+    "911TARGA4GTS",
+    "911DAKAR",
+    "911TSRBOS",
+    "911TSRBO",
+    "ポルシェ911カレラ2カブリオレ"
+   ],
+   "complaintLabel": "911 ほか36表記"
+  },
+  "porsche-cayenne": {
+   "make": "ポルシェ",
+   "model": "カイエン",
+   "mlitMaker": "ポルシェ",
+   "recallTargets": [
+    "カイエン",
+    "CAYENNE",
+    "CAYENNES",
+    "CAYENNETURBO",
+    "CAYENNEGTS",
+    "カイエンS",
+    "カイエンタ-ボ",
+    "CAYENNEE-HYBRID",
+    "CAYENNETURBOGT",
+    "CAYENNETURBOS",
+    "カイエンタ-ボS",
+    "カイエンSハイブリッド",
+    "CAYENNESE-HYBRID"
+   ],
+   "complaintNames": [
+    "カイエン",
+    "カイエンタ-ボ",
+    "CAYENNE",
+    "カイエンS",
+    "カイエンGT-S",
+    "カイエンGTS",
+    "カイエンタ-ボハイブリッド",
+    "CAYENNESE-HYBRID",
+    "CAYENNEE-HYBRID",
+    "CAYENNES",
+    "CAYENNETURBO",
+    "CAYENNEGTS",
+    "CAYENNETURBOGT",
+    "CAYENNETURBOS",
+    "カイエンタ-ボS",
+    "カイエンSハイブリッド"
+   ],
+   "complaintLabel": "カイエン ほか15表記"
+  },
+  "porsche-cayman": {
+   "make": "ポルシェ",
+   "model": "ケイマン",
+   "mlitMaker": "ポルシェ",
+   "recallTargets": [
+    "ケイマン",
+    "718CAYMAN",
+    "718CAYMANS",
+    "718CAYMANGTS",
+    "718CAYMANGT4RS"
+   ],
+   "complaintNames": [
+    "ケイマン",
+    "ケイマンS",
+    "718ケイマン",
+    "718CAYMAN",
+    "718CAYMANスタイルエディション",
+    "ケイマン2.7MT",
+    "718CAYMANS",
+    "718CAYMANGTS",
+    "718CAYMANGT4RS"
+   ],
+   "complaintLabel": "ケイマン ほか8表記"
+  },
+  "porsche-taycan": {
+   "make": "ポルシェ",
+   "model": "タイカン",
+   "mlitMaker": "ポルシェ",
+   "recallTargets": [
+    "タイカン",
+    "TAYCAN",
+    "TAYCANTURBOS",
+    "TAYCAN4S",
+    "TAYCAN4",
+    "TAYCANTURBO",
+    "TAYCANGTS"
+   ],
+   "complaintNames": [
+    "TAYCANTURBOS",
+    "TAYCAN",
+    "TAYCAN4S",
+    "TAYCAN4",
+    "TAYCANTURBO",
+    "TAYCANGTS",
+    "タイカン"
+   ],
+   "complaintLabel": "TAYCANTURBOS ほか6表記"
+  },
+  "porsche-panamera": {
+   "make": "ポルシェ",
+   "model": "パナメーラ",
+   "mlitMaker": "ポルシェ",
+   "recallTargets": [
+    "パナメ-ラ",
+    "PANAMERA",
+    "PANAMERA4",
+    "PANAMERAGTS",
+    "PANAMERATURBO",
+    "PANAMERATURBOS",
+    "PANAMERA4S",
+    "パナメ-ラタ-ボ",
+    "PANAMERA4E-HYBRID",
+    "パナメ-ラ4S",
+    "パナメ-ラS",
+    "PANAMERA4SE-HYBRID",
+    "パナメ-ラ4",
+    "パナメ-ラタ-ボS",
+    "PANAMERAS",
+    "パナメ-ラSハイブリッド"
+   ],
+   "complaintNames": [
+    "パナメ-ラ",
+    "パナメ-ラ4S",
+    "パナメ-ラGTS",
+    "パナメ-ラタ-ボスポツ-リスモ",
+    "パナメ-ラSEハイブリッド",
+    "PANAMERAS",
+    "PANAMERA",
+    "PANAMERA4",
+    "PANAMERAGTS",
+    "PANAMERATURBO",
+    "PANAMERATURBOS",
+    "PANAMERA4S",
+    "パナメ-ラタ-ボ",
+    "PANAMERA4E-HYBRID",
+    "パナメ-ラS",
+    "PANAMERA4SE-HYBRID",
+    "パナメ-ラ4",
+    "パナメ-ラタ-ボS",
+    "パナメ-ラSハイブリッド"
+   ],
+   "complaintLabel": "パナメ-ラ ほか18表記"
+  },
+  "porsche-boxster": {
+   "make": "ポルシェ",
+   "model": "ボクスター",
+   "mlitMaker": "ポルシェ",
+   "recallTargets": [
+    "ボクスタ-",
+    "718BOXSTER",
+    "718BOXSTERS",
+    "718BOXSTERGTS"
+   ],
+   "complaintNames": [
+    "ボクスタ-",
+    "ボクスタ-S",
+    "ボクスタ-スパイダ-",
+    "718ボクスタ-",
+    "718BOXSTER",
+    "718BOXSTERS",
+    "718BOXSTERGTS"
+   ],
+   "complaintLabel": "ボクスター ほか6表記"
+  },
+  "porsche-macan": {
+   "make": "ポルシェ",
+   "model": "マカン",
+   "mlitMaker": "ポルシェ",
+   "recallTargets": [
+    "マカン",
+    "MACAN",
+    "MACANS",
+    "MACANTURBO",
+    "MACANGTS"
+   ],
+   "complaintNames": [
+    "マカン",
+    "MACANS",
+    "MACANGTS",
+    "マカンGTS",
+    "MACAN",
+    "マカンS",
+    "MACANTURBO",
+    "MACAN4",
+    "MACAN4S"
+   ],
+   "complaintLabel": "マカン ほか8表記"
+  },
+  "volvo-s60": {
+   "make": "ボルボ",
+   "model": "S60",
+   "mlitMaker": "ボルボ",
+   "recallTargets": [
+    "S60",
+    "ボルボS60"
+   ],
+   "complaintNames": [
+    "S60",
+    "ボルボS60",
+    "S60T4",
+    "S60DRIVE",
+    "S60ドライブET4",
+    "S60R-DESIGN",
+    "S60T4SE",
+    "S60T4Rデザイン",
+    "ボルボS60T4",
+    "ボルボS60ポ-ルスタ-"
+   ],
+   "complaintLabel": "S60 ほか9表記"
+  },
+  "volvo-v40": {
+   "make": "ボルボ",
+   "model": "V40",
+   "mlitMaker": "ボルボ",
+   "recallTargets": [
+    "V40",
+    "ボルボV40",
+    "ボルボV40クロスカントリ-",
+    "V40クロスカントリ-"
+   ],
+   "complaintNames": [
+    "V40",
+    "ボルボV40",
+    "V40クロスカントリ-",
+    "V40T3",
+    "ボルボV40クロスカントリ-",
+    "V40T4",
+    "V40D4",
+    "V40T4SE",
+    "V40SE",
+    "V40CC",
+    "V40T4-SE",
+    "V40R-DESIGN",
+    "V40クロスカントリ-T5"
+   ],
+   "complaintLabel": "V40 ほか12表記"
+  },
+  "volvo-v60": {
+   "make": "ボルボ",
+   "model": "V60",
+   "mlitMaker": "ボルボ",
+   "recallTargets": [
+    "V60",
+    "ボルボV60",
+    "ボルボV60クロスカントリ-",
+    "V60クロスカントリ-"
+   ],
+   "complaintNames": [
+    "V60",
+    "ボルボV60",
+    "V60T4",
+    "V60クロスカントリ-",
+    "ボルボV60クロスカントリ-",
+    "V60ドライブE",
+    "V60D4",
+    "V60T4SE",
+    "V60D4SE",
+    "V60クロスカントリ-D4SE",
+    "V60T4R-DESIGN",
+    "V60Rデザイン",
+    "V60T5",
+    "V60T8",
+    "V60クロスカントリ-プロ",
+    "V60クロスカントリ-T",
+    "V60RDESIGN",
+    "ボルボV60T5"
+   ],
+   "complaintLabel": "V60 ほか17表記"
+  },
+  "volvo-v70": {
+   "make": "ボルボ",
+   "model": "V70",
+   "mlitMaker": "ボルボ",
+   "recallTargets": [
+    "V70",
+    "ボルボV70"
+   ],
+   "complaintNames": [
+    "V70",
+    "V70XC",
+    "ボルボV70",
+    "V70RAWD",
+    "V70R",
+    "V70AWD",
+    "V70T4",
+    "V70T5SE",
+    "V70クロスカントリ-",
+    "V70SE",
+    "V70-T5",
+    "V70T-5",
+    "V70T5"
+   ],
+   "complaintLabel": "V70 ほか12表記"
+  },
+  "volvo-xc60": {
+   "make": "ボルボ",
+   "model": "XC60",
+   "mlitMaker": "ボルボ",
+   "recallTargets": [
+    "XC60",
+    "ボルボXC60"
+   ],
+   "complaintNames": [
+    "XC60",
+    "ボルボXC60",
+    "XC60Rデザイン",
+    "XC60T5R-DESIGN",
+    "XC60T5",
+    "XC60T8インスクリプション",
+    "XC60B5",
+    "XC60B5AWDインスクリプション",
+    "XC60B6AWD",
+    "XC60ポ-ルスタ-"
+   ],
+   "complaintLabel": "XC60 ほか9表記"
+  },
+  "honda-cr-v": {
+   "make": "ホンダ",
+   "model": "CR-V",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "CR-V",
+    "CR-VHYBRID"
+   ],
+   "complaintNames": [
+    "CR-V",
+    "CR-VHYBRID"
+   ],
+   "complaintLabel": "CR-V ほか1表記"
+  },
+  "honda-cr-z": {
+   "make": "ホンダ",
+   "model": "CR-Z",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "CR-Z"
+   ],
+   "complaintNames": [
+    "CR-Z"
+   ],
+   "complaintLabel": "CR-Z"
+  },
+  "honda-crf250": {
+   "make": "ホンダ",
+   "model": "CRF250L/ラリー",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "CRF250L/ラリ-"
+   ],
+   "complaintNames": [
+    "CRF250L",
+    "CRF250RALLY",
+    "CRF250M",
+    "CRF250L<S>",
+    "CRF250ラリ-",
+    "CRF250F",
+    "CRF250L〈S〉",
+    "CRF250L/ラリ-"
+   ],
+   "complaintLabel": "ＣＲＦ２５０Ｌ ほか7表記"
+  },
+  "honda-n-box": {
+   "make": "ホンダ",
+   "model": "N-BOX",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "N-BOX",
+    "N-BOXCUSTOM",
+    "NBOX",
+    "N-BOXカスタム",
+    "NBOXCUSTOM",
+    "NBOXカスタム",
+    "N-BOX+",
+    "N-BOXカスタムタ-ボ",
+    "N-BOX+CUSTOM",
+    "N-BOX+カスタム",
+    "N-BOXプラス",
+    "N-BOXタ-ボ",
+    "N-BOX+カスタムタ-ボ"
+   ],
+   "complaintNames": [
+    "N-BOX",
+    "N-BOXCUSTOM",
+    "NBOX",
+    "N-BOXカスタム",
+    "NBOXCUSTOM",
+    "NBOXカスタム",
+    "N-BOX+",
+    "N-BOXカスタムタ-ボ",
+    "N-BOX+CUSTOM",
+    "N-BOX+カスタム",
+    "N-BOXプラス",
+    "N-BOXタ-ボ",
+    "N-BOX+カスタムタ-ボ"
+   ],
+   "complaintLabel": "N-BOX ほか12表記"
+  },
+  "honda-n-one": {
+   "make": "ホンダ",
+   "model": "N-ONE",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "N-ONE",
+    "NONE",
+    "N-ONERS"
+   ],
+   "complaintNames": [
+    "N-ONE",
+    "NONE",
+    "N-ONERS"
+   ],
+   "complaintLabel": "N-ONE ほか2表記"
+  },
+  "honda-n-van": {
+   "make": "ホンダ",
+   "model": "N-VAN",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "N-VAN"
+   ],
+   "complaintNames": [
+    "N-VAN"
+   ],
+   "complaintLabel": "N-VAN"
+  },
+  "honda-n-wgn": {
+   "make": "ホンダ",
+   "model": "N-WGN",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "N-WGN",
+    "N-WGNCUSTOM",
+    "N-WGNカスタム",
+    "NWGN",
+    "N-WGNカスタムタ-ボ"
+   ],
+   "complaintNames": [
+    "N-WGN",
+    "N-WGNCUSTOM",
+    "N-WGNカスタム",
+    "NWGN",
+    "N-WGNカスタムタ-ボ"
+   ],
+   "complaintLabel": "N-WGN ほか4表記"
+  },
+  "honda-pcx": {
+   "make": "ホンダ",
+   "model": "PCX",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "PCX"
+   ],
+   "complaintNames": [
+    "PCX125",
+    "PCX",
+    "PCX150",
+    "PCX160",
+    "PCXE:HEV",
+    "PCXHYBRID"
+   ],
+   "complaintLabel": "ＰＣＸ　１２５ ほか5表記"
+  },
+  "honda-zr-v": {
+   "make": "ホンダ",
+   "model": "ZR-V",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "ZR-V"
+   ],
+   "complaintNames": [
+    "ZR-V"
+   ],
+   "complaintLabel": "ZR-V"
+  },
+  "honda-acty": {
+   "make": "ホンダ",
+   "model": "アクティ",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "アクティ",
+    "アクティバン"
+   ],
+   "complaintNames": [
+    "アクティ",
+    "アクティバン"
+   ],
+   "complaintLabel": "アクティ ほか1表記"
+  },
+  "honda-inspire": {
+   "make": "ホンダ",
+   "model": "インスパイア",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "インスパイア"
+   ],
+   "complaintNames": [
+    "インスパイア"
+   ],
+   "complaintLabel": "インスパイア"
+  },
+  "honda-vezel": {
+   "make": "ホンダ",
+   "model": "ヴェゼル",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "ヴェゼル",
+    "VEZEL",
+    "VEZELハイブリッド",
+    "VEZELRS"
+   ],
+   "complaintNames": [
+    "VEZEL",
+    "VEZELハイブリッド",
+    "VEZELRS",
+    "ヴェゼル"
+   ],
+   "complaintLabel": "VEZEL ほか3表記"
+  },
+  "honda-airwave": {
+   "make": "ホンダ",
+   "model": "エアウェイブ",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "エアウェイブ"
+   ],
+   "complaintNames": [
+    "エアウェイブ"
+   ],
+   "complaintLabel": "エアウェイブ"
+  },
+  "honda-odyssey": {
+   "make": "ホンダ",
+   "model": "オデッセイ",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "オデッセイ",
+    "オデッセイハイブリッド"
+   ],
+   "complaintNames": [
+    "オデッセイ",
+    "オデッセイハイブリッド"
+   ],
+   "complaintLabel": "オデッセイ ほか1表記"
+  },
+  "honda-grace": {
+   "make": "ホンダ",
+   "model": "グレイス",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "グレイス",
+    "GRACE"
+   ],
+   "complaintNames": [
+    "GRACE",
+    "GRACEハイブリッド",
+    "GRACEハイブリット",
+    "グレイス"
+   ],
+   "complaintLabel": "GRACE ほか3表記"
+  },
+  "honda-crossroad": {
+   "make": "ホンダ",
+   "model": "クロスロード",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "クロスロ-ド"
+   ],
+   "complaintNames": [
+    "クロスロ-ド"
+   ],
+   "complaintLabel": "クロスロード"
+  },
+  "honda-thats": {
+   "make": "ホンダ",
+   "model": "ザッツ",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "ザッツ"
+   ],
+   "complaintNames": [
+    "ザッツ"
+   ],
+   "complaintLabel": "ザッツ"
+  },
+  "honda-civic": {
+   "make": "ホンダ",
+   "model": "シビック",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "シビック",
+    "シビックハイブリッド",
+    "シビックE:HEV",
+    "シビックハッチバック"
+   ],
+   "complaintNames": [
+    "シビック",
+    "シビックハイブリッド",
+    "シビックE:HEV",
+    "シビックハッチバック"
+   ],
+   "complaintLabel": "シビック ほか3表記"
+  },
+  "honda-shuttle": {
+   "make": "ホンダ",
+   "model": "シャトル",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "シャトル",
+    "SHUTTLE",
+    "SHUTTLEハイブリッド"
+   ],
+   "complaintNames": [
+    "シャトル",
+    "SHUTTLE",
+    "SHUTTLEハイブリッド"
+   ],
+   "complaintLabel": "シャトル ほか2表記"
+  },
+  "honda-super-cub": {
+   "make": "ホンダ",
+   "model": "スーパーカブ",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "ス-パ-カブ",
+    "ス-パ-カブ110MD",
+    "ス-パ-カブ110PRO"
+   ],
+   "complaintNames": [
+    "ス-パ-カブ110",
+    "ス-パ-カブ110プロ",
+    "ス-パ-カブ50プロ",
+    "ス-パ-カブ",
+    "ス-パ-カブ90",
+    "ス-パ-カブ50",
+    "ス-パ-カブ110PRO",
+    "ス-パ-カブプロ110",
+    "ス-パ-カブNBC110MD",
+    "ス-パ-カブ110NBC110C",
+    "ス-パ-カブ110MD",
+    "ス-パ-カブC125",
+    "ス-パ-カブ50カスタム"
+   ],
+   "complaintLabel": "スーパーカブ１１０ ほか12表記"
+  },
+  "honda-stepwgn": {
+   "make": "ホンダ",
+   "model": "ステップワゴン",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "ステップワゴン",
+    "ステップワゴンスパ-ダ",
+    "ステップワゴンハイブリッド"
+   ],
+   "complaintNames": [
+    "ステップワゴン",
+    "ステップワゴンスパ-ダ",
+    "ステップワゴンハイブリッド"
+   ],
+   "complaintLabel": "ステップワゴン ほか2表記"
+  },
+  "honda-stream": {
+   "make": "ホンダ",
+   "model": "ストリーム",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "ストリ-ム"
+   ],
+   "complaintNames": [
+    "ストリ-ム"
+   ],
+   "complaintLabel": "ストリーム"
+  },
+  "honda-dio": {
+   "make": "ホンダ",
+   "model": "ディオ",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "ディオ"
+   ],
+   "complaintNames": [
+    "ディオ",
+    "ディオ110",
+    "スマ-トディオ",
+    "ディオチェスタ",
+    "ディオフィット",
+    "ディオZX",
+    "DIO110"
+   ],
+   "complaintLabel": "ディオ ほか6表記"
+  },
+  "honda-today": {
+   "make": "ホンダ",
+   "model": "トゥデイ",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "トゥデイ"
+   ],
+   "complaintNames": [
+    "トゥデイ"
+   ],
+   "complaintLabel": "トゥデイ"
+  },
+  "honda-vamos": {
+   "make": "ホンダ",
+   "model": "バモス",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "バモス",
+    "バモスタ-ボ",
+    "バモスワゴン"
+   ],
+   "complaintNames": [
+    "バモス",
+    "バモスタ-ボ",
+    "バモスワゴン"
+   ],
+   "complaintLabel": "バモス ほか2表記"
+  },
+  "honda-fit": {
+   "make": "ホンダ",
+   "model": "フィット",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "フィット",
+    "フィットハイブリッド",
+    "フィットRS",
+    "フィットE:HEV",
+    "フィットEHEV",
+    "フィットハイブリッドRS"
+   ],
+   "complaintNames": [
+    "フィット",
+    "フィットハイブリッド",
+    "フィットRS",
+    "フィットE:HEV",
+    "フィットEHEV",
+    "フィットハイブリッドRS"
+   ],
+   "complaintLabel": "フィット ほか5表記"
+  },
+  "honda-fit-shuttle": {
+   "make": "ホンダ",
+   "model": "フィットシャトル",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "フィットシャトル",
+    "フィットシャトルハイブリッド"
+   ],
+   "complaintNames": [
+    "フィットシャトル",
+    "フィットシャトルハイブリッド"
+   ],
+   "complaintLabel": "フィット　シャトル ほか1表記"
+  },
+  "honda-forza": {
+   "make": "ホンダ",
+   "model": "フォルツァ",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "フォルツァ"
+   ],
+   "complaintNames": [
+    "フォルツァ",
+    "フォルツァSI",
+    "フォルツァZ",
+    "FORZA",
+    "フォルツァタイプS",
+    "フォルツァSIABS",
+    "フォルツァ250",
+    "フォルツァX"
+   ],
+   "complaintLabel": "フォルツァ ほか7表記"
+  },
+  "honda-freed": {
+   "make": "ホンダ",
+   "model": "フリード",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "フリ-ド",
+    "フリ-ドハイブリッド",
+    "FREED",
+    "FREEDハイブリッド",
+    "FREED+",
+    "フリ-ド+"
+   ],
+   "complaintNames": [
+    "フリ-ド",
+    "フリ-ドハイブリッド",
+    "FREED",
+    "FREEDハイブリッド",
+    "FREED+",
+    "フリ-ド+"
+   ],
+   "complaintLabel": "フリード ほか5表記"
+  },
+  "honda-mobilio": {
+   "make": "ホンダ",
+   "model": "モビリオ",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "モビリオ"
+   ],
+   "complaintNames": [
+    "モビリオ"
+   ],
+   "complaintLabel": "モビリオ"
+  },
+  "honda-life": {
+   "make": "ホンダ",
+   "model": "ライフ",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "ライフ"
+   ],
+   "complaintNames": [
+    "ライフ"
+   ],
+   "complaintLabel": "ライフ"
+  },
+  "honda-lead": {
+   "make": "ホンダ",
+   "model": "リード",
+   "mlitMaker": "ホンダ",
+   "recallTargets": [
+    "リ-ド"
+   ],
+   "complaintNames": [
+    "リ-ド125",
+    "リ-ド110",
+    "リ-ド",
+    "リ-ド100"
+   ],
+   "complaintLabel": "リード１２５ ほか3表記"
+  },
+  "mazda-cx-3": {
+   "make": "マツダ",
+   "model": "CX-3",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "CX-3"
+   ],
+   "complaintNames": [
+    "CX-3"
+   ],
+   "complaintLabel": "CX-3"
+  },
+  "mazda-cx-30": {
+   "make": "マツダ",
+   "model": "CX-30",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "CX-30"
+   ],
+   "complaintNames": [
+    "CX-30"
+   ],
+   "complaintLabel": "CX-30"
+  },
+  "mazda-cx-5": {
+   "make": "マツダ",
+   "model": "CX-5",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "CX-5"
+   ],
+   "complaintNames": [
+    "CX-5"
+   ],
+   "complaintLabel": "CX-5"
+  },
+  "mazda-cx-60": {
+   "make": "マツダ",
+   "model": "CX-60",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "CX-60"
+   ],
+   "complaintNames": [
+    "CX-60"
+   ],
+   "complaintLabel": "CX-60"
+  },
+  "mazda-cx-7": {
+   "make": "マツダ",
+   "model": "CX-7",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "CX-7"
+   ],
+   "complaintNames": [
+    "CX-7"
+   ],
+   "complaintLabel": "CX-7"
+  },
+  "mazda-cx-8": {
+   "make": "マツダ",
+   "model": "CX-8",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "CX-8"
+   ],
+   "complaintNames": [
+    "CX-8"
+   ],
+   "complaintLabel": "CX-8"
+  },
+  "mazda-mpv": {
+   "make": "マツダ",
+   "model": "MPV",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "MPV"
+   ],
+   "complaintNames": [
+    "MPV"
+   ],
+   "complaintLabel": "MPV"
+  },
+  "mazda-mx-30": {
+   "make": "マツダ",
+   "model": "MX-30",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "MX-30"
+   ],
+   "complaintNames": [
+    "MX-30"
+   ],
+   "complaintLabel": "MX-30"
+  },
+  "mazda-rx-8": {
+   "make": "マツダ",
+   "model": "RX-8",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "RX-8"
+   ],
+   "complaintNames": [
+    "RX-8"
+   ],
+   "complaintLabel": "RX-8"
+  },
+  "mazda-axela": {
+   "make": "マツダ",
+   "model": "アクセラ",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "アクセラ",
+    "アクセラハイブリッド",
+    "アクセラスポ-ツ",
+    "アクセラセダン"
+   ],
+   "complaintNames": [
+    "アクセラ",
+    "アクセラハイブリッド",
+    "アクセラスポ-ツ",
+    "アクセラセダン"
+   ],
+   "complaintLabel": "アクセラ ほか3表記"
+  },
+  "mazda-carol": {
+   "make": "マツダ",
+   "model": "キャロル",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "キャロル"
+   ],
+   "complaintNames": [
+    "キャロル"
+   ],
+   "complaintLabel": "キャロル"
+  },
+  "mazda-scrum": {
+   "make": "マツダ",
+   "model": "スクラム",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "スクラム",
+    "スクラムワゴン",
+    "スクラムバン"
+   ],
+   "complaintNames": [
+    "スクラム",
+    "スクラムワゴン",
+    "スクラムバン"
+   ],
+   "complaintLabel": "スクラム ほか2表記"
+  },
+  "mazda-demio": {
+   "make": "マツダ",
+   "model": "デミオ",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "デミオ"
+   ],
+   "complaintNames": [
+    "デミオ"
+   ],
+   "complaintLabel": "デミオ"
+  },
+  "mazda-flair-wagon": {
+   "make": "マツダ",
+   "model": "フレアワゴン",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "フレアワゴン"
+   ],
+   "complaintNames": [
+    "フレアワゴン"
+   ],
+   "complaintLabel": "フレア　ワゴン"
+  },
+  "mazda-premacy": {
+   "make": "マツダ",
+   "model": "プレマシー",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "プレマシ-"
+   ],
+   "complaintNames": [
+    "プレマシ-"
+   ],
+   "complaintLabel": "プレマシー"
+  },
+  "mazda-verisa": {
+   "make": "マツダ",
+   "model": "ベリーサ",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "ベリ-サ"
+   ],
+   "complaintNames": [
+    "ベリ-サ"
+   ],
+   "complaintLabel": "ベリーサ"
+  },
+  "mazda-bongo": {
+   "make": "マツダ",
+   "model": "ボンゴ",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "ボンゴ",
+    "ボンゴバン",
+    "ボンゴトラック"
+   ],
+   "complaintNames": [
+    "ボンゴ",
+    "ボンゴバン",
+    "ボンゴトラック"
+   ],
+   "complaintLabel": "ボンゴ ほか2表記"
+  },
+  "mazda-mazda2": {
+   "make": "マツダ",
+   "model": "マツダ2",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "マツダ2",
+    "MAZDA2"
+   ],
+   "complaintNames": [
+    "MAZDA2",
+    "マツダ2"
+   ],
+   "complaintLabel": "MAZDA2 ほか1表記"
+  },
+  "mazda-mazda3": {
+   "make": "マツダ",
+   "model": "マツダ3",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "マツダ3",
+    "MAZDA3"
+   ],
+   "complaintNames": [
+    "MAZDA3",
+    "マツダ3"
+   ],
+   "complaintLabel": "MAZDA3 ほか1表記"
+  },
+  "mazda-roadster": {
+   "make": "マツダ",
+   "model": "ロードスター",
+   "mlitMaker": "マツダ",
+   "recallTargets": [
+    "ロ-ドスタ-"
+   ],
+   "complaintNames": [
+    "ロ-ドスタ-"
+   ],
+   "complaintLabel": "ロードスター"
+  },
+  "mercedes-benz-a-class": {
+   "make": "メルセデス・ベンツ",
+   "model": "Aクラス",
+   "mlitMaker": "メルセデス・ベンツ",
+   "recallTargets": [
+    "Aクラス",
+    "A180",
+    "A200D"
+   ],
+   "complaintNames": [
+    "A160",
+    "A180",
+    "A170",
+    "A190",
+    "A160L",
+    "A200D",
+    "A200",
+    "A190アバンギャルド",
+    "A250",
+    "メルセデスAMGA354MATIC",
+    "A210",
+    "A200エレガンス",
+    "A180C",
+    "A180スポ-ツ",
+    "A200タ-ボアバンギャルド",
+    "A210L",
+    "A180S",
+    "A180STYLE",
+    "A250SPORT",
+    "A250セダン",
+    "A180セダン",
+    "A200Dセダン",
+    "A160LELG",
+    "Aクラス"
+   ],
+   "complaintLabel": "Ａ１６０ ほか23表記"
+  },
+  "mercedes-benz-b-class": {
+   "make": "メルセデス・ベンツ",
+   "model": "Bクラス",
+   "mlitMaker": "メルセデス・ベンツ",
+   "recallTargets": [
+    "Bクラス",
+    "B180"
+   ],
+   "complaintNames": [
+    "B180",
+    "B170",
+    "B200",
+    "B200D",
+    "B200タ-ボ",
+    "B180SPORT",
+    "B180スポ-ツリミテッド",
+    "Bクラス"
+   ],
+   "complaintLabel": "B180 ほか7表記"
+  },
+  "mercedes-benz-cla": {
+   "make": "メルセデス・ベンツ",
+   "model": "CLA",
+   "mlitMaker": "メルセデス・ベンツ",
+   "recallTargets": [
+    "CLA",
+    "CLA180",
+    "CLA2504MATIC"
+   ],
+   "complaintNames": [
+    "CLA180",
+    "CLA200D",
+    "CLA200DSB",
+    "CLA2204MATIC",
+    "CLA2504MATICSB",
+    "CLA180SB",
+    "CLA45AMG4MATICSB",
+    "CLA200",
+    "CLA45AMG",
+    "CLA180SPORTS",
+    "メルセデスAMGCLA45S4M+",
+    "CLA2504MATIC",
+    "メルセデスAMGCLA454M",
+    "CLA2204MATICSB",
+    "メルセデスAMGCLA45S4M+SB",
+    "CLA"
+   ],
+   "complaintLabel": "CLA180 ほか15表記"
+  },
+  "mercedes-benz-c-class": {
+   "make": "メルセデス・ベンツ",
+   "model": "Cクラス",
+   "mlitMaker": "メルセデス・ベンツ",
+   "recallTargets": [
+    "Cクラス",
+    "C200",
+    "C180",
+    "C220D",
+    "C200ステ-ションワゴン",
+    "C220Dステ-ションワゴン",
+    "メルセデスAMGC434MATIC",
+    "C180カブリオレ",
+    "メルセデスAMGC63S",
+    "C250",
+    "C180ク-ペ",
+    "メルセデスAMGC63",
+    "メルセデスAMGC63SSW",
+    "メルセデスAMGC63Sク-ペ",
+    "メルセデスAMGC434MSW",
+    "C180ステ-ションワゴン",
+    "メルセデスAMGC63Sカブリオレ",
+    "メルセデスAMGC434Mク-ペ",
+    "メルセデスAMGC63SW",
+    "C63",
+    "C350E"
+   ],
+   "complaintNames": [
+    "C200",
+    "C180",
+    "C200ステ-ションワゴン",
+    "C240",
+    "C220D",
+    "C250",
+    "C200コンプレッサ-",
+    "C180ステ-ションワゴン",
+    "C230",
+    "C220Dステ-ションワゴン",
+    "C200CGI",
+    "C180ク-ペ",
+    "C200アバンギャルド",
+    "C300",
+    "C180コンプレッサ-",
+    "C280",
+    "C200CGIステ-ションワゴン",
+    "C63AMG",
+    "C63",
+    "C350E",
+    "メルセデスAMGC434MATIC",
+    "AMGC43",
+    "C220D4MATICAT",
+    "C180ワゴン",
+    "C250ステ-ションワゴン",
+    "C43AMG",
+    "C180CGI",
+    "C200スポ-ツ",
+    "C350",
+    "メルセデスAMGC63SEP",
+    "C200コンプレッサワゴン",
+    "C32AMG",
+    "C180アバンギャルド",
+    "C200AVGAMGライン",
+    "C230ステ-ションワゴン",
+    "C220",
+    "C200STワゴン",
+    "C43",
+    "C180EDITIONC",
+    "C250CGI",
+    "C43AMG4MATIC",
+    "C63S",
+    "AMGC43COUPE",
+    "C200コンプレッサ-ワゴン",
+    "C450AMG",
+    "C43ク-ペ",
+    "AMGC63S",
+    "C200SPORTS",
+    "C200AVANTGARDE",
+    "メルセデスAMGC63",
+    "C43AMGステ-ションワゴン",
+    "C180カブリオレ",
+    "C230コンプレッサ-",
+    "C250ク-ペ",
+    "C220Dワゴン",
+    "C350ステ-ションワゴン",
+    "C200AMGライン",
+    "C240ステ-ションワゴン",
+    "C63Sステ-ションワゴン",
+    "AMGC32",
+    "メルセデスAMGC434MSW",
+    "C220D4MALL-TERRAIN",
+    "メルセデスAMGC43",
+    "C32",
+    "C55AMG",
+    "メルセデスAMGC63S",
+    "メルセデスAMGC63SSW",
+    "メルセデスAMGC63Sク-ペ",
+    "メルセデスAMGC63Sカブリオレ",
+    "メルセデスAMGC434Mク-ペ",
+    "メルセデスAMGC63SW",
+    "Cクラス"
+   ],
+   "complaintLabel": "C200 ほか71表記"
+  },
+  "mercedes-benz-e-class": {
+   "make": "メルセデス・ベンツ",
+   "model": "Eクラス",
+   "mlitMaker": "メルセデス・ベンツ",
+   "recallTargets": [
+    "Eクラス",
+    "E200",
+    "E220D",
+    "E300",
+    "E250",
+    "メルセデスAMGE63S4M+",
+    "E200ステ-ションワゴン",
+    "E220Dステ-ションワゴン",
+    "メルセデスAMGE534M+ク-ペ",
+    "E320",
+    "E350E",
+    "メルセデスAMGE534MATIC+",
+    "E350",
+    "E63",
+    "E250ステ-ションワゴン",
+    "E300ステ-ションワゴン",
+    "メルセデスAMGE534M+SW"
+   ],
+   "complaintNames": [
+    "E320",
+    "E350",
+    "E250",
+    "E240",
+    "E500",
+    "E300",
+    "E250ステ-ションワゴン",
+    "E350ブル-テック",
+    "E200",
+    "E220D",
+    "E220Dステ-ションワゴン",
+    "E400",
+    "E280",
+    "E320ステ-ションワゴン",
+    "E350BLSETEC",
+    "E350BLUETEC",
+    "E320CDI",
+    "E350アバンギャルド",
+    "E55AMG",
+    "E200ステ-ションワゴン",
+    "E55",
+    "E250アバンギャルド",
+    "E250CGI",
+    "E350E",
+    "E350ステ-ションワゴン",
+    "E400HYBRID",
+    "E63S4MATIC",
+    "E220D4MATICSW",
+    "E63AMG",
+    "E400アバンギャルド",
+    "E200ワゴン",
+    "E220BLUETECステ-ションワゴン",
+    "E350BLUETECステ-ションワゴン",
+    "E240T",
+    "E550",
+    "E500アバンギャルド",
+    "E300アバンギャルド",
+    "E430",
+    "E220",
+    "E350ク-ペ",
+    "E55T",
+    "E220BLUETEC",
+    "E220Dエステ-ト",
+    "E350ステ-ション",
+    "E200ク-ペ",
+    "E350D",
+    "E350ブル-テックステ-ションワゴン",
+    "AMGE534MATIC+",
+    "E250ワゴン",
+    "E400SWEX",
+    "E350BLUETECH",
+    "E350ブル-テックワゴン",
+    "E250アバンギャルドスポ-ツ",
+    "E350ブル-テックAMG",
+    "E350スポ-ツエディション",
+    "メルセデスAMGE434MATIC",
+    "E200アバンギャルド",
+    "E250CGIステ-ションワゴン",
+    "E450ク-ペ",
+    "メルセデスAMGE43",
+    "E450",
+    "メルセデスAMGE63S4M+",
+    "E320T",
+    "メルセデスAMGE534M+SW",
+    "メルセデスAMGE434MSW",
+    "E320アヴァンギャルド",
+    "E230",
+    "E240ステ-ションワゴン",
+    "E430アバンギャルド",
+    "E240ワゴン",
+    "E500T",
+    "メルセデスAMGE534M+ク-ペ",
+    "メルセデスAMGE534MATIC+",
+    "E63",
+    "E300ステ-ションワゴン",
+    "Eクラス"
+   ],
+   "complaintLabel": "E320 ほか75表記"
+  },
+  "mercedes-benz-gla": {
+   "make": "メルセデス・ベンツ",
+   "model": "GLA",
+   "mlitMaker": "メルセデス・ベンツ",
+   "recallTargets": [
+    "GLA"
+   ],
+   "complaintNames": [
+    "GLA180",
+    "GLA200D4MATIC",
+    "GLA250",
+    "GLA2504MATIC",
+    "AMGGLA45",
+    "メルセデスAMGGLA45S4M+",
+    "GLA2204MATIC",
+    "GLA180オフロ-ド",
+    "GLA180スポ-ツ",
+    "AMGGLA454M",
+    "GLA2504マチック",
+    "GLA200D",
+    "GLA35",
+    "GLA35AMG4MATIC",
+    "GLA"
+   ],
+   "complaintLabel": "ＧＬＡ１８０ ほか14表記"
+  },
+  "mercedes-benz-glc": {
+   "make": "メルセデス・ベンツ",
+   "model": "GLC",
+   "mlitMaker": "メルセデス・ベンツ",
+   "recallTargets": [
+    "GLC",
+    "GLC350E4MATIC",
+    "GLC220D4MATIC",
+    "メルセデスAMGGLC434M",
+    "GLC220D4MATICク-ペ",
+    "メルセデスAMGGLC434MC",
+    "GLC350E4MATICク-ペ"
+   ],
+   "complaintNames": [
+    "GLC220D",
+    "GLC220D4MATIC",
+    "GLC220D4MATICク-ペ",
+    "GLC200",
+    "GLC2504MATIC",
+    "GLC350E4MATIC",
+    "GLC43",
+    "GLC43AMG",
+    "AMGGLC43",
+    "GLC43ク-ペ",
+    "GLC220Dスポ-ツ",
+    "GLC63S4MATIC",
+    "GLC220DSPORTS",
+    "GLC220Bク-ペ",
+    "GLC3004MATIC",
+    "メルセデスAMGGLC434MC",
+    "メルセデスAMGGLC43",
+    "メルセデスAMGGLC434M",
+    "GLC350E4MATICク-ペ",
+    "GLC"
+   ],
+   "complaintLabel": "ＧＬＣ２２０ｄ ほか19表記"
+  },
+  "mercedes-benz-gle": {
+   "make": "メルセデス・ベンツ",
+   "model": "GLE",
+   "mlitMaker": "メルセデス・ベンツ",
+   "recallTargets": [
+    "GLE",
+    "GLE4504MATIC",
+    "GLE400D4MATIC",
+    "メルセデスAMGGLE534M+",
+    "メルセデスAMGGLE63S4M+",
+    "GLE400D4MATICク-ペ",
+    "GLE300D4MATIC"
+   ],
+   "complaintNames": [
+    "GLE450D4MATIC",
+    "メルセデスAMGGLE534M+",
+    "GLE350D",
+    "GLE400",
+    "GLE4504MATIC",
+    "GLE400D4MATICク-ペ",
+    "GLE450D4MATICク-ペ",
+    "GLE450D",
+    "GLE400D4MATIC",
+    "GLE300D4MATIC",
+    "メルセデスAMGGLE63S4M+",
+    "GLE"
+   ],
+   "complaintLabel": "ＧＬＥ４５０ｄ　４ＭＡＴＩＣ ほか11表記"
+  },
+  "mercedes-benz-g-class": {
+   "make": "メルセデス・ベンツ",
+   "model": "Gクラス",
+   "mlitMaker": "メルセデス・ベンツ",
+   "recallTargets": [
+    "Gクラス",
+    "メルセデスAMGG63",
+    "G550",
+    "G350D"
+   ],
+   "complaintNames": [
+    "G350D",
+    "G320",
+    "G500",
+    "G350ブル-テック",
+    "G280",
+    "G500L",
+    "G550",
+    "G63AMG",
+    "G400D",
+    "メルセデスAMGG63",
+    "Gクラス"
+   ],
+   "complaintLabel": "G350D ほか10表記"
+  },
+  "mercedes-benz-s-class": {
+   "make": "メルセデス・ベンツ",
+   "model": "Sクラス",
+   "mlitMaker": "メルセデス・ベンツ",
+   "recallTargets": [
+    "Sクラス",
+    "S400D4MATIC",
+    "S550",
+    "S500"
+   ],
+   "complaintNames": [
+    "S500",
+    "S350",
+    "S550",
+    "S600",
+    "S320",
+    "S560",
+    "S300H",
+    "S400",
+    "S600L",
+    "S400ハイブリッド",
+    "S450D",
+    "S450",
+    "S400HYBRID",
+    "S550L",
+    "S500L",
+    "S430",
+    "S550ロング",
+    "S400D4MATIC",
+    "S550ク-ペ",
+    "S400H",
+    "S550ク-ペ4MATIC",
+    "Sクラス"
+   ],
+   "complaintLabel": "S500 ほか21表記"
+  },
+  "mercedes-benz-v-class": {
+   "make": "メルセデス・ベンツ",
+   "model": "Vクラス",
+   "mlitMaker": "メルセデス・ベンツ",
+   "recallTargets": [
+    "Vクラス",
+    "V220D"
+   ],
+   "complaintNames": [
+    "V350",
+    "V220D",
+    "ビアノ",
+    "V280",
+    "V230",
+    "V350トレンド",
+    "V350アンビエンテロング",
+    "V350アンビアンテ",
+    "Vクラス"
+   ],
+   "complaintLabel": "Ｖ３５０ ほか8表記"
+  },
+  "yamaha-nmax": {
+   "make": "ヤマハ",
+   "model": "NMAX",
+   "mlitMaker": "ヤマハ",
+   "recallTargets": [
+    "NMAX",
+    "NMAX125"
+   ],
+   "complaintNames": [
+    "NMAX125",
+    "NMAX155",
+    "NMAXABS",
+    "NMAX"
+   ],
+   "complaintLabel": "NMAX125 ほか3表記"
+  },
+  "yamaha-yzf-r25": {
+   "make": "ヤマハ",
+   "model": "YZF-R25/R3",
+   "mlitMaker": "ヤマハ",
+   "recallTargets": [
+    "YZF-R25/R3",
+    "YZF-R25A",
+    "YZF-R25",
+    "YZF-R3A"
+   ],
+   "complaintNames": [
+    "YZF-R25",
+    "YZF-R3A",
+    "YZF-R25A",
+    "YZF-R25/R3"
+   ],
+   "complaintLabel": "YZF-R25 ほか3表記"
+  },
+  "yamaha-axis": {
+   "make": "ヤマハ",
+   "model": "アクシス",
+   "mlitMaker": "ヤマハ",
+   "recallTargets": [
+    "アクシス",
+    "アクシストリ-トXC125E"
+   ],
+   "complaintNames": [
+    "アクシストリ-ト",
+    "アクシスZ",
+    "アクシストリ-トXC125E",
+    "アクシスZ125",
+    "アクシス100",
+    "アクシスZLTS125",
+    "アクシス"
+   ],
+   "complaintLabel": "アクシストリート ほか6表記"
+  },
+  "yamaha-gear": {
+   "make": "ヤマハ",
+   "model": "ギア",
+   "mlitMaker": "ヤマハ",
+   "recallTargets": [
+    "ギア",
+    "ギアBX50N",
+    "ギアBX50S",
+    "ギアBX50",
+    "ギアBA50"
+   ],
+   "complaintNames": [
+    "ギアBX50",
+    "ギア",
+    "ギアGX50",
+    "ギア50",
+    "ギアBX50S",
+    "ギアBX50N",
+    "ギアBA50"
+   ],
+   "complaintLabel": "ギアBX50 ほか6表記"
+  },
+  "yamaha-cygnus": {
+   "make": "ヤマハ",
+   "model": "シグナス",
+   "mlitMaker": "ヤマハ",
+   "recallTargets": [
+    "シグナス",
+    "シグナスXXC125SR",
+    "シグナスXXC125"
+   ],
+   "complaintNames": [
+    "シグナスXXC125",
+    "CYGNUSGRYPHUS",
+    "シグナスX",
+    "シグナス125",
+    "シグナスBWS125",
+    "シグナスXXC125SR",
+    "シグナス"
+   ],
+   "complaintLabel": "シグナスXXC125 ほか6表記"
+  },
+  "yamaha-jog": {
+   "make": "ヤマハ",
+   "model": "ジョグ",
+   "mlitMaker": "ヤマハ",
+   "recallTargets": [
+    "ジョグ",
+    "ジョグCV50",
+    "ジョグCE50D",
+    "ジョグCE50ZR",
+    "ジョグCE50",
+    "JOG",
+    "ジョグポシェYV50H"
+   ],
+   "complaintNames": [
+    "ジョグ",
+    "ジョグCE50",
+    "JOG",
+    "ジョグZR",
+    "ジョグCE50ZR",
+    "ジョグCE50D",
+    "JOG125",
+    "ジョグYL50",
+    "ジョグCV50",
+    "JOGアプリオ",
+    "ジョグアプリオ",
+    "JOGCEH50",
+    "JOGデラックス",
+    "ジョグポシェYV50H"
+   ],
+   "complaintLabel": "ジョグ ほか13表記"
+  },
+  "yamaha-dragstar": {
+   "make": "ヤマハ",
+   "model": "ドラッグスター",
+   "mlitMaker": "ヤマハ",
+   "recallTargets": [
+    "ドラッグスタ-",
+    "XVS400ドラッグスタ-",
+    "XVS400Cドラッグスタ-クラシック",
+    "XVS250ドラッグスタ-",
+    "XVS1100ドラッグスタ-",
+    "ヤマハXVS400ドラッグスタ-"
+   ],
+   "complaintNames": [
+    "ドラッグスタ-1100",
+    "XVS400Cドラッグスタ-クラシック",
+    "XVS1100ドラッグスタ-",
+    "ヤマハXVS400ドラッグスタ-",
+    "XVS400ドラッグスタ-",
+    "XVS250ドラッグスタ-",
+    "ドラッグスタ-"
+   ],
+   "complaintLabel": "ドラッグスター１１００ ほか6表記"
+  },
+  "yamaha-tricity": {
+   "make": "ヤマハ",
+   "model": "トリシティ",
+   "mlitMaker": "ヤマハ",
+   "recallTargets": [
+    "トリシティ",
+    "TRICITY300",
+    "TRICITYMW125",
+    "TRICITYMW125A"
+   ],
+   "complaintNames": [
+    "TRICITY155",
+    "TRICITY125",
+    "TRICITYMW125A",
+    "トリシティ155",
+    "トリシティ300",
+    "TRICITYMW125",
+    "トリシティ125",
+    "TRICITY300",
+    "トリシティ"
+   ],
+   "complaintLabel": "ＴＲＩＣＩＴＹ　１５５ ほか8表記"
+  },
+  "yamaha-vino": {
+   "make": "ヤマハ",
+   "model": "ビーノ",
+   "mlitMaker": "ヤマハ",
+   "recallTargets": [
+    "ビ-ノ",
+    "ビ-ノXC50",
+    "ビ-ノXC50D",
+    "ビ-ノモルフェXC50H",
+    "ビ-ノXC50R"
+   ],
+   "complaintNames": [
+    "ビ-ノ",
+    "ビ-ノXC50",
+    "ビ-ノ50",
+    "ビ-ノXC50D",
+    "ビ-ノモルフェXC50H",
+    "ビ-ノXC50R"
+   ],
+   "complaintLabel": "ビーノ ほか5表記"
+  },
+  "yamaha-majesty": {
+   "make": "ヤマハ",
+   "model": "マジェスティ",
+   "mlitMaker": "ヤマハ",
+   "recallTargets": [
+    "マジェスティ",
+    "マジェスティSXC155",
+    "マジェスティYP250"
+   ],
+   "complaintNames": [
+    "マジェスティ",
+    "マジェスティSXC155",
+    "マジェスティS",
+    "マジェスティ250",
+    "マジェスティ125",
+    "マジェスティYP250",
+    "マジェスティS155"
+   ],
+   "complaintLabel": "マジェスティ ほか6表記"
+  },
+  "land-rover-discovery": {
+   "make": "ランドローバー",
+   "model": "ディスカバリー",
+   "mlitMaker": "ランドローバー",
+   "recallTargets": [
+    "ディスカバリ-",
+    "ディスカバリ-3",
+    "ディスカバリ-4",
+    "ランドロ-バ-ディスカバリ-",
+    "ランドロ-バ-ディスカバリ-V8I",
+    "ディスカバリ-V8I",
+    "ランドロ-バ-ディスカバリ-8I",
+    "ディスカバリ-8I",
+    "ランドロ-バ-ディスカバリ-TDI",
+    "ディスカバリ-TDI"
+   ],
+   "complaintNames": [
+    "ディスカバリ-",
+    "ディスカバリ-3",
+    "ディスカバリ-2",
+    "ディスカバリ-4",
+    "ランドロ-バ-ディスカバリ-",
+    "ランドロ-バ-ディスカバリ-V8I",
+    "ディスカバリ-V8I",
+    "ランドロ-バ-ディスカバリ-8I",
+    "ディスカバリ-8I",
+    "ランドロ-バ-ディスカバリ-TDI",
+    "ディスカバリ-TDI"
+   ],
+   "complaintLabel": "ディスカバリ- ほか10表記"
+  },
+  "land-rover-discovery-sport": {
+   "make": "ランドローバー",
+   "model": "ディスカバリースポーツ",
+   "mlitMaker": "ランドローバー",
+   "recallTargets": [
+    "ディスカバリ-スポ-ツ",
+    "ディスカバリ-スポ-ツPHEV"
+   ],
+   "complaintNames": [
+    "ディスカバリ-スポ-ツ",
+    "ディスカバリ-スポ-ツHSE",
+    "ディスカバリ-・スポ-ツ",
+    "ディスカバリ-スポ-ツPHEV"
+   ],
+   "complaintLabel": "ディスカバリ-スポ-ツ ほか3表記"
+  },
+  "land-rover-defender": {
+   "make": "ランドローバー",
+   "model": "ディフェンダー",
+   "mlitMaker": "ランドローバー",
+   "recallTargets": [
+    "ディフェンダ-",
+    "DEFENDER110",
+    "DEFENDER90",
+    "DEFENDER110/130",
+    "DEFENDER130",
+    "DEFENDER110PHEV",
+    "DEFENDEROCTA"
+   ],
+   "complaintNames": [
+    "ディフェンダ-",
+    "DEFENDER90",
+    "DEFENDER110",
+    "ディフェンダ-110TD5",
+    "ディフェンダ-OCTA",
+    "DEFENDER110/130",
+    "DEFENDER130",
+    "DEFENDER110PHEV",
+    "DEFENDEROCTA"
+   ],
+   "complaintLabel": "ディフェンダー ほか8表記"
+  },
+  "land-rover-range-rover-evoque": {
+   "make": "ランドローバー",
+   "model": "レンジローバーイヴォーク",
+   "mlitMaker": "ランドローバー",
+   "recallTargets": [
+    "レンジロ-バ-イヴォ-ク",
+    "レンジロ-バ-イヴォ-クPHEV",
+    "レンジロ-バ-EVOQUE",
+    "「レンジロ-バ-イヴォ-ク」"
+   ],
+   "complaintNames": [
+    "レンジロ-バ-イヴォ-ク",
+    "レンジロ-バ-EVOQUE",
+    "イヴォ-ク",
+    "レンジロ-バ-イヴォ-クPHEV",
+    "「レンジロ-バ-イヴォ-ク」"
+   ],
+   "complaintLabel": "レンジロ-バ-イヴォ-ク ほか4表記"
+  },
+  "land-rover-range-rover-sport": {
+   "make": "ランドローバー",
+   "model": "レンジローバースポーツ",
+   "mlitMaker": "ランドローバー",
+   "recallTargets": [
+    "レンジロ-バ-スポ-ツ",
+    "レンジロ-バ-スポ-ツス-パ-チャ-ジド",
+    "レンジロ-バ-スポ-ツ5.0V8",
+    "レンジロ-バ-スポ-ツPHEV",
+    "レンジロ-バ-スポ-ツSVR"
+   ],
+   "complaintNames": [
+    "レンジロ-バ-スポ-ツ",
+    "レンジロ-バ-スポ-ツス-パ-チャ-ジド",
+    "レンジロ-バ-スポ-ツ5.0V8",
+    "レンジロ-バ-スポ-ツPHEV",
+    "レンジロ-バ-スポ-ツSVR"
+   ],
+   "complaintLabel": "レンジロ-バ-スポ-ツ ほか4表記"
+  },
+  "renault-kangoo": {
+   "make": "ルノー",
+   "model": "カングー",
+   "mlitMaker": "ルノー",
+   "recallTargets": [
+    "カング-",
+    "カング-1.2LEDC",
+    "カング-ビボップ",
+    "カング-1.2LMT"
+   ],
+   "complaintNames": [
+    "カング-",
+    "カング-クル-ル",
+    "カング-EDC",
+    "カング-1.2LEDC",
+    "カング-ビボップ",
+    "カング-1.2LMT"
+   ],
+   "complaintLabel": "カング- ほか5表記"
+  },
+  "renault-megane": {
+   "make": "ルノー",
+   "model": "メガーヌ",
+   "mlitMaker": "ルノー",
+   "recallTargets": [
+    "メガ-ヌ",
+    "メガ-ヌR.S.",
+    "メガ-ヌ1.2LHBGTLINE",
+    "メガ-ヌ1.2LESTATEGTLINE",
+    "メガ-ヌRS2.0"
+   ],
+   "complaintNames": [
+    "メガ-ヌ",
+    "メガ-ヌRS",
+    "メガ-ヌカブリオレ",
+    "メガ-ヌステ-ションワゴン",
+    "メガ-ヌIIIGTLINE",
+    "メガ-ヌR.S(CUP-S)",
+    "メガ-ヌワゴン",
+    "メガ-ヌエステ-ト",
+    "メガ-ヌGT",
+    "メガ-ヌプレミアムライン",
+    "メガ-ヌルノ-・スポ-ル",
+    "メガ-ヌR.S",
+    "メガ-ヌIVR・Sトロフィ-",
+    "メガ-ヌ2",
+    "メガ-ヌRSカップ",
+    "メガ-ヌRSトロフィ-",
+    "メガ-ヌR.S.",
+    "メガ-ヌツ-リングワゴン",
+    "メガ-ヌR.S.トロフィ-",
+    "メガ-ヌスポ-ル",
+    "メガ-ヌ1.2LHBGTLINE",
+    "メガ-ヌ1.2LESTATEGTLINE",
+    "メガ-ヌRS2.0"
+   ],
+   "complaintLabel": "メガ-ヌ ほか22表記"
+  },
+  "renault-lutecia": {
+   "make": "ルノー",
+   "model": "ルーテシア",
+   "mlitMaker": "ルノー",
+   "recallTargets": [
+    "ル-テシア",
+    "ル-テシアR.S.",
+    "ル-テシアルノ-・スポ-ル",
+    "ル-テシア・スポ-ル",
+    "ル-テシアR.S",
+    "ル-テシアV6"
+   ],
+   "complaintNames": [
+    "ル-テシア",
+    "ル-テシアRS",
+    "ル-テシア3RS",
+    "ル-テシアR.S",
+    "ル-テシアRS18",
+    "ル-テシアインテンス",
+    "ル-テシアR.S.トロフィ",
+    "ル-テシア4",
+    "ル-テシアテックパック",
+    "ル-テシアR.S.",
+    "ル-テシア4RSシャシ-カップ",
+    "ル-テシアE-TECH",
+    "ル-テシアルノ-・スポ-ル",
+    "ル-テシア・スポ-ル",
+    "ル-テシアV6"
+   ],
+   "complaintLabel": "ル-テシア ほか14表記"
+  },
+  "lexus-gs": {
+   "make": "レクサス",
+   "model": "GS",
+   "mlitMaker": "レクサス",
+   "recallTargets": [
+    "GS",
+    "GS350",
+    "GS450H",
+    "GS300H"
+   ],
+   "complaintNames": [
+    "GS350",
+    "GS450H",
+    "GS250",
+    "GS430",
+    "GS450",
+    "GS350H",
+    "GS460",
+    "GS350Fスポ-ツ",
+    "GS300H",
+    "GS"
+   ],
+   "complaintLabel": "GS350 ほか9表記"
+  },
+  "lexus-is": {
+   "make": "レクサス",
+   "model": "IS",
+   "mlitMaker": "レクサス",
+   "recallTargets": [
+    "IS",
+    "IS350",
+    "IS250",
+    "IS300H",
+    "IS300",
+    "IS350C",
+    "IS250C",
+    "IS200T"
+   ],
+   "complaintNames": [
+    "IS250",
+    "IS350",
+    "IS300H",
+    "IS250C",
+    "IS250AWD",
+    "IS350コンバ-チブル",
+    "IS300タ-ボ",
+    "IS200T",
+    "IS300",
+    "IS350C",
+    "IS"
+   ],
+   "complaintLabel": "IS250 ほか10表記"
+  },
+  "lexus-ls": {
+   "make": "レクサス",
+   "model": "LS",
+   "mlitMaker": "レクサス",
+   "recallTargets": [
+    "LS",
+    "LS500H",
+    "LS500",
+    "LS460",
+    "LS600H",
+    "LS600HL"
+   ],
+   "complaintNames": [
+    "LS460",
+    "LS600H",
+    "LS500H",
+    "LS600HL",
+    "LS460Fスポ-ツ",
+    "LS460H",
+    "LS600",
+    "LS500",
+    "LS600HS",
+    "LS"
+   ],
+   "complaintLabel": "LS460 ほか9表記"
+  },
+  "lexus-nx": {
+   "make": "レクサス",
+   "model": "NX",
+   "mlitMaker": "レクサス",
+   "recallTargets": [
+    "NX",
+    "NX250",
+    "NX350",
+    "NX450H+",
+    "NX350H",
+    "NX300",
+    "NX300H",
+    "NX200T"
+   ],
+   "complaintNames": [
+    "NX200T",
+    "NX450H+",
+    "NX350H",
+    "NXハイブリッドFSPORT",
+    "NX300H",
+    "NX300HIパッケ-ジ",
+    "NX300",
+    "NX250",
+    "NX350",
+    "NX"
+   ],
+   "complaintLabel": "NX200T ほか9表記"
+  },
+  "lexus-rx": {
+   "make": "レクサス",
+   "model": "RX",
+   "mlitMaker": "レクサス",
+   "recallTargets": [
+    "RX",
+    "RX450H",
+    "RX450HL",
+    "RX300",
+    "RX200T",
+    "RX350",
+    "RX350H",
+    "RX500H",
+    "RX450H+"
+   ],
+   "complaintNames": [
+    "RX450H",
+    "RX450H+",
+    "RX270",
+    "RX350",
+    "RX500H",
+    "RX200T",
+    "RX200Tバ-ジョンL",
+    "RX300",
+    "RX350H",
+    "RX450HL",
+    "RX"
+   ],
+   "complaintLabel": "RX450H ほか10表記"
+  },
+  "lexus-ux": {
+   "make": "レクサス",
+   "model": "UX",
+   "mlitMaker": "レクサス",
+   "recallTargets": [
+    "UX",
+    "UX300E",
+    "UX250H",
+    "UX200"
+   ],
+   "complaintNames": [
+    "UX250H",
+    "UX300H",
+    "UX300E",
+    "UX200",
+    "UX"
+   ],
+   "complaintLabel": "UX250H ほか4表記"
+  },
+  "mitsubishi-ek-cross": {
+   "make": "三菱",
+   "model": "eKクロス",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "EKクロス"
+   ],
+   "complaintNames": [
+    "EKクロス"
+   ],
+   "complaintLabel": "eKクロス"
+  },
+  "mitsubishi-ek-space": {
+   "make": "三菱",
+   "model": "eKスペース",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "EKスペ-ス",
+    "EKSPACE",
+    "EKスペ-スカスタム"
+   ],
+   "complaintNames": [
+    "EKスペ-ス",
+    "EKスペ-スカスタム",
+    "EKSPACE"
+   ],
+   "complaintLabel": "ｅＫスペース ほか2表記"
+  },
+  "mitsubishi-ek-wagon": {
+   "make": "三菱",
+   "model": "eKワゴン",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "EKワゴン",
+    "EK-WAGON"
+   ],
+   "complaintNames": [
+    "EKワゴン",
+    "EK-WAGON"
+   ],
+   "complaintLabel": "eKワゴン ほか1表記"
+  },
+  "mitsubishi-rvr": {
+   "make": "三菱",
+   "model": "RVR",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "RVR"
+   ],
+   "complaintNames": [
+    "RVR"
+   ],
+   "complaintLabel": "RVR"
+  },
+  "mitsubishi-i": {
+   "make": "三菱",
+   "model": "アイ",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "アイ",
+    "I"
+   ],
+   "complaintNames": [
+    "アイ",
+    "I"
+   ],
+   "complaintLabel": "アイ ほか1表記"
+  },
+  "mitsubishi-outlander": {
+   "make": "三菱",
+   "model": "アウトランダー",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "アウトランダ-",
+    "アウトランダ-PHEV"
+   ],
+   "complaintNames": [
+    "アウトランダ-",
+    "アウトランダ-PHEV"
+   ],
+   "complaintLabel": "アウトランダー ほか1表記"
+  },
+  "mitsubishi-eclipse-cross": {
+   "make": "三菱",
+   "model": "エクリプスクロス",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "エクリプスクロス",
+    "エクリプスクロスPHEV"
+   ],
+   "complaintNames": [
+    "エクリプスクロス",
+    "エクリプスクロスPHEV"
+   ],
+   "complaintLabel": "エクリプス　クロス ほか1表記"
+  },
+  "mitsubishi-grandis": {
+   "make": "三菱",
+   "model": "グランディス",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "グランディス",
+    "シャリオグランディス"
+   ],
+   "complaintNames": [
+    "グランディス",
+    "シャリオグランディス"
+   ],
+   "complaintLabel": "グランディス ほか1表記"
+  },
+  "mitsubishi-town-box": {
+   "make": "三菱",
+   "model": "タウンボックス",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "タウンボックス",
+    "タウンボックスワイド"
+   ],
+   "complaintNames": [
+    "タウンボックス",
+    "タウンボックスワイド"
+   ],
+   "complaintLabel": "タウンボックス ほか1表記"
+  },
+  "mitsubishi-delica-d2": {
+   "make": "三菱",
+   "model": "デリカD:2",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "デリカD:2",
+    "デリカD2",
+    "デリカD2カスタム"
+   ],
+   "complaintNames": [
+    "デリカD2",
+    "デリカD2カスタム",
+    "デリカD:2"
+   ],
+   "complaintLabel": "デリカＤ２ ほか2表記"
+  },
+  "mitsubishi-delica-d5": {
+   "make": "三菱",
+   "model": "デリカD:5",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "デリカD:5"
+   ],
+   "complaintNames": [
+    "デリカD:5"
+   ],
+   "complaintLabel": "デリカD:5"
+  },
+  "mitsubishi-toppo": {
+   "make": "三菱",
+   "model": "トッポ",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "トッポ"
+   ],
+   "complaintNames": [
+    "トッポ"
+   ],
+   "complaintLabel": "トッポ"
+  },
+  "mitsubishi-pajero": {
+   "make": "三菱",
+   "model": "パジェロ",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "パジェロ",
+    "パジェロス-パ-エクシ-ド"
+   ],
+   "complaintNames": [
+    "パジェロ",
+    "パジェロス-パ-エクシ-ド"
+   ],
+   "complaintLabel": "パジェロ ほか1表記"
+  },
+  "mitsubishi-minica": {
+   "make": "三菱",
+   "model": "ミニカ",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "ミニカ",
+    "ミニカバン"
+   ],
+   "complaintNames": [
+    "ミニカ",
+    "ミニカバン"
+   ],
+   "complaintLabel": "ミニカ ほか1表記"
+  },
+  "mitsubishi-lancer": {
+   "make": "三菱",
+   "model": "ランサー",
+   "mlitMaker": "三菱",
+   "recallTargets": [
+    "ランサ-",
+    "ランサ-ワゴン"
+   ],
+   "complaintNames": [
+    "ランサ-",
+    "ランサ-ワゴン",
+    "ギャランフォルティス",
+    "ランサ-エボリュ-ション"
+   ],
+   "complaintLabel": "ランサー ほか3表記"
+  },
+  "nissan-ad": {
+   "make": "日産",
+   "model": "AD",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "AD",
+    "ADバン",
+    "ADエキスパ-ト"
+   ],
+   "complaintNames": [
+    "AD",
+    "ADバン",
+    "ADエキスパ-ト"
+   ],
+   "complaintLabel": "AD ほか2表記"
+  },
+  "nissan-gt-r": {
+   "make": "日産",
+   "model": "GT-R",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "GT-R",
+    "ニッサンGT-R"
+   ],
+   "complaintNames": [
+    "GT-R",
+    "ニッサンGT-R"
+   ],
+   "complaintLabel": "GT-R ほか1表記"
+  },
+  "nissan-nv200-vanette": {
+   "make": "日産",
+   "model": "NV200バネット",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "NV200バネット",
+    "NV200",
+    "NV200バネットワゴン",
+    "NV200バネットバン"
+   ],
+   "complaintNames": [
+    "NV200バネット",
+    "NV200バネットワゴン",
+    "NV200バネットバン",
+    "NV200"
+   ],
+   "complaintLabel": "ＮＶ２００バネット ほか3表記"
+  },
+  "nissan-ariya": {
+   "make": "日産",
+   "model": "アリア",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "アリア"
+   ],
+   "complaintNames": [
+    "アリア"
+   ],
+   "complaintLabel": "アリア"
+  },
+  "nissan-wingroad": {
+   "make": "日産",
+   "model": "ウイングロード",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "ウイングロ-ド",
+    "ウィングロ-ド"
+   ],
+   "complaintNames": [
+    "ウイングロ-ド",
+    "ウィングロ-ド"
+   ],
+   "complaintLabel": "ウイングロード ほか1表記"
+  },
+  "nissan-x-trail": {
+   "make": "日産",
+   "model": "エクストレイル",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "エクストレイル",
+    "エクストレイルハイブリッド",
+    "エクストレイル20GT",
+    "エクストレイルGT"
+   ],
+   "complaintNames": [
+    "エクストレイル",
+    "エクストレイルハイブリッド",
+    "エクストレイル20GT",
+    "エクストレイルGT"
+   ],
+   "complaintLabel": "エクストレイル ほか3表記"
+  },
+  "nissan-elgrand": {
+   "make": "日産",
+   "model": "エルグランド",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "エルグランド"
+   ],
+   "complaintNames": [
+    "エルグランド"
+   ],
+   "complaintLabel": "エルグランド"
+  },
+  "nissan-otti": {
+   "make": "日産",
+   "model": "オッティ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "オッティ"
+   ],
+   "complaintNames": [
+    "オッティ"
+   ],
+   "complaintLabel": "オッティ"
+  },
+  "nissan-kicks": {
+   "make": "日産",
+   "model": "キックス",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "キックス"
+   ],
+   "complaintNames": [
+    "キックス"
+   ],
+   "complaintLabel": "キックス"
+  },
+  "nissan-caravan": {
+   "make": "日産",
+   "model": "キャラバン",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "キャラバン",
+    "NV350キャラバン"
+   ],
+   "complaintNames": [
+    "キャラバン",
+    "NV350キャラバン"
+   ],
+   "complaintLabel": "ｷｬﾗﾊﾞﾝ ほか1表記"
+  },
+  "nissan-cube": {
+   "make": "日産",
+   "model": "キューブ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "キュ-ブ"
+   ],
+   "complaintNames": [
+    "キュ-ブ"
+   ],
+   "complaintLabel": "ｷｭｰﾌﾞ"
+  },
+  "nissan-clipper": {
+   "make": "日産",
+   "model": "クリッパー",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "クリッパ-",
+    "NV100クリッパ-",
+    "クリッパ-バン"
+   ],
+   "complaintNames": [
+    "クリッパ-",
+    "クリッパ-バン",
+    "NV100クリッパ-"
+   ],
+   "complaintLabel": "クリッパー ほか2表記"
+  },
+  "nissan-sakura": {
+   "make": "日産",
+   "model": "サクラ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "サクラ"
+   ],
+   "complaintNames": [
+    "サクラ"
+   ],
+   "complaintLabel": "サクラ"
+  },
+  "nissan-juke": {
+   "make": "日産",
+   "model": "ジューク",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "ジュ-ク"
+   ],
+   "complaintNames": [
+    "ジュ-ク"
+   ],
+   "complaintLabel": "ジューク"
+  },
+  "nissan-sylphy": {
+   "make": "日産",
+   "model": "シルフィ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "シルフィ",
+    "ブル-バ-ドシルフィ"
+   ],
+   "complaintNames": [
+    "シルフィ",
+    "ブル-バ-ドシルフィ"
+   ],
+   "complaintLabel": "シルフィ ほか1表記"
+  },
+  "nissan-skyline": {
+   "make": "日産",
+   "model": "スカイライン",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "スカイライン",
+    "スカイラインハイブリッド",
+    "スカイラインク-ペ",
+    "スカイラインクロスオ-バ-",
+    "スカイライン2500GT",
+    "スカイライン250GT",
+    "スカイラインタ-ボ200GT",
+    "スカイラインセダン"
+   ],
+   "complaintNames": [
+    "スカイライン",
+    "スカイラインハイブリッド",
+    "スカイラインク-ペ",
+    "スカイラインクロスオ-バ-",
+    "スカイライン2500GT",
+    "スカイライン250GT",
+    "スカイラインタ-ボ200GT",
+    "スカイラインセダン"
+   ],
+   "complaintLabel": "スカイライン ほか7表記"
+  },
+  "nissan-serena": {
+   "make": "日産",
+   "model": "セレナ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "セレナ",
+    "セレナハイブリッド",
+    "セレナE-POWER"
+   ],
+   "complaintNames": [
+    "セレナ",
+    "セレナハイブリッド",
+    "セレナE-POWER"
+   ],
+   "complaintLabel": "セレナ ほか2表記"
+  },
+  "nissan-dayz": {
+   "make": "日産",
+   "model": "デイズ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "デイズ",
+    "DAYZ",
+    "デイズハイウェイスタ-",
+    "デイズハイウェイスタ-X",
+    "デイズハイウェイスタ-G",
+    "デイズハイウェイスタ-Gタ-ボ"
+   ],
+   "complaintNames": [
+    "デイズ",
+    "DAYZ",
+    "デイズハイウェイスタ-",
+    "デイズハイウェイスタ-X",
+    "デイズハイウェイスタ-G",
+    "デイズハイウェイスタ-Gタ-ボ"
+   ],
+   "complaintLabel": "デイズ ほか5表記"
+  },
+  "nissan-dayz-roox": {
+   "make": "日産",
+   "model": "デイズルークス",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "デイズル-クス",
+    "デイズル-クスタ-ボ",
+    "デイズル-クスハイウェイスタ-"
+   ],
+   "complaintNames": [
+    "デイズル-クス",
+    "デイズル-クスタ-ボ",
+    "デイズル-クスハイウェイスタ-"
+   ],
+   "complaintLabel": "デイズ　ルークス ほか2表記"
+  },
+  "nissan-dualis": {
+   "make": "日産",
+   "model": "デュアリス",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "デュアリス"
+   ],
+   "complaintNames": [
+    "デュアリス"
+   ],
+   "complaintLabel": "デュアリス"
+  },
+  "nissan-note": {
+   "make": "日産",
+   "model": "ノート",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "ノ-ト",
+    "ノ-トE-POWER"
+   ],
+   "complaintNames": [
+    "ノ-ト",
+    "ノ-トE-POWER"
+   ],
+   "complaintLabel": "ノート ほか1表記"
+  },
+  "nissan-note-aura": {
+   "make": "日産",
+   "model": "ノートオーラ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "ノ-トオ-ラ",
+    "オ-ラ"
+   ],
+   "complaintNames": [
+    "オ-ラ",
+    "ノ-トオ-ラ"
+   ],
+   "complaintLabel": "オーラ ほか1表記"
+  },
+  "nissan-fuga": {
+   "make": "日産",
+   "model": "フーガ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "フ-ガ",
+    "フ-ガハイブリッド"
+   ],
+   "complaintNames": [
+    "フ-ガ",
+    "フ-ガハイブリッド"
+   ],
+   "complaintLabel": "フーガ ほか1表記"
+  },
+  "nissan-fairlady-z": {
+   "make": "日産",
+   "model": "フェアレディZ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "フェアレディZ"
+   ],
+   "complaintNames": [
+    "フェアレディZ"
+   ],
+   "complaintLabel": "フェアレディZ"
+  },
+  "nissan-presage": {
+   "make": "日産",
+   "model": "プレサージュ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "プレサ-ジュ"
+   ],
+   "complaintNames": [
+    "プレサ-ジュ"
+   ],
+   "complaintLabel": "プレサージュ"
+  },
+  "nissan-march": {
+   "make": "日産",
+   "model": "マーチ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "マ-チ"
+   ],
+   "complaintNames": [
+    "マ-チ"
+   ],
+   "complaintLabel": "マーチ"
+  },
+  "nissan-murano": {
+   "make": "日産",
+   "model": "ムラーノ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "ムラ-ノ"
+   ],
+   "complaintNames": [
+    "ムラ-ノ"
+   ],
+   "complaintLabel": "ムラーノ"
+  },
+  "nissan-moco": {
+   "make": "日産",
+   "model": "モコ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "モコ"
+   ],
+   "complaintNames": [
+    "モコ"
+   ],
+   "complaintLabel": "モコ"
+  },
+  "nissan-lafesta": {
+   "make": "日産",
+   "model": "ラフェスタ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "ラフェスタ"
+   ],
+   "complaintNames": [
+    "ラフェスタ"
+   ],
+   "complaintLabel": "ラフェスタ"
+  },
+  "nissan-leaf": {
+   "make": "日産",
+   "model": "リーフ",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "リ-フ"
+   ],
+   "complaintNames": [
+    "リ-フ"
+   ],
+   "complaintLabel": "リーフ"
+  },
+  "nissan-roox": {
+   "make": "日産",
+   "model": "ルークス",
+   "mlitMaker": "ニッサン",
+   "recallTargets": [
+    "ル-クス",
+    "ROOX"
+   ],
+   "complaintNames": [
+    "ル-クス",
+    "ROOX"
+   ],
+   "complaintLabel": "ルークス ほか1表記"
+  }
+ }
+}

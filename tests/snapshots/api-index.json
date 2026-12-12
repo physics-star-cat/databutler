@@ -39,8 +39,8 @@
     "usRates": "tax year 2026, 9 categories, verified 2026-10-03; federal only",
     "vehicles": {
       "euSafetyGate": "stub",
-      "frRecalls": "1663 RappelConso automobile fiches, verified 2026-10-02",
-      "jpRecalls": "3283 MLIT filings + 39954 owner complaints across 313 models, verified 2026-10-24",
+      "frRecalls": "1842 RappelConso automobile fiches, verified 2026-12-12",
+      "jpRecalls": "3294 MLIT filings + 40388 owner complaints across 313 models, verified 2026-12-12",
       "ukMot": "530 UK model generations (live proxy to whatbreaks.uk)",
       "ukRecalls": "4975 DVSA safety recalls launched since 2016-01-01, verified 2026-12-06"
     }
@@ -234,7 +234,7 @@
     },
     "GET /api/vehicles/eu/safety-gate": "STUB — EU Safety Gate vehicle alerts are being added; returns covered:false with the official URL for now.",
     "GET /api/vehicles/fr/recalls": {
-      "description": "Official French vehicle recalls (RappelConso / DGCCRF open data, 1663 automobile fiches 2018-01-19 → 2026-08-07) for a brand (+ model): fiche number, date, risks, defect text, official fiche link.",
+      "description": "Official French vehicle recalls (RappelConso / DGCCRF open data, 1842 automobile fiches 2018-01-19 → 2026-12-11) for a brand (+ model): fiche number, date, risks, defect text, official fiche link.",
       "example": "https://databutler.dev/api/vehicles/fr/recalls?brand=peugeot&model=208",
       "params": {
         "brand": "e.g. peugeot, Mercedes-Benz, VW",
@@ -250,7 +250,7 @@
       }
     },
     "GET /api/vehicles/jp/complaints": {
-      "description": "MLIT owner defect reports (39954 across 313 models): total per model + breakdown by defective device.",
+      "description": "MLIT owner defect reports (40388 across 313 models): total per model + breakdown by defective device.",
       "example": "https://databutler.dev/api/vehicles/jp/complaints?make=honda&model=n-box",
       "params": {
         "make": "e.g. honda",
@@ -258,7 +258,7 @@
       }
     },
     "GET /api/vehicles/jp/recalls": {
-      "description": "Official Japanese recall filings (国土交通省 MLIT; 3283 filings across 313 models sold in Japan, incl. Lexus and imports): notification number, date, device, affected vehicles, situation/remedy, official PDF. English or Japanese names.",
+      "description": "Official Japanese recall filings (国土交通省 MLIT; 3294 filings across 313 models sold in Japan, incl. Lexus and imports): notification number, date, device, affected vehicles, situation/remedy, official PDF. English or Japanese names.",
       "example": "https://databutler.dev/api/vehicles/jp/recalls?make=toyota&model=prius",
       "params": {
         "make": "e.g. toyota",

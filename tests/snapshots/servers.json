@@ -604,7 +604,7 @@
       {
         "name": "fr_recalls_for_model",
         "title": "French recalls for a model",
-        "description": "Official French vehicle recall notices (RappelConso, DGCCRF open data; 1663 automobile fiches 2018-01-19 → 2026-08-07) for a brand and model: fiche number, date, risks, defect description (motif, in French), commercialisation periods and the official fiche link. Omit model to list a brand. Matches by a reviewed alias table plus whole-word text match; each fiche says which.",
+        "description": "Official French vehicle recall notices (RappelConso, DGCCRF open data; 1842 automobile fiches 2018-01-19 → 2026-12-11) for a brand and model: fiche number, date, risks, defect description (motif, in French), commercialisation periods and the official fiche link. Omit model to list a brand. Matches by a reviewed alias table plus whole-word text match; each fiche says which.",
         "inputSchema": {
           "type": "object",
           "properties": {
@@ -660,7 +660,7 @@
       {
         "name": "jp_recalls_for_model",
         "title": "Japanese recalls for a model",
-        "description": "Official Japanese recall filings (国土交通省 MLIT; 3283 filings matched to 313 models sold in Japan, incl. Lexus and imports) for a make and model: notification number, date, defective device, affected vehicles, situation and remedy (Japanese originals) and the official filing PDF. Accepts English (Toyota Prius, Honda N-BOX) or Japanese (トヨタ プリウス) names.",
+        "description": "Official Japanese recall filings (国土交通省 MLIT; 3294 filings matched to 313 models sold in Japan, incl. Lexus and imports) for a make and model: notification number, date, defective device, affected vehicles, situation and remedy (Japanese originals) and the official filing PDF. Accepts English (Toyota Prius, Honda N-BOX) or Japanese (トヨタ プリウス) names.",
         "inputSchema": {
           "type": "object",
           "properties": {
@@ -689,7 +689,7 @@
       {
         "name": "jp_complaints_summary",
         "title": "Japanese owner complaints summary",
-        "description": "Owner defect reports filed with MLIT's 不具合情報ホットライン (39954 across 313 models): total reports for a model and the breakdown by defective device (brakes, lights, engine, body…) from the newest sample. Reports are unverified owner submissions — compare shapes, not raw counts. Accepts English or Japanese names.",
+        "description": "Owner defect reports filed with MLIT's 不具合情報ホットライン (40388 across 313 models): total reports for a model and the breakdown by defective device (brakes, lights, engine, body…) from the newest sample. Reports are unverified owner submissions — compare shapes, not raw counts. Accepts English or Japanese names.",
         "inputSchema": {
           "type": "object",
           "properties": {

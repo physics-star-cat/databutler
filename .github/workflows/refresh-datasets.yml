@@ -5,11 +5,16 @@
 # opens a pull request. Nothing is deployed until a human merges the PR.
 #
 # Covered: software-eol (endoflife.date), calendar (gov.uk / OPM / French API
-# + data/calendar/manual.json), UK recalls (DVSA bulk CSV), uk-inflation (ONS
-# CPI/CPIH series) and us-inflation (BLS CPI-U API + release); their per-figure
-# diffs are appended by changelog.js --only <area>.
-# Not covered: FR/JP recalls (derived from the sibling car-site repos, run
-# locally), and every page-read area (rates, policy rates, exam dates, vehicle
+# + data/calendar/manual.json), UK recalls (DVSA bulk CSV), French recalls
+# (RappelConso open data, data.economie.gouv.fr), Japanese recalls and owner
+# complaints (MLIT renrakuda API, models from data/vehicles/jp-models.json),
+# uk-inflation (ONS CPI/CPIH series) and us-inflation (BLS CPI-U API +
+# release); their per-figure diffs are appended by changelog.js --only <area>.
+# FR and JP run on the 3rd only (monthly), each in its own step that may fail
+# without stopping the rest: scripts/vehicles.js refuses to write a file more
+# than 10% smaller than the committed one, so a partial upstream answer leaves
+# the committed data in place and the failed step shows in the run.
+# Not covered: every page-read area (rates, policy rates, exam dates, vehicle
 # rules) — those are flagged by the weekly watcher cron and updated by hand
 # via docs/ADDING_AN_AREA.md.
 #
@@ -47,6 +52,21 @@ jobs:
           node scripts/us-inflation.js
           node scripts/changelog.js --only us-inflation
 
+      # Monthly, not on the 22nd CPI run. One export request to data.economie.gouv.fr.
+      - name: Fetch French recalls (RappelConso)
+        id: fr
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 7 3 * *'
+        continue-on-error: true
+        run: node scripts/vehicles.js fr --fetch
+
+      # Monthly. Paged MLIT API at ~700 ms a request (MLIT publishes no rate limit): 30–60 minutes.
+      - name: Fetch Japanese recalls and owner complaints (MLIT)
+        id: jp
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 7 3 * *'
+        continue-on-error: true
+        timeout-minutes: 120
+        run: node scripts/vehicles.js jp --fetch
+
       - name: Regenerate derived files
         run: node scripts/sync-areas.js
 
@@ -79,13 +99,15 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git checkout -b "$branch"
           git add -A
-          git commit -m "data: monthly refresh $(date -u +%Y-%m-%d) (software-eol, calendar, UK recalls, uk-inflation, us-inflation)"
+          git commit -m "data: monthly refresh $(date -u +%Y-%m-%d) (software-eol, calendar, UK/FR/JP recalls, uk-inflation, us-inflation)"
           git push origin "$branch"
           signing=""
           node scripts/sign-facts.js --check > /dev/null 2>&1 || signing=" NEEDS SIGNING: some Verified Facts records changed — run node scripts/sign-facts.js on this branch before merging."
           {
-            echo "Automated run of scripts/software-eol.js, scripts/calendar.js, scripts/vehicles.js uk, scripts/uk-inflation.js and scripts/us-inflation.js."
+            echo "Automated run of scripts/software-eol.js, scripts/calendar.js, scripts/vehicles.js uk (and fr/jp --fetch on the 3rd), scripts/uk-inflation.js and scripts/us-inflation.js."
             echo
+            if [ "${{ steps.fr.outcome }}" = "failure" ]; then echo "**French recalls not refreshed:** the fetch failed or was refused by the drop guard; see the run log. The committed file is unchanged."; echo; fi
+            if [ "${{ steps.jp.outcome }}" = "failure" ]; then echo "**Japanese recalls not refreshed:** the fetch failed or was refused by the drop guard; see the run log. The committed file is unchanged."; echo; fi
             if [ "$failing" = "0" ]; then
               echo "All tests passed in CI. Review the data/changelog.json additions (fill any blank notes), then merge to deploy.${signing}"
             else

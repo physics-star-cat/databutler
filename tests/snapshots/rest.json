@@ -2168,28 +2168,28 @@
       "brand": "peugeot",
       "model": "208",
       "curatedModel": "Peugeot 208",
-      "count": 43,
+      "count": 44,
       "truncated": false,
       "recalls": [
         {
-          "fiche": "sr/01584/26",
-          "date": "2026-08-03",
+          "fiche": "sr/03006/26",
+          "date": "2026-10-23",
           "brand": "peugeot",
-          "models": "208 v2 voiture de tourisme. niv : vr3uphnkxr5176395 - vr3uphpy3t5000166.",
-          "label": "208 v2 voiture particulière",
+          "models": "208 v2 - ice, mhev voiture particulière. niv : vr3uphpy5s5133316 - vr3uphpx6t5049191.",
+          "label": "208 v2 - ice, mhev voiture particulière",
           "risks": [
-            "blessures"
+            "incendie"
           ],
-          "motif": "les boulons supérieurs du bras de suspension inférieur peuvent ne pas avoir été serrés correctement. cela pourrait provoquer un relâchement du bras, créant un bruit de cliquetis à l'avant et pouvant entraîner une perte de contrôle du véhicule, augmentant ainsi le risque d'accident.",
+          "motif": "le liquide de refroidissement utilisé peut ne pas être compatible avec le système de refroidissement du véhicule. au fil du temps, cela pourrait causer de la corrosion, des blocages, des dommages aux tuyaux et aux joints, ainsi que des fuites de liquide de refroidissement, ce qui réduirait les performances de refroidissement et pourrait provoquer une surchauffe du moteur ou des composants hybrides et entraîner une réduction des performances du véhicule ou une perte d'assistance à la propulsion. de plus, une fuite de liquide de refroidissement pourrait également provoquer un court-circuit électrique dans le système, augmentant ainsi le risque d'incendie.",
           "periods": [
-            "08.07.2025 - 09.09.2025"
+            "17.02.2026 - 05.03.2026$$$$"
           ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/49866/rapex",
-          "matchedBy": "curated+text"
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/50090/rapex",
+          "matchedBy": "text"
         },
         {
           "fiche": "sr/00970/26",
-          "date": "2026-06-30",
+          "date": "2026-08-27",
           "brand": "peugeot",
           "models": "208 v2, 308 v3, rifter, partner, expert voiture de tourisme / voiture de tourisme. 308 v3: vin: vr3fcyhz3sy602929 - vr3fcyhz5ty519195 208 v2: vin: vr3ubyht2s5111548 - vr3ubyhtxt5044554 rifter / partenaire: vin: vr3ebyht6sj893476 - vr3edyht7vn001551 expert 4: vin: vf3vjyhvxru368327 - vf3vjyhv5tz019649",
           "label": "208 v2, 308 v3, rifter, partner, expert voiture de tourisme / voiture de tourisme",
@@ -2198,14 +2198,14 @@
           ],
           "motif": "le moteur dv5r peut subir une perte de puissance en raison du glissement de la poulie de la pompe à eau. ce glissement peut provoquer un désalignement de la courroie de distribution, entraînant potentiellement l'arrêt du moteur. le pignon de la poulie de la pompe à eau peut se détacher de l'arbre, ce qui peut entraîner la perte de pièces sur la route et augmenter le risque d'accidents et de blessures.",
           "periods": [
-            "208 v2: 02.11.2025 - 24.02.2026\n308 v3: 19.10.2025 - 05.02.2026\nexpert 4: 15.10.2025 - 28.02.2026\nrifter / partner: 15.10.2025 - 26.02.2026"
+            "208 v2: 02.11.2025 - 24.02.2026\n308 v3: 19.10.2025 - 05.02.2026\nexpert 4: 15.10.2025 - 28.02.2026\nrifter / partner: 15.10.2025 - 26.02.2026$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/49430/rapex",
           "matchedBy": "curated+text"
         },
         {
           "fiche": "sr/00819/26",
-          "date": "2026-06-30",
+          "date": "2026-08-27",
           "brand": "peugeot",
           "models": "208 v2, 2008 v2 voiture de tourisme. 208 vin : vr3uphpy5p4105270 - vr3uphpx8t5030898  niv 2008 : vr3ushpy5pj917475 - vr3ushpy9tj558206.",
           "label": "208 v2, 2008 v2 voiture particulière",
@@ -2214,110 +2214,14 @@
           ],
           "motif": "le véhicule peut avoir un contact ou un dégagement insuffisant (< 10 mm) entre le tuyau du filtre à particules d'essence et le capuchon de protection du démarreur à bande 48 v. dans des conditions humides, le dégagement insuffisant et le contact possible entre ces composants peuvent entraîner une infiltration d'eau, provoquant un arc électrique, qui pourrait déclencher un événement thermique, tel qu'une surchauffe, pouvant entraîner un incendie.",
           "periods": [
-            "2008 ii 5.01.2024 – 10.01.2026\n208 ii 7.06.2023 – 21.01.2026"
+            "2008 ii 5.01.2024 – 10.01.2026\n208 ii 7.06.2023 – 21.01.2026$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/49388/rapex",
           "matchedBy": "curated+text"
         },
         {
-          "fiche": "sr/02936/25",
-          "date": "2026-01-28",
-          "brand": "peugeot",
-          "models": "208 v2, 308 v3, 408, 2008 v2, 3008 v2, 3008 v3, 5008 v2, 5008 v3 voiture de tourisme.",
-          "label": "208 v2, 308 v3, 408, 2008 v2, 3008 v2, 3008 v3, 5008 v2, 5008 v3 voiture particulière",
-          "risks": [
-            "incendie"
-          ],
-          "motif": "le véhicule peut présenter une fuite de carburant dans le tuyau à haute pression, entre la pompe à haute pression et le rail, en raison de l'absence d'écrou. cela peut provoquer un incendie dans le véhicule.",
-          "periods": [
-            "11.4.2023 - 22.4.2025 208 v2\n2.4.2024 - 17.4.2025 308 v3\n2.4.2024 - 17.4.2025 408\n26.10.2022 - 23.5.2024 3008 v2\n26.7.2023 - 22.4.2025 3008 v3\n4.4.2024 - 22.4.2025 2008 v2\n5.12.2023 - 22.4.2025 5008 v3\n7.11.2022 - 9.10.2024 5008 v2"
-          ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47769/rapex",
-          "matchedBy": "curated+text"
-        },
-        {
-          "fiche": "sr/02876/25",
-          "date": "2026-01-23",
-          "brand": "peugeot",
-          "models": "208, 2008 voiture de tourisme.",
-          "label": "208, 2008 voiture particulière",
-          "risks": [
-            "incendie"
-          ],
-          "motif": "le réservoir de carburant peut ne pas être étanche et pourrait laisser le carburant s'échapper. en cas de fuite, le carburant qui fuit peut s'enflammer sur des composants chauds ou des étincelles et s'enflammer.",
-          "periods": [
-            "26.06.2023 - 08.04.2025"
-          ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47771/rapex",
-          "matchedBy": "curated+text"
-        },
-        {
-          "fiche": "sr/03153/25",
-          "date": "2026-01-07",
-          "brand": "peugeot",
-          "models": "208, 301, 308, 508, 2008, 3008, 5008, rifter, partner, traveller, expert, boxer voiture de tourisme.",
-          "label": "208, 301, 308, 508, 2008, 3008, 5008, rifter, partner, traveller, expert, boxer voiture particulière",
-          "risks": [
-            "environnement"
-          ],
-          "motif": "le voyant de défaut de fonctionnement (mil) peut ne pas s'allumer si le système de diagnostic de la réduction catalytique sélective (scr) et/ou le filtre à particules diesel (dpf) ne fonctionne pas correctement après l'apparition d'un code d'erreur. cela pourrait amener le véhicule à fonctionner sans l'avertissement requis et entraîner des émissions supérieures aux limites réglementaires.",
-          "periods": [
-            "11.1.2018 - 8.10.2022 // vin: vr3fbyhzrhy167667 to vr3fbyhzrmy000867 and vr3fhehzrhy177338 to vr3fhehzrny621729 // 508 v2\n14.10.2016 - 14.5.2021 // vin: vf3lbyhzpgs262959 to vf3lcyhzrms127259 and vf3ljehzrhs011762 to vf3ljehzrls170118// 308 v2\n14.3.2018 - 9.4.2024 // vin: vf3aaaaaa12g93123 to vf3yebrfcsma13543 // boxer v3\n16.4.2019 - 8.12.2020 // vin: vr3ubyhzrk5000054 to vr3ubyhyjlt143326 // 208 v2\n2.6.2017 - 11.10.2021 // vin: vf3vayhvkhz039910 to vf3vbyhvkmz097101 and vf3veahxkjz007105 to vf3veahxknz002512 // traveller / expert\n26.4.2017 - 24.10.2022 // vin: vf3mjehzrhs086395 to vf3mjehzrns155540 // 3008 v2\n26.4.2017 - 3.11.2022 // vin: vf3mcyhzjhl026720 to vf3mcyhzrms004918 and vf3mjehzrhl014783 to vf3mjehzrns160530 // 5008 v2\n6.12.2017 - 7.11.2019 // vin: vf3cuyhyshy174384 to vf3cuyhyply005506 // 2008\n7.11.2016 - 2.10.2020 // vin: vf3ccyhysgt222436 to vf3ccyhypmw000420 // 208\n8.3.2017 - 30.9.2020 // vin: vf3ddyhyshj590829 to vf3ddyhyslj846714 // 301\n8.7.2019 - 28.11.2020 // vin: v"
-          ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47744/rapex",
-          "matchedBy": "curated+text"
-        },
-        {
-          "fiche": "sr/00882/25",
-          "date": "2025-08-01",
-          "brand": "peugeot",
-          "models": "208 ii voiture de tourisme.",
-          "label": "208 ii voiture particulière",
-          "risks": [
-            "incendie"
-          ],
-          "motif": "les buses de refroidissement du jet d'huile peuvent être endommagées. le fait de ne pas refroidir le vilebrequin et/ou les pistons peut les endommager et entraîner le décrochage du moteur. cela peut entraîner la formation d'un trou dans le boîtier du moteur, provoquant des fuites d'huile sur le tuyau d'échappement. cela peut provoquer un incendie dans le compartiment moteur, provoquant l'incendie du véhicule.",
-          "periods": [
-            "07.10.2022 - 03.12.2024"
-          ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47839/rapex",
-          "matchedBy": "curated+text"
-        },
-        {
-          "fiche": "sr/01450/25",
-          "date": "2025-08-01",
-          "brand": "peugeot",
-          "models": "208 ii, 2008 ii, rifter, partner, traveller, expert voiture particulière / véhicule utilitaire léger équipé de batteries haute tension.",
-          "label": "208 ii, 2008 ii, rifter, partner, traveller, expert voiture particulière / véhicule utilitaire léger",
-          "risks": [
-            "blessures"
-          ],
-          "motif": "le logiciel censé empêcher le moteur de s'arrêter soudainement et de transmettre des données au service client ne fonctionne pas correctement. cela peut entraîner l’indisponibilité du mode «prêt» après le démarrage du véhicule, une perte de puissance d’accélération et une coupure soudaine du moteur pendant la conduite. cela augmente le risque d'accidents et de blessures.",
-          "periods": [
-            "10.05.2022 - 31.03.2023 (rifter, partner)\n11.07.2022 - 02.03.2023 (traveller, expert 4)\n17.05.2022 - 13.03.2023 (208)\n28.05.2022 - 07.02.2023 (2008)"
-          ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47824/rapex",
-          "matchedBy": "curated+text"
-        },
-        {
-          "fiche": "sr/02658/25",
-          "date": "2025-07-25",
-          "brand": "peugeot",
-          "models": "2008, 2008 v2, 208, 208 v2, 3008 v2, 301, 308 v2, 308 v3, 5008 v2, 508 v2, rifter, partner voiture particulière / véhicule utilitaire léger équipé du moteur dv5r.",
-          "label": "2008, 2008 v2, 208, 208 v2, 3008 v2, 301, 308 v2, 308 v3, 5008 v2, 508 v2, rifter, partner voiture particulière / véhicule utilitaire léger",
-          "risks": [
-            "blessures"
-          ],
-          "motif": "en raison de la carbonisation de l'huile et de la pression de contact élevée, la résistance de la chaîne de l'arbre à cames de 7 mm peut être réduite. cela peut provoquer la rupture de la chaîne de l'arbre à cames, entraînant une panne moteur. cela peut entraîner une perte de contrôle du véhicule et augmenter le risque d'accidents et de blessures.",
-          "periods": [
-            "02.10.2017 - 31.01.2023 (partner rifter)\n03.10.2017 - 07.09.2021 (308 v2)\n04.10.2017 - 02.10.2020 (208)\n06.12.2017 - 07.11.2019 (2008)\n08.07.2019 - 31.01.2023 (2008 v2)\n11.01.2018 - 31.01.2023 (508 v2)\n11.10.2017 - 31.01.2023 (3008 v2)\n11.10.2017 - 31.01.2023 (5008 v2)\n13.01.2021 - 31.01.2023 (308 v3)\n16.04.2019 - 31.01.2023 (208 v2)\n18.01.2018 - 21.10.2020 (traveller)\n20.02.2018 - 01.01.2022 (301)"
-          ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47781/rapex",
-          "matchedBy": "curated+text"
-        },
-        {
           "fiche": "sr/02104/25",
-          "date": "2025-06-13",
+          "date": "2026-08-27",
           "brand": "peugeot",
           "models": "208 ii, 2008 ii voiture de tourisme.",
           "label": "208 ii, 2008 ii voiture particulière",
@@ -2326,25 +2230,202 @@
           ],
           "motif": "l'aluminium du bloc de vanne ebs peut ne pas être entièrement coulé autour des vannes. cela peut entraîner une fuite interne de liquide de frein (provenant d'un ou de plusieurs des 12 sièges de soupape) entraînant une réduction du niveau de liquide et la désactivation du contrôle de stabilité en raison d'endommagements du capteur de pression. le liquide de frein pourrait entrer en contact avec la carte de circuit imprimé et entraîner la désactivation de toutes les fonctions de commande (y compris le système antiblocage et la répartition électronique de la force de freinage).",
           "periods": [
-            "26/5/2024 - 6/6/2024 2008 ii\n27/5/2024 - 6/6/2024 208 ii"
+            "26/5/2024 - 6/6/2024 2008 ii\n27/5/2024 - 6/6/2024 208 ii$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/47798/rapex",
           "matchedBy": "curated+text"
         },
         {
-          "fiche": "a12/02727/24",
-          "date": "2024-10-28",
+          "fiche": "sr/02658/25",
+          "date": "2026-08-27",
+          "brand": "peugeot",
+          "models": "2008, 2008 v2, 208, 208 v2, 3008 v2, 301, 308 v2, 308 v3, 5008 v2, 508 v2, rifter, partner voiture particulière / véhicule utilitaire léger équipé du moteur dv5r.",
+          "label": "2008, 2008 v2, 208, 208 v2, 3008 v2, 301, 308 v2, 308 v3, 5008 v2, 508 v2, rifter, partner voiture particulière / véhicule utilitaire léger",
+          "risks": [
+            "blessures"
+          ],
+          "motif": "en raison de la carbonisation de l'huile et de la pression de contact élevée, la résistance de la chaîne de l'arbre à cames de 7 mm peut être réduite. cela peut provoquer la rupture de la chaîne de l'arbre à cames, entraînant une panne moteur. cela peut entraîner une perte de contrôle du véhicule et augmenter le risque d'accidents et de blessures.",
+          "periods": [
+            "02.10.2017 - 31.01.2023 (partner rifter)\n03.10.2017 - 07.09.2021 (308 v2)\n04.10.2017 - 02.10.2020 (208)\n06.12.2017 - 07.11.2019 (2008)\n08.07.2019 - 31.01.2023 (2008 v2)\n11.01.2018 - 31.01.2023 (508 v2)\n11.10.2017 - 31.01.2023 (3008 v2)\n11.10.2017 - 31.01.2023 (5008 v2)\n13.01.2021 - 31.01.2023 (308 v3)\n16.04.2019 - 31.01.2023 (208 v2)\n18.01.2018 - 21.10.2020 (traveller)\n20.02.2018 - 01.01.2022 (301)$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47781/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "sr/01450/25",
+          "date": "2026-07-10",
+          "brand": "peugeot",
+          "models": "208 ii, 2008 ii, rifter, partner, traveller, expert voiture particulière / véhicule utilitaire léger équipé de batteries haute tension.",
+          "label": "208 ii, 2008 ii, rifter, partner, traveller, expert voiture particulière / véhicule utilitaire léger",
+          "risks": [
+            "blessures"
+          ],
+          "motif": "le logiciel censé empêcher le moteur de s'arrêter soudainement et de transmettre des données au service client ne fonctionne pas correctement. cela peut entraîner l’indisponibilité du mode «prêt» après le démarrage du véhicule, une perte de puissance d’accélération et une coupure soudaine du moteur pendant la conduite. cela augmente le risque d'accidents et de blessures.",
+          "periods": [
+            "10.05.2022 - 31.03.2023 (rifter, partner)\n11.07.2022 - 02.03.2023 (traveller, expert 4)\n17.05.2022 - 13.03.2023 (208)\n28.05.2022 - 07.02.2023 (2008)$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47824/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "a12/00246/23",
+          "date": "2026-06-18",
+          "brand": "peugeot",
+          "models": "208 v2 (p21) une voiture de tourisme.",
+          "label": "208 v2 (p21) voiture de tourisme",
+          "risks": [
+            "blessures"
+          ],
+          "motif": "les écrous de verrouillage des tirants de direction peuvent ne pas être correctement serrés. cela pourrait entraîner une perte de contrôle sur le véhicule, créant un risque d’accident.",
+          "periods": [
+            "19/03/2020 - 24/10/2022$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48288/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "a11/00077/23",
+          "date": "2026-06-18",
+          "brand": "opel, peugeot",
+          "models": "2008/ 208/ 3008/ 308/ 5008/ partner/grandland x/ crossland x voiture de tourisme",
+          "label": "2008/ 208/ 3008/ 308/ 5008/ partner/grandland x/ crossland x voiture de tourisme",
+          "risks": [
+            "blessures"
+          ],
+          "motif": "la lubrification de la pompe à vide peut être insuffisante, ce qui peut provoquer une rupture, ce qui peut entraîner une réduction de l’assistance au freinage, créant ainsi un risque d’accident.",
+          "periods": [
+            "opel: 12/04/2017 - 28/08/2018\npeugeot: 03/04/2017 - 11/12/2020$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48204/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "a12/02927/23",
+          "date": "2026-06-18",
+          "brand": "citroen, ds, opel, peugeot",
+          "models": "c3 / 3008 ii/ 5008 ii/ ds3 crossback/ ds4/ 208/ 308/ c5 aircross/ astra-l/ mokka/ grandland x unité de commande électronique du moteur (ecu)",
+          "label": "c3 / 3008 ii/ 5008 ii/ ds3 crossback/ ds4/ 208/ 308/ c5 aircross/ astra-l/ mokka/ grandland x voiture de tourisme",
+          "risks": [
+            "environnement"
+          ],
+          "motif": "en raison d’une erreur dans le logiciel d’étalonnage spécifique de l’unité de commande électronique du moteur (ecu), une valeur incorrecte peut être donnée lorsque les données sont traitées par le véhicule. cela peut entraîner des émissions d’oxyde d’azote (nox) qui sont supérieures aux limites réglementaires. les émissions excessives de nox présentent un risque pour l’environnement.",
+          "periods": [
+            "208: 6.5.2022 - 3.7.2023\n3008: 5.4.2022 - 1.9.2023\n308: 10.5.2022 - 3.7.2023\n5008: 13.4.2022 - 6.9.2023\nastra-l: 19.7.2022 - 11.7.2023\nc3: 28.3.2022 - 3.7.2023\nc5 aircross: 3.10.2022 - 13.9.2023\nds3 crossback: 26.1.2022 - 1.9.2023\nds4: 12.7.2022 - 3.7.2023\ngrandland x: 26.9.2022 - 2.9.2023\nmokka: 5.1.2023 - 6.9.2023$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48085/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "sr/01584/26",
+          "date": "2026-06-05",
+          "brand": "peugeot",
+          "models": "208 v2 voiture de tourisme. niv : vr3uphnkxr5176395 - vr3uphpy3t5000166.",
+          "label": "208 v2 voiture particulière",
+          "risks": [
+            "blessures"
+          ],
+          "motif": "les boulons supérieurs du bras de suspension inférieur peuvent ne pas avoir été serrés correctement. cela pourrait provoquer un relâchement du bras, créant un bruit de cliquetis à l'avant et pouvant entraîner une perte de contrôle du véhicule, augmentant ainsi le risque d'accident.",
+          "periods": [
+            "08.07.2025 - 09.09.2025$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/49866/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "sr/03153/25",
+          "date": "2025-09-05",
+          "brand": "peugeot",
+          "models": "208, 301, 308, 508, 2008, 3008, 5008, rifter, partner, traveller, expert, boxer voiture de tourisme.",
+          "label": "208, 301, 308, 508, 2008, 3008, 5008, rifter, partner, traveller, expert, boxer voiture particulière",
+          "risks": [
+            "environnement"
+          ],
+          "motif": "le voyant de défaut de fonctionnement (mil) peut ne pas s'allumer si le système de diagnostic de la réduction catalytique sélective (scr) et/ou le filtre à particules diesel (dpf) ne fonctionne pas correctement après l'apparition d'un code d'erreur. cela pourrait amener le véhicule à fonctionner sans l'avertissement requis et entraîner des émissions supérieures aux limites réglementaires.",
+          "periods": [
+            "11.1.2018 - 8.10.2022 // vin: vr3fbyhzrhy167667 to vr3fbyhzrmy000867 and vr3fhehzrhy177338 to vr3fhehzrny621729 // 508 v2\n14.10.2016 - 14.5.2021 // vin: vf3lbyhzpgs262959 to vf3lcyhzrms127259 and vf3ljehzrhs011762 to vf3ljehzrls170118// 308 v2\n14.3.2018 - 9.4.2024 // vin: vf3aaaaaa12g93123 to vf3yebrfcsma13543 // boxer v3\n16.4.2019 - 8.12.2020 // vin: vr3ubyhzrk5000054 to vr3ubyhyjlt143326 // 208 v2\n2.6.2017 - 11.10.2021 // vin: vf3vayhvkhz039910 to vf3vbyhvkmz097101 and vf3veahxkjz007105 to vf3veahxknz002512 // traveller / expert\n26.4.2017 - 24.10.2022 // vin: vf3mjehzrhs086395 to vf3mjehzrns155540 // 3008 v2\n26.4.2017 - 3.11.2022 // vin: vf3mcyhzjhl026720 to vf3mcyhzrms004918 and vf3mjehzrhl014783 to vf3mjehzrns160530 // 5008 v2\n6.12.2017 - 7.11.2019 // vin: vf3cuyhyshy174384 to vf3cuyhyply005506 // 2008\n7.11.2016 - 2.10.2020 // vin: vf3ccyhysgt222436 to vf3ccyhypmw000420 // 208\n8.3.2017 - 30.9.2020 // vin: vf3ddyhyshj590829 to vf3ddyhyslj846714 // 301\n8.7.2019 - 28.11.2020 // vin: v$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47744/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "a12/00807/24",
+          "date": "2025-08-21",
+          "brand": "peugeot",
+          "models": "208 voiture de tourisme",
+          "label": "208 voiture de tourisme",
+          "risks": [
+            "blessures"
+          ],
+          "motif": "l’essieu arrière peut ne pas être correctement soudé, ce qui pourrait entraîner la formation de fissures au fil du temps. par conséquent, l’essieu arrière pourrait se casser et entraîner une réduction de la maniabilité, augmentant ainsi le risque et l’accident.",
+          "periods": [
+            "18.1.2023 - 14.3.2023$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48040/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "sr/02936/25",
+          "date": "2025-08-15",
+          "brand": "peugeot",
+          "models": "208 v2, 308 v3, 408, 2008 v2, 3008 v2, 3008 v3, 5008 v2, 5008 v3 voiture de tourisme.",
+          "label": "208 v2, 308 v3, 408, 2008 v2, 3008 v2, 3008 v3, 5008 v2, 5008 v3 voiture particulière",
+          "risks": [
+            "incendie"
+          ],
+          "motif": "le véhicule peut présenter une fuite de carburant dans le tuyau à haute pression, entre la pompe à haute pression et le rail, en raison de l'absence d'écrou. cela peut provoquer un incendie dans le véhicule.",
+          "periods": [
+            "11.4.2023 - 22.4.2025 208 v2\n2.4.2024 - 17.4.2025 308 v3\n2.4.2024 - 17.4.2025 408\n26.10.2022 - 23.5.2024 3008 v2\n26.7.2023 - 22.4.2025 3008 v3\n4.4.2024 - 22.4.2025 2008 v2\n5.12.2023 - 22.4.2025 5008 v3\n7.11.2022 - 9.10.2024 5008 v2$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47769/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "sr/02876/25",
+          "date": "2025-08-08",
+          "brand": "peugeot",
+          "models": "208, 2008 voiture de tourisme.",
+          "label": "208, 2008 voiture particulière",
+          "risks": [
+            "incendie"
+          ],
+          "motif": "le réservoir de carburant peut ne pas être étanche et pourrait laisser le carburant s'échapper. en cas de fuite, le carburant qui fuit peut s'enflammer sur des composants chauds ou des étincelles et s'enflammer.",
+          "periods": [
+            "26.06.2023 - 08.04.2025$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47771/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "sr/00882/25",
+          "date": "2025-03-07",
+          "brand": "peugeot",
+          "models": "208 ii voiture de tourisme.",
+          "label": "208 ii voiture particulière",
+          "risks": [
+            "incendie"
+          ],
+          "motif": "les buses de refroidissement du jet d'huile peuvent être endommagées. le fait de ne pas refroidir le vilebrequin et/ou les pistons peut les endommager et entraîner le décrochage du moteur. cela peut entraîner la formation d'un trou dans le boîtier du moteur, provoquant des fuites d'huile sur le tuyau d'échappement. cela peut provoquer un incendie dans le compartiment moteur, provoquant l'incendie du véhicule.",
+          "periods": [
+            "07.10.2022 - 03.12.2024$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47839/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "a11/00058/24",
+          "date": "2024-12-12",
           "brand": "peugeot",
           "models": "208 ii voiture particulière.",
           "label": "208 ii voiture particulière",
           "risks": [
-            "blessures"
+            "blessures",
+            "sécurité"
           ],
-          "motif": "une fissure située à l'intérieur du moteur de direction assistée électrique du rack de direction peut provoquer le détachement de pièces en plastique de la roue à vis sans fin. cela peut entraîner un blocage de la direction, ce qui augmente le risque d'accidents et de blessures.",
+          "motif": "l'unité de commande du moteur (mcu) peut indiquer de manière incorrecte une perte d'isolation interne, entraînant l'ouverture de l'embrayage pour des raisons de sécurité et une perte inattendue de propulsion. cela augmente le risque d'accident.",
           "periods": [
-            "12.04.2024 - 05.06.2024"
+            "11.12.2023 - 21.02.2024$$$$"
           ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47951/rapex",
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48005/rapex",
           "matchedBy": "curated+text"
         },
         {
@@ -2358,47 +2439,46 @@
           ],
           "motif": "dans certains véhicules équipés du moteur dv5r e6.3, les émissions d'oxyde d'azote (nox) sont supérieures aux limites réglementaires. les émissions excessives de nox présentent un risque pour l'environnement.",
           "periods": [
-            "1/2/2022 (partner)\nfrom 22/1/2022 to 1/2/2022 (301)\nfrom 3/1/2022 to 14/10/2022 (2008)\nfrom 3/1/2022 to 8/11/2022 (208)\nfrom 4/1/2022 to 8/12/2022 (5008)\nfrom 5/1/2022 to 9/12/2022 (308 and 3008)"
+            "1/2/2022 (partner)\nfrom 22/1/2022 to 1/2/2022 (301)\nfrom 3/1/2022 to 14/10/2022 (2008)\nfrom 3/1/2022 to 8/11/2022 (208)\nfrom 4/1/2022 to 8/12/2022 (5008)\nfrom 5/1/2022 to 9/12/2022 (308 and 3008)$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/47939/rapex",
           "matchedBy": "curated+text"
         },
         {
-          "fiche": "a11/00058/24",
-          "date": "2024-07-17",
+          "fiche": "a12/00332/23",
+          "date": "2024-10-08",
+          "brand": "peugeot",
+          "models": "208 ii voiture de tourisme",
+          "label": "208 ii voiture de tourisme",
+          "risks": [
+            "blessures"
+          ],
+          "motif": "le véhicule peut accélérer par inadvertance environ 30 km/h au-dessus de la vitesse de contrôle de croisière définie lorsque le régulateur de vitesse et le mode eco sont activés. cela pourrait augmenter le risque d’accident.",
+          "periods": [
+            "02/12/2020 - 11/04/2021$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48273/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "a12/02727/24",
+          "date": "2024-09-27",
           "brand": "peugeot",
           "models": "208 ii voiture particulière.",
           "label": "208 ii voiture particulière",
           "risks": [
-            "blessures",
-            "sécurité"
-          ],
-          "motif": "l'unité de commande du moteur (mcu) peut indiquer de manière incorrecte une perte d'isolation interne, entraînant l'ouverture de l'embrayage pour des raisons de sécurité et une perte inattendue de propulsion. cela augmente le risque d'accident.",
-          "periods": [
-            "11.12.2023 - 21.02.2024"
-          ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48005/rapex",
-          "matchedBy": "curated+text"
-        },
-        {
-          "fiche": "a12/00807/24",
-          "date": "2024-05-24",
-          "brand": "peugeot",
-          "models": "208 voiture de tourisme",
-          "label": "208 voiture de tourisme",
-          "risks": [
             "blessures"
           ],
-          "motif": "l’essieu arrière peut ne pas être correctement soudé, ce qui pourrait entraîner la formation de fissures au fil du temps. par conséquent, l’essieu arrière pourrait se casser et entraîner une réduction de la maniabilité, augmentant ainsi le risque et l’accident.",
+          "motif": "une fissure située à l'intérieur du moteur de direction assistée électrique du rack de direction peut provoquer le détachement de pièces en plastique de la roue à vis sans fin. cela peut entraîner un blocage de la direction, ce qui augmente le risque d'accidents et de blessures.",
           "periods": [
-            "18.1.2023 - 14.3.2023"
+            "12.04.2024 - 05.06.2024$$$$"
           ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48040/rapex",
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/47951/rapex",
           "matchedBy": "curated+text"
         },
         {
           "fiche": "a12/03126/23",
-          "date": "2024-05-06",
+          "date": "2023-12-22",
           "brand": "peugeot",
           "models": "208 voiture particulière: peugeot 208 version 2 (p21).",
           "label": "208 voiture de tourisme",
@@ -2407,14 +2487,14 @@
           ],
           "motif": "un clip de fixation sur la garniture du pare-brise peut être tourné de 180°. en conséquence, lorsque le coussin gonflable du rideau est déployé, la garniture sur le pare-brise pourrait se détacher, blessant les occupants du véhicule.",
           "periods": [
-            "16.06.2023 - 22.11.2023"
+            "16.06.2023 - 22.11.2023$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48076/rapex",
           "matchedBy": "curated+text"
         },
         {
           "fiche": "a12/02694/23",
-          "date": "2024-04-08",
+          "date": "2023-11-24",
           "brand": "opel, peugeot",
           "models": "corsa /  208 voiture de tourisme",
           "label": "corsa /  208 voiture de tourisme",
@@ -2423,30 +2503,14 @@
           ],
           "motif": "l’émission évaporative du véhicule est trop élevée, causant une pollution excessive. le niveau d’hydrocarbures (hc) est supérieur à la limite légale prescrite pour les essais d’émissions par évaporation (type 4). les véhicules ne sont pas conformes aux normes antipollution.",
           "periods": [
-            "208: 16.4.2019 - 15.2.2023\ncorsa: 15.7.2019 - 26.1.2023"
+            "208: 16.4.2019 - 15.2.2023\ncorsa: 15.7.2019 - 26.1.2023$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48091/rapex",
           "matchedBy": "curated+text"
         },
         {
-          "fiche": "a12/02927/23",
-          "date": "2023-12-01",
-          "brand": "citroen, ds, opel, peugeot",
-          "models": "c3 / 3008 ii/ 5008 ii/ ds3 crossback/ ds4/ 208/ 308/ c5 aircross/ astra-l/ mokka/ grandland x unité de commande électronique du moteur (ecu)",
-          "label": "c3 / 3008 ii/ 5008 ii/ ds3 crossback/ ds4/ 208/ 308/ c5 aircross/ astra-l/ mokka/ grandland x voiture de tourisme",
-          "risks": [
-            "environnement"
-          ],
-          "motif": "en raison d’une erreur dans le logiciel d’étalonnage spécifique de l’unité de commande électronique du moteur (ecu), une valeur incorrecte peut être donnée lorsque les données sont traitées par le véhicule. cela peut entraîner des émissions d’oxyde d’azote (nox) qui sont supérieures aux limites réglementaires. les émissions excessives de nox présentent un risque pour l’environnement.",
-          "periods": [
-            "208: 6.5.2022 - 3.7.2023\n3008: 5.4.2022 - 1.9.2023\n308: 10.5.2022 - 3.7.2023\n5008: 13.4.2022 - 6.9.2023\nastra-l: 19.7.2022 - 11.7.2023\nc3: 28.3.2022 - 3.7.2023\nc5 aircross: 3.10.2022 - 13.9.2023\nds3 crossback: 26.1.2022 - 1.9.2023\nds4: 12.7.2022 - 3.7.2023\ngrandland x: 26.9.2022 - 2.9.2023\nmokka: 5.1.2023 - 6.9.2023"
-          ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48085/rapex",
-          "matchedBy": "curated+text"
-        },
-        {
           "fiche": "a12/01870/23",
-          "date": "2023-11-14",
+          "date": "2023-08-25",
           "brand": "peugeot",
           "models": "208, 2008, 301, 308, 3008, 508, 5008, boxer, rifter, partner, traveller, expert voiture de tourisme/fourgonnette",
           "label": "208, 2008, 301, 308, 3008, 508, 5008, boxer, rifter, partner, traveller, expert voiture de tourisme/fourgonnette",
@@ -2455,9 +2519,25 @@
           ],
           "motif": "une erreur logicielle dans l’unité de commande du moteur empêche le voyant de dysfonctionnement (mil) de s’allumer si l’injecteur d’urée cesse de fonctionner. cela peut entraîner des émissions plus élevées et présenter un risque pour l’environnement.",
           "periods": [
-            "2008: 07/02/2020 - 14/10/2022\n208: 08/01/2020 - 19/10/2022\n3008: 18/06/2020 - 08/11/2022\n301: 15/01/2020 - 01/02/2022\n308: 26/09/2019 - 07/09/2021\n5008: 15/06/2020 - 21/11/2022\n508: 04/09/2020 - 15/07/2022\nboxer: 26/05/2020 - 02/12/2022\nrifter / partner: 17/06/2020 - 07/11/2022\ntraveller / expert: 16/06/2020 - 12/07/2022"
+            "2008: 07/02/2020 - 14/10/2022\n208: 08/01/2020 - 19/10/2022\n3008: 18/06/2020 - 08/11/2022\n301: 15/01/2020 - 01/02/2022\n308: 26/09/2019 - 07/09/2021\n5008: 15/06/2020 - 21/11/2022\n508: 04/09/2020 - 15/07/2022\nboxer: 26/05/2020 - 02/12/2022\nrifter / partner: 17/06/2020 - 07/11/2022\ntraveller / expert: 16/06/2020 - 12/07/2022$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48143/rapex",
+          "matchedBy": "curated+text"
+        },
+        {
+          "fiche": "a12/01307/22",
+          "date": "2023-08-07",
+          "brand": "peugeot",
+          "models": "expert, traveller, 208, 2008 voiture de tourisme",
+          "label": "expert, traveller, 208, 2008 voiture de tourisme",
+          "risks": [
+            "incendie"
+          ],
+          "motif": "le faisceau de câblage haute tension peut être défectueux. cela pourrait entraîner un risque accru d’incendie.",
+          "periods": [
+            "17.03.2022 - 30.04.2022$$$$"
+          ],
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48358/rapex",
           "matchedBy": "curated+text"
         },
         {
@@ -2471,41 +2551,25 @@
           ],
           "motif": "le caoutchouc des pneus fourni à l’origine avec la voiture peut être inadéquat, ce qui peut réduire la manœuvrabilité en affectant le programme de stabilité électronique (esp), ce qui crée un risque d’accident.",
           "periods": [
-            "28.2.2023 - 14.3.2023"
+            "28.2.2023 - 14.3.2023$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48186/rapex",
           "matchedBy": "curated+text"
         },
         {
-          "fiche": "a12/00332/23",
-          "date": "2023-07-03",
+          "fiche": "a12/00570/22",
+          "date": "2023-03-15",
           "brand": "peugeot",
-          "models": "208 ii voiture de tourisme",
-          "label": "208 ii voiture de tourisme",
+          "models": "2008, 208 voiture de tourisme.",
+          "label": "2008, 208 voiture de tourisme",
           "risks": [
             "blessures"
           ],
-          "motif": "le véhicule peut accélérer par inadvertance environ 30 km/h au-dessus de la vitesse de contrôle de croisière définie lorsque le régulateur de vitesse et le mode eco sont activés. cela pourrait augmenter le risque d’accident.",
+          "motif": "le système de détection de circuit ouvert sur le circuit haute tension peut être sursensible et pourrait inutilement couper le courant électrique. en conséquence, le véhicule peut perdre de l’énergie pendant la conduite, ce qui augmente le risque d’accident. de plus, il pourrait être impossible de redémarrer ou de déplacer le véhicule pendant plusieurs minutes.",
           "periods": [
-            "02/12/2020 - 11/04/2021"
+            "03/07/2019 - 27/09/2020$$$$"
           ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48273/rapex",
-          "matchedBy": "curated+text"
-        },
-        {
-          "fiche": "a11/00077/23",
-          "date": "2023-06-16",
-          "brand": "opel, peugeot",
-          "models": "2008/ 208/ 3008/ 308/ 5008/ partner/grandland x/ crossland x voiture de tourisme",
-          "label": "2008/ 208/ 3008/ 308/ 5008/ partner/grandland x/ crossland x voiture de tourisme",
-          "risks": [
-            "blessures"
-          ],
-          "motif": "la lubrification de la pompe à vide peut être insuffisante, ce qui peut provoquer une rupture, ce qui peut entraîner une réduction de l’assistance au freinage, créant ainsi un risque d’accident.",
-          "periods": [
-            "opel: 12/04/2017 - 28/08/2018\npeugeot: 03/04/2017 - 11/12/2020"
-          ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48204/rapex",
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48420/rapex",
           "matchedBy": "curated+text"
         },
         {
@@ -2519,25 +2583,25 @@
           ],
           "motif": "en raison de dommages au harnais de chauffage/ventilation/climatisation (hvac) causés par le contact avec la pédale d’embrayage, la climatisation peut être activée automatiquement. cela pourrait entraîner un incendie à la suite d’un court-circuit dans les fils.",
           "periods": [
-            "22/2/2021 - 9/2/2022"
+            "22/2/2021 - 9/2/2022$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48267/rapex",
           "matchedBy": "curated+text"
         },
         {
-          "fiche": "a12/00246/23",
-          "date": "2023-02-10",
+          "fiche": "a12/00046/22",
+          "date": "2022-12-15",
           "brand": "peugeot",
-          "models": "208 v2 (p21) une voiture de tourisme.",
-          "label": "208 v2 (p21) voiture de tourisme",
+          "models": "208 (a9)   2008 (a94)   308 v2 (t9)   3008 v2 (p84)   5008 v2 (p87) voiture de tourisme",
+          "label": "208 (a9)   2008 (a94)   308 v2 (t9)   3008 v2 (p84)   5008 v2 (p87) voiture de tourisme",
           "risks": [
-            "blessures"
+            "environnement"
           ],
-          "motif": "les écrous de verrouillage des tirants de direction peuvent ne pas être correctement serrés. cela pourrait entraîner une perte de contrôle sur le véhicule, créant un risque d’accident.",
+          "motif": "les logiciels utilisés dans les opérations après-vente entre octobre 2020 et janvier 2021 étaient incorrects. cela peut conduire à des émissions d’oxydes d’azote (nox) supérieures aux limites réglementaires. les émissions excessives de nox posent un risque pour l’environnement.",
           "periods": [
-            "19/03/2020 - 24/10/2022"
+            "2008(a94), 14/05/2018 - 18/06/2019, 3008 v2 (p84), 12/07/2018 - 25/06/2019,\n208 (a9)  05/06/2018 - 15/07/2019, 308 v2 (t9), 01/06/2017 - 29/05/2019,\n5008 v2 (p87) 01/09/2018 - 23/06/2019.$$$$"
           ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48288/rapex",
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48488/rapex",
           "matchedBy": "curated+text"
         },
         {
@@ -2551,7 +2615,7 @@
           ],
           "motif": "un couple incorrect sur le raccordement roue/essieu peut entraîner la perte de connexion entre une roue et l’essieu (avant et arrière), ou une rupture de la ligne de frein arrière ou une ouverture inattendue d’une porte pendant la conduite, ce qui augmente le risque de blessure.",
           "periods": [
-            "02.04.2022 - 04.04.2022"
+            "02.04.2022 - 04.04.2022$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48324/rapex",
           "matchedBy": "curated+text"
@@ -2567,26 +2631,26 @@
           ],
           "motif": "la conduite de carburant peut se frotter contre d’autres composants, ce qui entraîne des fuites de carburant, ce qui crée un risque d’incendie.",
           "periods": [
-            "5.08.021 - 23.11.2021"
+            "5.08.021 - 23.11.2021$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48359/rapex",
           "matchedBy": "curated+text"
         },
         {
-          "fiche": "a12/01307/22",
-          "date": "2022-09-23",
+          "fiche": "a12/00171/22",
+          "date": "2022-09-12",
           "brand": "peugeot",
-          "models": "expert, traveller, 208, 2008 voiture de tourisme",
-          "label": "expert, traveller, 208, 2008 voiture de tourisme",
+          "models": "e 208, e 2008 voiture électrique.",
+          "label": "e 208, e 2008 voiture de tourisme",
           "risks": [
             "incendie"
           ],
-          "motif": "le faisceau de câblage haute tension peut être défectueux. cela pourrait entraîner un risque accru d’incendie.",
+          "motif": "en raison d’une erreur dans le processus de fabrication, un court-circuit peut se produire dans la batterie située sous le capot avant. cela pourrait augmenter le risque d’incendie pendant que le véhicule est chargé ou en marche.",
           "periods": [
-            "17.03.2022 - 30.04.2022"
+            "15/01/2020 - 20/06/2020$$$$"
           ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48358/rapex",
-          "matchedBy": "curated+text"
+          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48474/rapex",
+          "matchedBy": "text"
         },
         {
           "fiche": "a12/00418/22",
@@ -2599,25 +2663,9 @@
           ],
           "motif": "les anneaux inadéquats utilisés pour les protecteurs de panneaux de bascule peuvent les amener à se détacher et à tomber sur la route, ce qui représente un risque pour la circulation. un contact peut se produire entre le tuyau d’aspiration et les parties environnantes. cela peut entraîner une perte de l’assistance au freinage, ce qui augmente le risque d’accident. les vis de verrouillage du capot sont insuffisamment serrées. en conséquence, le capot pourrait se détacher pendant la conduite, augmentant ainsi le risque d’accident.",
           "periods": [
-            "21.05.2019 - 25.11.2019"
+            "21.05.2019 - 25.11.2019$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48454/rapex",
-          "matchedBy": "curated+text"
-        },
-        {
-          "fiche": "a12/00570/22",
-          "date": "2022-04-15",
-          "brand": "peugeot",
-          "models": "2008, 208 voiture de tourisme.",
-          "label": "2008, 208 voiture de tourisme",
-          "risks": [
-            "blessures"
-          ],
-          "motif": "le système de détection de circuit ouvert sur le circuit haute tension peut être sursensible et pourrait inutilement couper le courant électrique. en conséquence, le véhicule peut perdre de l’énergie pendant la conduite, ce qui augmente le risque d’accident. de plus, il pourrait être impossible de redémarrer ou de déplacer le véhicule pendant plusieurs minutes.",
-          "periods": [
-            "03/07/2019 - 27/09/2020"
-          ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48420/rapex",
           "matchedBy": "curated+text"
         },
         {
@@ -2631,41 +2679,9 @@
           ],
           "motif": "les composants de l’essieu arrière mal serrés peuvent entraîner la perte ou l’endommagement de plusieurs pièces (pouce pour la roue et le châssis, étrier de frein, fixation de l’essieu arrière, capteur abs, boîtier de frein, support du boîtier de frein). cela peut entraîner une perte de stabilité au volant, ce qui augmente le risque d’accident.",
           "periods": [
-            "09.12.2021 - 10.12.2021"
+            "09.12.2021 - 10.12.2021$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48425/rapex",
-          "matchedBy": "curated+text"
-        },
-        {
-          "fiche": "a12/00171/22",
-          "date": "2022-01-28",
-          "brand": "peugeot",
-          "models": "e 208, e 2008 voiture électrique.",
-          "label": "e 208, e 2008 voiture de tourisme",
-          "risks": [
-            "incendie"
-          ],
-          "motif": "en raison d’une erreur dans le processus de fabrication, un court-circuit peut se produire dans la batterie située sous le capot avant. cela pourrait augmenter le risque d’incendie pendant que le véhicule est chargé ou en marche.",
-          "periods": [
-            "15/01/2020 - 20/06/2020"
-          ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48474/rapex",
-          "matchedBy": "text"
-        },
-        {
-          "fiche": "a12/00046/22",
-          "date": "2022-01-14",
-          "brand": "peugeot",
-          "models": "208 (a9)   2008 (a94)   308 v2 (t9)   3008 v2 (p84)   5008 v2 (p87) voiture de tourisme",
-          "label": "208 (a9)   2008 (a94)   308 v2 (t9)   3008 v2 (p84)   5008 v2 (p87) voiture de tourisme",
-          "risks": [
-            "environnement"
-          ],
-          "motif": "les logiciels utilisés dans les opérations après-vente entre octobre 2020 et janvier 2021 étaient incorrects. cela peut conduire à des émissions d’oxydes d’azote (nox) supérieures aux limites réglementaires. les émissions excessives de nox posent un risque pour l’environnement.",
-          "periods": [
-            "2008(a94), 14/05/2018 - 18/06/2019, 3008 v2 (p84), 12/07/2018 - 25/06/2019,\n208 (a9)  05/06/2018 - 15/07/2019, 308 v2 (t9), 01/06/2017 - 29/05/2019,\n5008 v2 (p87) 01/09/2018 - 23/06/2019."
-          ],
-          "link": "https://rappel.conso.gouv.fr/fiche-rappel/48488/rapex",
           "matchedBy": "curated+text"
         },
         {
@@ -2679,7 +2695,7 @@
           ],
           "motif": "les dents de la courroie de synchronisation peuvent s’épuiser prématurément en raison d’une tension dynamique excessive dans des conditions poussiéreuses. par conséquent, le moteur peut décrocher à régime élevé et ne pas être en mesure de redémarrer, ce qui augmente le risque d’accident.",
           "periods": [
-            "2008 (a94) from 30/01/2015 to 19/04/2018,\n208 (a9) from 09/02/2015 to 11/04/2018,\n3008 (t84) from 04/03/2015 to 23/08/2016,\n3008 v2 (p84) from 07/06/2016 to 30/08/2018,\n301 from 01/07/2015 to 13/04/2018,\n308 v2 (t9) from 08/07/2014 to 23/08/2018,\n5008 (t87) from 24/05/2014 to 08/11/2016,\n5008 v2 (p87) from 21/11/2016 to 30/08/2018,\n508 (w2) from 22/04/2015 to 12/04/2018,\npartner v3 (b9) from 30/04/2015 to 13/04/2018,\ntraveller / expert 4 (k0) from 16/06/2016 to 12/04/2018."
+            "2008 (a94) from 30/01/2015 to 19/04/2018,\n208 (a9) from 09/02/2015 to 11/04/2018,\n3008 (t84) from 04/03/2015 to 23/08/2016,\n3008 v2 (p84) from 07/06/2016 to 30/08/2018,\n301 from 01/07/2015 to 13/04/2018,\n308 v2 (t9) from 08/07/2014 to 23/08/2018,\n5008 (t87) from 24/05/2014 to 08/11/2016,\n5008 v2 (p87) from 21/11/2016 to 30/08/2018,\n508 (w2) from 22/04/2015 to 12/04/2018,\npartner v3 (b9) from 30/04/2015 to 13/04/2018,\ntraveller / expert 4 (k0) from 16/06/2016 to 12/04/2018.$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48589/rapex",
           "matchedBy": "curated+text"
@@ -2688,14 +2704,14 @@
           "fiche": "a12/00751/20",
           "date": "2021-05-11",
           "brand": "peugeot",
-          "models": "208",
-          "label": "208 voiture particulière",
+          "models": "208 voiture de tourisme",
+          "label": "208 voiture de tourisme",
           "risks": [
             "blessures"
           ],
-          "motif": "la colonne de direction ne peut pas être fabriquée conformément aux spécifications. cela peut entraîner une défaillance de la direction et une perte de contrôle sur le véhicule, ce qui augmente le risque d’accident.",
+          "motif": "la colonne de direction ne peut pas être fabriquée selon les spécifications. cela peut entraîner une défaillance de la direction et une perte de contrôle du véhicule, ce qui augmente le risque d’accident.",
           "periods": [
-            "the affected vehicles were manufactured between 3 and 30 december 2019."
+            "the affected vehicles were manufactured between 3 and 30 december 2019.$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48962/rapex",
           "matchedBy": "curated+text"
@@ -2709,9 +2725,9 @@
           "risks": [
             "blessures"
           ],
-          "motif": "les fixations des amortisseurs arrière ne sont pas bien serrées. par conséquent, les amortisseurs pourraient tomber pendant que le véhicule est en mouvement, ce qui augmente le risque d’accident pour le trafic entrant.",
+          "motif": "les fixations des amortisseurs arrière ne sont pas correctement serrées. par conséquent, les amortisseurs pourraient tomber pendant que le véhicule est en mouvement, ce qui augmente le risque d’accident au trafic entrant.",
           "periods": [
-            "21.5.2019 to 30.11.2019"
+            "21.5.2019 to 30.11.2019$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48921/rapex",
           "matchedBy": "curated+text"
@@ -2725,9 +2741,9 @@
           "risks": [
             "blessures"
           ],
-          "motif": "l’alignement de la roue de l’essieu avant peut être incorrect. il peut en résulter une conduite instable du véhicule, ce qui augmente le risque d’accident.",
+          "motif": "l’alignement de la roue de l’essieu avant peut être incorrect. cela peut entraîner une conduite instable du véhicule sur la route, ce qui augmente le risque d’accident.",
           "periods": [
-            "the affected vehicles were manufactured between 12 september 2019 and 18 march 2020."
+            "the affected vehicles were manufactured between 12 september 2019 and 18 march 2020.$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48880/rapex",
           "matchedBy": "curated+text"
@@ -2736,14 +2752,14 @@
           "fiche": "a12/01036/20",
           "date": "2020-11-25",
           "brand": "ds, peugeot",
-          "models": "tpeugeot 208ii, 2008ii, ds3 crossback peugeot 208 ii vin: vr3ubyhyjkt037089 à vr3uphmhdkt099265. peugeot 2008 ii vin: vr3udyhyjj838596 à vr3ushnsklj533853. ds3 crossback vin: vr1ucyhzrkw031090 à vr1urhnlnlw000981",
+          "models": "tpeugeot 208ii, 2008ii, ds3 crossback peugeot 208 ii vin: vr3ubyhyjkt037089 à vr3uphmhdkt099265. peugeot 2008 ii vin: vr3udyhyjk838596 à vr3ushnsklj533853. ds3 crossback vin: vr1ucyhzrkw031090 à vr1urhnlnlw000981",
           "label": "tpeugeot 208ii, 2008ii, ds3 crossback voiture de tourisme",
           "risks": [
             "blessures"
           ],
           "motif": "les tuyaux de frein arrière peuvent avoir été mal acheminés. cela pourrait entraîner une rupture d’un tuyau, affectant les performances de freinage du véhicule et augmentant le risque d’accident.",
           "periods": [
-            "ds3 crossback: manufactured between 26/04/2019 and 02/10/2019.\npeugeot 2008 ii: manufactured between 08/11/2019 and 02/12/2019.\npeugeot 208 ii: manufactured between 26/04/2019 and 16/10/2019."
+            "ds3 crossback: manufactured between 26/04/2019 and 02/10/2019.\npeugeot 2008 ii: manufactured between 08/11/2019 and 02/12/2019.\npeugeot 208 ii: manufactured between 26/04/2019 and 16/10/2019.$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48909/rapex",
           "matchedBy": "curated+text"
@@ -2759,7 +2775,7 @@
           ],
           "motif": "la pompe à vide peut être endommagée par l’abrasion du matériau de la courroie de cog. par conséquent, l’assistance au freinage pourrait être réduite ou perdue, augmentant ainsi le risque d’accident.",
           "periods": [
-            "the affected vehicles were manufactured between march 2013 and april 2017."
+            "the affected vehicles were manufactured between march 2013 and april 2017.$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48836/rapex",
           "matchedBy": "curated+text"
@@ -2773,9 +2789,9 @@
           "risks": [
             "blessures"
           ],
-          "motif": "la pompe haute pression n’a pas été serrée au moteur avec le bon couple. par conséquent, le carburant peut s’écouler sur la route, ce qui pose un risque pour la circulation suivante.",
+          "motif": "la pompe à haute pression n’a pas été resserrée au moteur avec le couple correct. en conséquence, le carburant peut fuir sur la route, ce qui présente un risque pour la circulation suivante.",
           "periods": [
-            "the affected vehicles were manufactured between 14 january 2019 and 11 march 2020."
+            "the affected vehicles were manufactured between 14 january 2019 and 11 march 2020.$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48841/rapex",
           "matchedBy": "curated+text"
@@ -2789,9 +2805,9 @@
           "risks": [
             "blessures"
           ],
-          "motif": "les enjoliveurs de timonerie avant peuvent être insuffisamment fixés. en conséquence, ils peuvent se détacher en mouvement, ce qui représente un risque pour le trafic suivant.",
+          "motif": "les garnitures de timonerie avant peuvent être insuffisamment fixées. en conséquence, ils peuvent se détacher en mouvement, ce qui présente un risque pour le trafic suivant.",
           "periods": [
-            "the affected vehicles were manufactured between 29 july and 2 december 2019."
+            "the affected vehicles were manufactured between 29 july and 2 december 2019.$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/48963/rapex",
           "matchedBy": "curated+text"
@@ -2805,9 +2821,9 @@
           "risks": [
             "blessures"
           ],
-          "motif": "les vis de fixation de l’essieu arrière peuvent être défectueuses et peuvent se briser. cela peut entraîner la perte de l’essieu arrière pendant la conduite, ce qui augmente le risque d’accident.",
+          "motif": "les vis de fixation de l’essieu arrière peuvent être défectueuses et peuvent se casser. cela peut entraîner une perte de l’essieu arrière pendant la conduite, ce qui augmente le risque d’accident.",
           "periods": [
-            "2008 i: 14/3/2019 to 18/3/2019\n208 i: 12/3/2019 to 21/3/2019"
+            "2008 i: 14/3/2019 to 18/3/2019\n208 i: 12/3/2019 to 21/3/2019$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/49060/rapex",
           "matchedBy": "curated+text"
@@ -2816,14 +2832,14 @@
           "fiche": "a12/0236/19",
           "date": "2019-02-08",
           "brand": "peugeot",
-          "models": "208 voiture de tourisme. code de rappel peugeot jjj",
+          "models": "208 une voiture de tourisme. code de rappel peugeot jjj",
           "label": "208 voiture de tourisme",
           "risks": [
             "blessures"
           ],
-          "motif": "la colonne de direction peut avoir été incorrectement fixée à l’arbre du système de direction du véhicule.",
+          "motif": "la colonne de direction peut avoir été mal fixée à l’arbre du système de direction du véhicule.",
           "periods": [
-            "vehicles manufactured between 06/07/2018 and 12/07/2018 — vin: vf3ccyhysjt054705 to vf3ccbhy6kt001518 -"
+            "vehicles manufactured between 06/07/2018 and 12/07/2018 — vin: vf3ccyhysjt054705 to vf3ccbhy6kt001518 -$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/49122/rapex",
           "matchedBy": "curated+text"
@@ -2839,7 +2855,7 @@
           ],
           "motif": "l’essieu de la roue avant peut être mal serré.",
           "periods": [
-            "vehicles manufactured on 22/6/2017"
+            "vehicles manufactured on 22/6/2017$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/49170/rapex",
           "matchedBy": "curated+text"
@@ -2855,7 +2871,7 @@
           ],
           "motif": "les vis d’ancrage de l’alternateur et du compresseur de climatisation peuvent ne pas être serrées au bon couple.",
           "periods": [
-            "vehicles manufactured between 27/11/2017 and 29/11/2017"
+            "vehicles manufactured between 27/11/2017 and 29/11/2017$$$$"
           ],
           "link": "https://rappel.conso.gouv.fr/fiche-rappel/49177/rapex",
           "matchedBy": "curated+text"
@@ -2864,9 +2880,9 @@
       "matching": "curated = reviewed brand/model alias match from controle-technique-fiabilite.com (longest alias wins, e.g. \"c3 aircross\" never counts as \"c3\"); text = whole-word match of your model string in the fiche's model/label text, which can include variants (e.g. \"e-208\" for \"208\"). Check `models` on each fiche.",
       "dateRange": {
         "from": "2018-01-19",
-        "to": "2026-08-07"
+        "to": "2026-12-11"
       },
-      "verifiedDate": "2026-10-02",
+      "verifiedDate": "2026-12-12",
       "source": "https://rappel.conso.gouv.fr/",
       "dataset": "rappelconso-v2-gtin-espaces",
       "datasetUrl": "https://data.economie.gouv.fr/explore/dataset/rappelconso-v2-gtin-espaces/",
@@ -2874,22 +2890,22 @@
       "licence": "Licence Ouverte 2.0 (Etalab)",
       "attributionNote": "Official published recall notices (RappelConso, DGCCRF), reused under Licence Ouverte 2.0 — a citation, not an endorsement by the French state or any manufacturer. Fiche counts are not a reliability measure.",
       "freshness": {
-        "verifiedDate": "2026-10-02",
-        "nextScheduledRefresh": "2026-11-02",
+        "verifiedDate": "2026-12-12",
+        "nextScheduledRefresh": "2027-01-12",
         "v": "freshness/0.1",
-        "verified": "2026-10-02",
+        "verified": "2026-12-12",
         "cadence": "continuous",
-        "next": "2026-11-02",
+        "next": "2027-01-12",
         "origin": "source",
         "at": "2026-10-04T12:00:00Z",
         "score": 100,
         "band": "current",
-        "until": "2026-11-01",
-        "tag": "FRESH: 100 [v2026-10-02 n2026-11-02]"
+        "until": "2027-01-11",
+        "tag": "FRESH: 100 [v2026-12-12 n2027-01-12]"
       },
       "cite": {
         "url": "https://databutler.dev/r/vehicles/fr/recalls?brand=peugeot&model=208",
-        "text": "databutler.dev, verified 2026-10-02 against https://rappel.conso.gouv.fr/; FRESH: 100 [v2026-10-02 n2026-11-02]"
+        "text": "databutler.dev, verified 2026-12-12 against https://rappel.conso.gouv.fr/; FRESH: 100 [v2026-12-12 n2027-01-12]"
       }
     }
   },
@@ -2908,33 +2924,28 @@
         "mlitName": "N-BOX ほか12表記"
       },
       "complaints": {
-        "total": 967,
+        "total": 991,
         "sampledForBreakdown": 500,
         "byDevice": [
           {
             "device": "エンジン",
-            "count": 180,
-            "share": 36
+            "count": 178,
+            "share": 35.6
           },
           {
             "device": "保安灯火",
-            "count": 155,
-            "share": 31
-          },
-          {
-            "device": "動力伝達",
-            "count": 36,
-            "share": 7.2
+            "count": 161,
+            "share": 32.2
           },
           {
             "device": "制動装置",
-            "count": 32,
-            "share": 6.4
+            "count": 33,
+            "share": 6.6
           },
           {
-            "device": "車枠・車体",
-            "count": 22,
-            "share": 4.4
+            "device": "動力伝達",
+            "count": 33,
+            "share": 6.6
           },
           {
             "device": "燃料装置",
@@ -2948,13 +2959,18 @@
           },
           {
             "device": "その他",
-            "count": 17,
-            "share": 3.4
+            "count": 18,
+            "share": 3.6
+          },
+          {
+            "device": "車枠・車体",
+            "count": 18,
+            "share": 3.6
           },
           {
             "device": "電気装置",
-            "count": 9,
-            "share": 1.8
+            "count": 11,
+            "share": 2.2
           },
           {
             "device": "走行装置",
@@ -2973,34 +2989,34 @@
           },
           {
             "device": "緩衝装置",
-            "count": 2,
-            "share": 0.4
+            "count": 1,
+            "share": 0.2
           }
         ]
       },
-      "recallFilings": 18,
-      "verifiedDate": "2026-10-24",
+      "recallFilings": 19,
+      "verifiedDate": "2026-12-12",
       "source": "https://renrakuda.mlit.go.jp/",
       "sourceName": "国土交通省 自動車のリコール・不具合情報 (MLIT, Japan — recall filings and owner defect reports)",
       "licence": "MLIT terms (政府標準利用規約-compliant): reuse with source attribution",
       "attributionNote": "出典：国土交通省「自動車のリコール・不具合情報」. Official filings and owner-submitted reports; a complaint is a report, not a verified defect, and counts are not normalised by sales volume.",
       "freshness": {
-        "verifiedDate": "2026-10-24",
-        "nextScheduledRefresh": "2026-11-24",
+        "verifiedDate": "2026-12-12",
+        "nextScheduledRefresh": "2027-01-12",
         "v": "freshness/0.1",
-        "verified": "2026-10-24",
+        "verified": "2026-12-12",
         "cadence": "continuous",
-        "next": "2026-11-24",
+        "next": "2027-01-12",
         "origin": "source",
         "at": "2026-10-04T12:00:00Z",
         "score": 100,
         "band": "current",
-        "until": "2026-11-23",
-        "tag": "FRESH: 100 [v2026-10-24 n2026-11-24]"
+        "until": "2027-01-11",
+        "tag": "FRESH: 100 [v2026-12-12 n2027-01-12]"
       },
       "cite": {
         "url": "https://databutler.dev/r/vehicles/jp/complaints?make=honda&model=n-box",
-        "text": "databutler.dev, verified 2026-10-24 against https://renrakuda.mlit.go.jp/; FRESH: 100 [v2026-10-24 n2026-11-24]"
+        "text": "databutler.dev, verified 2026-12-12 against https://renrakuda.mlit.go.jp/; FRESH: 100 [v2026-12-12 n2027-01-12]"
       }
     }
   },
