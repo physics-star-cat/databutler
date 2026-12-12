@@ -22,6 +22,7 @@ const { FACT_KEY, factsFromCategories, nextDateAfter, BASE: PROTOCOL_BASE } = re
 const { hashOf, digestOf, attestationOf, attestationHash, fromB64url } = require('./_facts_sign');
 const { levenshtein } = require('./_text');
 const { freshnessOf } = require('./_freshness');
+const { tagOf, aggregate } = require('./_freshness_tag');
 const { FACTS_PROTOCOL, PUBLISHER, FACTS_INDEX_URL, JWKS_URL } = require('./_changelog');
 
 /**
@@ -323,6 +324,9 @@ function makeFacts(areas = AREAS, { signatures = SIGNATURES, sourceChecks = SOUR
     if (r.aliases) out.aliases = r.aliases;
     for (const k of HEAD) if (r[k] !== undefined) out[k] = r[k];
     Object.assign(out, statusFor(r, maxAgeDays, now));
+    // freshness/0.1 (docs/FRESHNESS_TAG.md): in the body, not _meta, because some clients strip _meta before the model sees it.
+    // Current records only: a past period's value has ended and cannot go stale.
+    if (isCurrent) out.freshness = tagOf({ ...r, staleReason: out.staleReason }, { now, horizonDays: maxAgeDays ?? null });
     for (const k of TAIL) if (r[k] !== undefined) out[k] = r[k];
     out.hash = r.hash;
     const sig = signatureOf(r);
@@ -385,6 +389,7 @@ function makeFacts(areas = AREAS, { signatures = SIGNATURES, sourceChecks = SOUR
     return {
       protocol: FACTS_PROTOCOL, publisher: PUBLISHER, count: results.length, results,
       status: results.some((r) => r.status === 'stale') ? 'stale' : 'fresh',
+      ...(results.some((r) => r.freshness) ? { freshness: aggregate(results.map((r) => r.freshness)) } : {}),
     };
   }
 

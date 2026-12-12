@@ -4,6 +4,7 @@
  * the record passed in already carries its computed status. Everything is escaped.
  */
 const { STYLE } = require('./_changes_render');
+const { plainText, longDate } = require('./_freshness_tag');
 const { FACTS_WELL_KNOWN_URL, FACTS_SPEC_URL, FACT_SCHEMA_URL, FACTS_INDEX_URL, FACTS_PAGE_INDEX_URL, FACTS_PROTOCOL, PUBLISHER } = require('./_changelog');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -32,7 +33,7 @@ function txt(r) {
   const value = r.withdrawn ? `withdrawn ${r.withdrawn}${r.supersededBy ? ` (superseded by ${r.supersededBy})` : ''}` : `${valueText(r.value)}${r.unit ? ` ${r.unit}` : ''}`;
   const when = [r.period, r.effectiveFrom ? `from ${r.effectiveFrom}` : null].filter(Boolean).join(', ');
   const tail = [r.staleReason ? `stale: ${r.staleReason}` : null, r.nextExpectedChange ? `next expected change ${r.nextExpectedChange}` : null].filter(Boolean);
-  return `${value}${when ? ` (${when})` : ''} verified ${r.verifiedDate} ${r.status} ${r.source}${tail.length ? `; ${tail.join('; ')}` : ''}`;
+  return `${value}${when ? ` (${when})` : ''} verified ${r.verifiedDate} ${r.status} ${r.source}${tail.length ? `; ${tail.join('; ')}` : ''}${r.freshness ? `; ${r.freshness.tag}` : ''}`;
 }
 
 /** /facts/<key>[?q] → /f/<key>[?q]: the machine URL of a page URL. */
@@ -67,6 +68,7 @@ function html(r) {
     text: `${r.label}: ${valueLine}${when ? ` (${when})` : ''}`,
     url: canonical,
     datePublished: r.verifiedDate,
+    dateModified: r.verifiedDate,
     appearance: { '@type': 'CreativeWork', url: r.source },
     author: { '@type': 'Organization', name: PUBLISHER.name, url: PUBLISHER.url },
     identifier: r.key,
@@ -91,11 +93,12 @@ function html(r) {
     canonical,
     alternates: [{ type: 'application/json', title: 'This fact as JSON', href: jsonUrl }, { type: 'text/plain', href: `${machine}${machine.includes('?') ? '&' : '?'}format=txt` }],
   })}
-<script type="application/ld+json">${ldJson(claim)}</script></head><body>
+${r.freshness ? `<meta name="freshness" content="${esc(r.freshness.tag)}">\n` : ''}<script type="application/ld+json">${ldJson(claim)}</script></head><body>
 ${nav}
 <h1>${escText(r.label)}</h1>
 <p class="big">${escText(valueLine)}</p>
 <p>${escText(when || 'standing figure')} · verified <strong>${escText(r.verifiedDate)}</strong> against <a href="${esc(r.source)}" rel="nofollow">the official source</a>${r.nextExpectedChange ? ` · next expected change ${escText(r.nextExpectedChange)}` : ''}</p>
+${r.freshness ? `<p class="${r.freshness.score === 100 ? '' : 'stale'}">Freshness ${escText(r.freshness.score)} (${escText(r.freshness.band)}): ${escText(plainText(r.freshness))}.${r.freshness.until ? ` Best before ${escText(longDate(r.freshness.until))}.` : ''} <code>${escText(r.freshness.tag)}</code> <span class="quiet">(read ${escText(r.freshness.at)})</span></p>` : ''}
 ${why ? `<p class="stale">Stale: ${escText(why)}. The value is still the publisher's latest reading.</p>` : ''}
 ${r.quote ? `<blockquote>${escText(r.quote)}</blockquote>` : ''}
 <dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>

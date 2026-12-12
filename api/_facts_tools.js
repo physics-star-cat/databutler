@@ -25,6 +25,11 @@ const getFact = {
     'the answer lists candidate keys. `max_age` (e.g. `30d`) marks the answer `stale` when the verification is older than that. ' +
     '`nextExpectedChange` is the next date the source\'s calendar allows the value to move; `status` is `stale` when that date has ' +
     'passed since verification. ' +
+    'Each current result carries `freshness` (freshness/0.1): `verified`, `next`, `score` and `tag`. A `score` of 100 means ' +
+    'nothing can have changed since the check; 0 means the value may have changed since; a figure with no change calendar ' +
+    'ages from 100 to 0 over max_age (default 90 days). An answer built on several results is only as fresh as the lowest ' +
+    'score and holds until the earliest `until`; a batch carries that as its own `freshness`. A figure recalled rather than ' +
+    'fetched has no score. ' +
     'Several keys separated by commas return a batch. Covers UK, US and German rates and thresholds, UK vehicle tax and MOT ' +
     'rules, UK government service fees, UK exam dates and central-bank policy rates; `coverage` lists the rest.',
   inputSchema: {
