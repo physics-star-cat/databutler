@@ -196,7 +196,7 @@ module.exports = {
 
   verify: [
     { label: 'us-inflation-listing', kind: 'tool', tool: TOOL, args: {}, assert: "'categories' in d and 'freshness' in d and 'cpi-u' in d['categories']" },
-    { label: 'call-us-inflation-cpi-u', kind: 'tool', tool: TOOL, args: { category: 'cpi-u' }, assert: "d['category']=='cpi-u' and d['source'].startswith('https://data.bls.gov/') and [f['key'] for f in d['figures']][:2]==['annual-rate','index'] and d['nextRelease']['date']>=d['verifiedDate'] and d['cite']['url']=='https://databutler.dev/r/us/inflation?category=cpi-u'" },
+    { label: 'call-us-inflation-cpi-u', kind: 'tool', tool: TOOL, args: { category: 'cpi-u' }, assert: "d['category']=='cpi-u' and d['source'].startswith('https://data.bls.gov/') and [f['key'] for f in d['figures']][:2]==['annual-rate','index-level'] and d['nextRelease']['date']>=d['verifiedDate'] and d['cite']['url']=='https://databutler.dev/r/us/inflation?category=cpi-u'" },
     { label: 'us-inflation-rest-listing', kind: 'rest', path: REST_PATH, query: '', assert: "'categories' in d and 'cite' in d" },
     { label: 'rest-us-inflation-nearmiss', kind: 'rest', path: REST_PATH, query: 'category=cpi', assert: "d['category']=='cpi-u' or d.get('covered')==False" },
   ],

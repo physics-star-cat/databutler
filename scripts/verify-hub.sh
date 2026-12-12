@@ -161,7 +161,7 @@ check uk-inflation-rest-cpih "$(curl -sS "$BASE/api/uk-inflation?category=cpih")
 check us-inflation-listing "$(inner "$(tool call '{"tool":"us_inflation_lookup","arguments":{}}')")" \
   "'categories' in d and 'freshness' in d and 'cpi-u' in d['categories']"
 check call-us-inflation-cpi-u "$(inner "$(tool call '{"tool":"us_inflation_lookup","arguments":{"category":"cpi-u"}}')")" \
-  "d['category']=='cpi-u' and d['source'].startswith('https://data.bls.gov/') and [f['key'] for f in d['figures']][:2]==['annual-rate','index'] and d['nextRelease']['date']>=d['verifiedDate'] and d['cite']['url']=='https://databutler.dev/r/us/inflation?category=cpi-u'"
+  "d['category']=='cpi-u' and d['source'].startswith('https://data.bls.gov/') and [f['key'] for f in d['figures']][:2]==['annual-rate','index-level'] and d['nextRelease']['date']>=d['verifiedDate'] and d['cite']['url']=='https://databutler.dev/r/us/inflation?category=cpi-u'"
 check us-inflation-rest-listing "$(curl -sS "$BASE/api/us/inflation")" "'categories' in d and 'cite' in d"
 check rest-us-inflation-nearmiss "$(curl -sS "$BASE/api/us/inflation?category=cpi")" "d['category']=='cpi-u' or d.get('covered')==False"
 for name in uk-exams provenance stats vehicles tax software-eol policy-rates us-rates de-rates uk-vehicle-rules uk-exam-dates calendar uk-gov-process jp-vehicle-costs jp-living-costs; do
