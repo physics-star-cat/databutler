@@ -2,8 +2,8 @@
   "area": "uk-gov-process",
   "jurisdiction": "United Kingdom (services marked GB or England and Wales where the page says so)",
   "currency": "GBP",
-  "verifiedDate": "2026-10-04",
-  "nextScheduledRefresh": "2026-11-03",
+  "verifiedDate": "2026-12-12",
+  "nextScheduledRefresh": "2027-01-11",
   "licence": "All content is available under the Open Government Licence v3.0, except where otherwise stated (gov.uk footer); legislation.gov.uk content under the Open Government Licence v3.0.",
   "method": "Each category read from the gov.uk content API (https://www.gov.uk/api/content/<path>) on verifiedDate; pageUpdatedAt is the API updated_at date. Mainstream gov.uk guides publish no change notes, so previous values come from the National Archives capture of the same page, the Home Office announcement or the statutory instrument named in previous.title.",
   "categories": {
@@ -304,7 +304,7 @@
       "source": "https://www.gov.uk/renew-driving-licence",
       "contentApi": "https://www.gov.uk/api/content/renew-driving-licence",
       "startUrl": "https://apply-for-driving-licence.service.gov.uk/service-start?start=TYR&locale=en",
-      "pageUpdatedAt": "2026-09-25",
+      "pageUpdatedAt": "2026-12-08",
       "figures": [
         {
           "key": "fee-online",
@@ -399,7 +399,7 @@
       "source": "https://www.gov.uk/apply-first-provisional-driving-licence",
       "contentApi": "https://www.gov.uk/api/content/apply-first-provisional-driving-licence",
       "startUrl": "https://apply-for-driving-licence.service.gov.uk/service-start?start=DFP&locale=en",
-      "pageUpdatedAt": "2026-09-25",
+      "pageUpdatedAt": "2026-12-08",
       "figures": [
         {
           "key": "fee-online",
@@ -452,7 +452,7 @@
       "source": "https://www.gov.uk/change-address-driving-licence",
       "contentApi": "https://www.gov.uk/api/content/change-address-driving-licence",
       "startUrl": "https://apply-for-driving-licence.service.gov.uk/service-start?start=REP&locale=en",
-      "pageUpdatedAt": "2026-09-25",
+      "pageUpdatedAt": "2026-12-08",
       "figures": [
         {
           "key": "licence-fee",
@@ -541,7 +541,7 @@
       "source": "https://www.gov.uk/vehicle-tax",
       "contentApi": "https://www.gov.uk/api/content/vehicle-tax",
       "startUrl": "https://vehicletax.service.gov.uk/",
-      "pageUpdatedAt": "2026-09-09",
+      "pageUpdatedAt": "2026-12-08",
       "figures": [
         {
           "key": "reference-needed",
@@ -577,7 +577,7 @@
           "value": "https://www.sorn.service.gov.uk",
           "unit": "url",
           "source": "https://www.gov.uk/make-a-sorn",
-          "quote": "Register that your vehicle is off the road"
+          "quote": "Start when you’re ready to take your vehicle off the road."
         },
         {
           "key": "sorn-refund",
@@ -623,7 +623,7 @@
       "source": "https://www.gov.uk/register-to-vote",
       "contentApi": "https://www.gov.uk/api/content/register-to-vote",
       "startUrl": "https://www.registertovote.service.gov.uk/register-to-vote/start",
-      "pageUpdatedAt": "2026-10-01",
+      "pageUpdatedAt": "2026-11-04",
       "figures": [
         {
           "key": "time",
@@ -675,50 +675,51 @@
       "source": "https://www.gov.uk/register-birth",
       "contentApi": "https://www.gov.uk/api/content/register-birth",
       "startUrl": null,
-      "pageUpdatedAt": "2026-10-28",
+      "pageUpdatedAt": "2026-11-09",
       "figures": [
         {
           "key": "deadline",
           "label": "Registration deadline",
           "value": 42,
           "unit": "days",
-          "quote": "All births in England, Wales and Northern Ireland must be registered within 42 days of the child being born.",
-          "verifiedDate": "2026-11-02"
+          "quote": "All births in England, Wales and Northern Ireland must be registered within 42 days of the child being born."
         },
         {
           "key": "where",
           "label": "Where",
           "value": "the local register office for the area of the birth, or the hospital before the mother leaves",
           "unit": "statement",
-          "quote": "You should do this at the local register office for the area where the baby was born or at the hospital before the mother leaves.",
-          "verifiedDate": "2026-11-02"
+          "quote": "You should do this at the local register office for the area where the baby was born or at the hospital before the mother leaves."
         },
         {
           "key": "certificate-fee",
           "label": "Birth certificate (short or full)",
           "value": 12.5,
           "unit": "GBP",
-          "quote": "Once you have registered the birth, you’ll be able to buy a short or full certificate for your baby. Both kinds cost £12.50.",
-          "verifiedDate": "2026-11-02"
+          "quote": "Once you have registered the birth, you’ll be able to buy a short or full certificate for your baby. Both kinds cost £12.50."
         },
         {
           "key": "id-to-take",
           "label": "What to take",
-          "value": "proof of identity with your first name and surname: for a registration on or before 8 November 2026 one document (passport, birth certificate, deed poll, driving licence, proof of address, Council Tax bill, or marriage or civil partnership certificate); from 9 November 2026 one listed identity document (for example a passport, valid or expired, a current UK driving licence or a birth or adoption certificate) or two secondary documents (for example a utility bill, Council Tax statement, bank statement or P45/P60); the red book may be asked for",
+          "value": "original documents showing your first name and surname: one listed identity document (for example a passport, valid or expired; a current UK photocard driving licence, full or provisional; a current EU photocard driving licence; a UK birth or adoption certificate; an EU identity card) or, if you have none, two secondary documents (for example a utility bill, Council Tax statement, bank statement, P45 or P60, marriage or civil partnership certificate); the red book may be asked for",
           "unit": "statement",
-          "quote": "You should take your child’s personal child health record or ‘red book’ as some registrars may ask to see it. You’ll also need to prove your identity. … Your forms of identification must include your first name and surname. If you’re registering a birth on or before 8 November 2026 You can use one of the following documents: passport; birth certificate; deed poll; driving licence; proof of address (for example, a utility bill); Council Tax bill; marriage or civil partnership certificate. If you’re registering a birth on or after 9 November 2026 You can use one of the following documents: passport (valid or expired); current UK driving licence (full or provisional); … birth or adoption certificate … If you do not have one of those documents, you can use two of the following instead: utility bill (not mobile phone bill); Council Tax statement or document from your local authority; bank, building society, mortgage or credit card statement; … P45 or P60 …",
-          "effectiveFrom": "2026-10-28",
-          "verifiedDate": "2026-11-02",
+          "quote": "You should take your child’s personal child health record or ‘red book’ as some registrars may ask to see it. … To register a birth, your forms of identity must include your first name and surname. These must be original documents. You can use one of the following documents: passport (valid or expired); current UK photocard driving licence (full or provisional); current EU photocard driving licence (full); UK birth or adoption certificate; … EU Member State identity card … If you do not have one of those documents, you can use two of the following instead: utility bill (not mobile phone bill); Council Tax statement or document from your local authority; bank, building society, mortgage or credit card statement; … P45 or P60; marriage or civil partnership certificate …",
+          "effectiveFrom": "2026-11-09",
           "previous": {
-            "value": "at least one form of identification; the red book may be asked for",
-            "source": "https://webarchive.nationalarchives.gov.uk/ukgwa/20260930185639/https://www.gov.uk/register-birth",
-            "title": "gov.uk/register-birth, National Archives capture 30 September 2026",
-            "quote": "You should take at least one form of identification when you go to the register office."
+            "value": "proof of identity with your first name and surname: for a registration on or before 8 November 2026 one document (passport, birth certificate, deed poll, driving licence, proof of address, Council Tax bill, or marriage or civil partnership certificate); from 9 November 2026 one listed identity document (for example a passport, valid or expired, a current UK driving licence or a birth or adoption certificate) or two secondary documents (for example a utility bill, Council Tax statement, bank statement or P45/P60); the red book may be asked for",
+            "source": "https://webarchive.nationalarchives.gov.uk/ukgwa/20261106185104/https://www.gov.uk/register-birth",
+            "title": "gov.uk/register-birth, National Archives capture 6 November 2026",
+            "quote": "You should take your child’s personal child health record or ‘red book’ as some registrars may ask to see it. You’ll also need to prove your identity. … Your forms of identification must include your first name and surname. If you’re registering a birth on or before 8 November 2026 You can use one of the following documents: passport; birth certificate; deed poll; driving licence; proof of address (for example, a utility bill); Council Tax bill; marriage or civil partnership certificate. If you’re registering a birth on or after 9 November 2026 You can use one of the following documents: passport (valid or expired); current UK driving licence (full or provisional); … birth or adoption certificate … If you do not have one of those documents, you can use two of the following instead: utility bill (not mobile phone bill); Council Tax statement or document from your local authority; bank, building society, mortgage or credit card statement; … P45 or P60 …"
           }
         }
       ],
       "scope": "England and Wales (Northern Ireland shares the 42-day deadline; Scotland differs).",
       "changes": [
+        {
+          "date": "2026-11-09",
+          "change": "The transitional list for registrations on or before 8 November 2026 is gone; the identity documents (now in the \"Proving your identity\" part) are the stricter list: one listed identity document or two secondary documents, originals only. The 42-day deadline and the £12.50 certificate fee are unchanged.",
+          "source": "https://www.gov.uk/register-birth/proving-your-identity"
+        },
         {
           "date": "2026-10-28",
           "change": "The page now lists the identity documents a registrar accepts, with a stricter list from 9 November 2026: one listed identity document (passport, UK driving licence, birth or adoption certificate, immigration or travel document, EU identity card, PASS card) or two secondary documents (utility bill, Council Tax statement, bank statement, P45/P60, NHS or government letter and others). Before then the page only said to take at least one form of identification. The 42-day deadline and the £12.50 certificate fee are unchanged.",
@@ -731,7 +732,7 @@
       "source": "https://www.gov.uk/after-a-death",
       "contentApi": "https://www.gov.uk/api/content/after-a-death",
       "startUrl": "https://www.gov.uk/register-offices",
-      "pageUpdatedAt": "2026-10-01",
+      "pageUpdatedAt": "2026-12-03",
       "figures": [
         {
           "key": "deadline",
@@ -783,7 +784,7 @@
       "source": "https://www.gov.uk/apply-blue-badge",
       "contentApi": "https://www.gov.uk/api/content/apply-blue-badge",
       "startUrl": "https://apply-blue-badge.service.gov.uk/applicant",
-      "pageUpdatedAt": "2026-10-01",
+      "pageUpdatedAt": "2026-11-26",
       "figures": [
         {
           "key": "fee-england",
@@ -836,7 +837,7 @@
       "source": "https://www.gov.uk/register-for-self-assessment",
       "contentApi": "https://www.gov.uk/api/content/register-for-self-assessment",
       "startUrl": "https://account.hmrc.gov.uk/self-assessment/registration",
-      "pageUpdatedAt": "2026-10-01",
+      "pageUpdatedAt": "2026-12-10",
       "figures": [
         {
           "key": "register-by",
@@ -928,7 +929,7 @@
       "source": "https://www.gov.uk/apply-national-insurance-number",
       "contentApi": "https://www.gov.uk/api/content/apply-national-insurance-number",
       "startUrl": "https://www.apply-national-insurance-number.service.gov.uk/work",
-      "pageUpdatedAt": "2026-09-30",
+      "pageUpdatedAt": "2026-12-03",
       "figures": [
         {
           "key": "how",
@@ -987,7 +988,7 @@
       "source": "https://www.gov.uk/universal-credit",
       "contentApi": "https://www.gov.uk/api/content/universal-credit",
       "startUrl": "https://www.universal-credit.service.gov.uk/postcode-checker",
-      "pageUpdatedAt": "2026-09-25",
+      "pageUpdatedAt": "2026-12-09",
       "figures": [
         {
           "key": "eligibility",
@@ -1122,7 +1123,7 @@
       "source": "https://www.gov.uk/settled-status-eu-citizens-families",
       "contentApi": "https://www.gov.uk/api/content/settled-status-eu-citizens-families",
       "startUrl": "https://apply-to-visit-or-stay-in-the-uk.homeoffice.gov.uk/euss",
-      "pageUpdatedAt": "2026-09-18",
+      "pageUpdatedAt": "2026-12-09",
       "figures": [
         {
           "key": "fee",
@@ -1150,7 +1151,7 @@
           "label": "Pre-settled status extension",
           "value": "5 years, automatically, just before expiry",
           "unit": "statement",
-          "quote": "Your pre-settled status will be extended by 5 years just before it’s due to expire."
+          "quote": "Your pre-settled status will be extended by 5 years before it’s due to expire. You’ll be sent an email telling you when this happens."
         },
         {
           "key": "automatic-conversion",
@@ -1189,7 +1190,7 @@
       "source": "https://www.gov.uk/evisa",
       "contentApi": "https://www.gov.uk/api/content/evisa",
       "startUrl": "https://apply-to-visit-or-stay-in-the-uk.homeoffice.gov.uk/sort/start/sar_in_uk",
-      "pageUpdatedAt": "2026-09-18",
+      "pageUpdatedAt": "2026-12-09",
       "figures": [
         {
           "key": "what",
@@ -1208,9 +1209,16 @@
         {
           "key": "account-needs",
           "label": "To create a UKVI account",
-          "value": "a phone number and email; a valid passport with the visa application number or BRP number, or the expired BRP; a smartphone app to confirm identity",
+          "value": "a phone number and email; a valid passport and the visa application number (GWF or UAN), or if you have neither, a valid passport and an expired BRP number; a smartphone app to confirm identity",
           "unit": "statement",
-          "quote": "You’ll also need one of the following, if you have them: a valid passport and your visa application number ... a valid passport and your BRP number ... your expired BRP"
+          "quote": "To create an account, you’ll need a phone number and email address that you can use each time you sign in. You’ll also need a valid passport and your visa application number. … If you do not have either of those, you can use a valid passport and an expired BRP number.",
+          "previous": {
+            "value": "a phone number and email; a valid passport with the visa application number or BRP number, or the expired BRP; a smartphone app to confirm identity",
+            "source": "https://webarchive.nationalarchives.gov.uk/ukgwa/20261208160500/https://www.gov.uk/evisa",
+            "title": "gov.uk/evisa, National Archives capture 8 December 2026",
+            "quote": "You’ll also need one of the following, if you have them: a valid passport and your visa application number ... a valid passport and your BRP number ... your expired BRP"
+          },
+          "effectiveFrom": "2026-12-09"
         },
         {
           "key": "brp-status",
@@ -1226,7 +1234,15 @@
           "value": "24 months after the printed expiry date or 31 December 2026, whichever comes first",
           "unit": "statement",
           "source": "https://www.gov.uk/biometric-residence-permits",
-          "quote": "You might be able to use your expired BRP for 24 months after the expiry date printed on the card, or until 31 December 2026 - whichever comes first."
+          "quote": "All BRPs have now expired and have been replaced by eVisas. … You cannot use an expired BRP: to extend or apply for permission to stay in the UK; as evidence of identity or immigration status",
+          "previous": {
+            "value": "24 months after the printed expiry date or 31 December 2026, whichever comes first",
+            "source": "https://webarchive.nationalarchives.gov.uk/ukgwa/20261208164929/https://www.gov.uk/biometric-residence-permits",
+            "title": "gov.uk/biometric-residence-permits, National Archives capture 8 December 2026",
+            "quote": "You might be able to use your expired BRP for 24 months after the expiry date printed on the card, or until 31 December 2026 - whichever comes first."
+          },
+          "withdrawn": "2026-12-09",
+          "effectiveFrom": "2026-12-09"
         },
         {
           "key": "expired-brp-travel",
@@ -1248,7 +1264,15 @@
           "value": 1000,
           "unit": "GBP (up to)",
           "source": "https://www.gov.uk/biometric-residence-permits",
-          "quote": "You can be fined up to £1,000 and made to leave the UK if you do not report a lost or stolen BRP."
+          "quote": "All BRPs have now expired and have been replaced by eVisas. … You cannot use an expired BRP: to extend or apply for permission to stay in the UK; as evidence of identity or immigration status",
+          "previous": {
+            "value": 1000,
+            "source": "https://webarchive.nationalarchives.gov.uk/ukgwa/20261208164929/https://www.gov.uk/biometric-residence-permits",
+            "title": "gov.uk/biometric-residence-permits, National Archives capture 8 December 2026",
+            "quote": "You can be fined up to £1,000 and made to leave the UK if you do not report a lost or stolen BRP."
+          },
+          "withdrawn": "2026-12-09",
+          "effectiveFrom": "2026-12-09"
         },
         {
           "key": "travel",
@@ -1263,6 +1287,11 @@
         "https://www.gov.uk/biometric-residence-permits"
       ],
       "changes": [
+        {
+          "date": "2026-12-09",
+          "change": "gov.uk/biometric-residence-permits rewritten: \"All BRPs have now expired\"; an expired BRP cannot be used to extend or apply for permission to stay or as evidence of identity or immigration status. The 24-month / 31 December 2026 expired-BRP allowance and the \"fined up to £1,000\" lost-or-stolen-BRP warning are no longer published, so expired-brp-use-until and lost-brp-fine are withdrawn. gov.uk/evisa: creating a UKVI account now needs a valid passport with the visa application number, or a valid passport and an expired BRP number; the expired BRP on its own is no longer listed.",
+          "source": "https://www.gov.uk/biometric-residence-permits"
+        },
         {
           "date": "2025-06-02",
           "change": "Expired BRPs and EUSS BRCs stopped being accepted as evidence of status for travel to the UK (grace period ended 1 June 2025).",
@@ -1280,7 +1309,7 @@
       "source": "https://www.gov.uk/eta",
       "contentApi": "https://www.gov.uk/api/content/eta",
       "startUrl": "https://apply-for-an-eta.homeoffice.gov.uk/apply/electronic-travel-authorisation",
-      "pageUpdatedAt": "2026-09-18",
+      "pageUpdatedAt": "2026-11-13",
       "figures": [
         {
           "key": "fee",

@@ -824,7 +824,7 @@
       "area": "uk-gov-process",
       "jurisdiction": "United Kingdom (services marked GB or England and Wales where the page says so)",
       "currency": "GBP",
-      "verifiedDate": "2026-10-04",
+      "verifiedDate": "2026-12-12",
       "categories": {
         "passport-renewal-adult": "Renew, replace or apply for an adult British passport (16 and over), UK and overseas fees",
         "passport-child": "Get a passport for a child (under 16)",
@@ -906,12 +906,12 @@
         "uk-eta": "eta"
       },
       "freshness": {
-        "verifiedDate": "2026-10-04",
-        "nextScheduledRefresh": "2026-11-03"
+        "verifiedDate": "2026-12-12",
+        "nextScheduledRefresh": "2027-01-11"
       },
       "cite": {
         "url": "https://databutler.dev/r/uk/gov-process",
-        "text": "databutler.dev, verified 2026-10-04"
+        "text": "databutler.dev, verified 2026-12-12"
       }
     }
   },

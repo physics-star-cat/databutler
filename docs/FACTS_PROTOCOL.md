@@ -343,7 +343,7 @@ Front-door placement (Data Butler): `get_fact` and `resolve_fact` join the hub t
     "batch": "https://databutler.dev/f?keys={keys}",
     "resolve": "https://databutler.dev/f/resolve?q={q}",
     "index": "https://databutler.dev/f",
-    "digest": "sha256:3fcf3b83813bd5fd6a88b4dfc9489edd41ece7961328b989bf461e8afaceb5c8",
+    "digest": "sha256:e423c7e79a1e53263c836637b68f05c9d96ec41016d13c787e2dc3829ff34113",
     "filtering": "server",
     "examples": [
       "uk/income-tax/personal-allowance",
@@ -371,7 +371,7 @@ Front-door placement (Data Butler): `get_fact` and `resolve_fact` join the hub t
         "www.sqa.org.uk",
         "www.wjec.co.uk"
       ],
-      "digest": "sha256:da2b5fed994afbada21c734c773b22346389681da58dcda8f517e7255a849d78"
+      "digest": "sha256:96549a654dd1188a27e1d1767a45144bac80965f072f169d82df4b4f633e9a0c"
     },
     {
       "name": "us",

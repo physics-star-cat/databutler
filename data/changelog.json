@@ -6125,5 +6125,53 @@
     "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
     "verifiedDate": "2026-12-12",
     "note": "FOMC meeting of 8–9 December 2026 (statement 9 December 2026, vote 12–0): target range for the federal funds rate raised by 1/4 percentage point from 3.75–4.00% to 4.00–4.25% (upper bound), effective 10 December 2026 per the implementation note. The previous range had applied since 17 September 2026. Next meeting 26–27 January 2027."
+  },
+  {
+    "area": "uk-gov-process",
+    "key": "register-birth/id-to-take",
+    "label": "What to take",
+    "from": "proof of identity with your first name and surname: for a registration on or before 8 November 2026 one document (passport, birth certificate, deed poll, driving licence, proof of address, Council Tax bill, or marriage or civil partnership certificate); from 9 November 2026 one listed identity document (for example a passport, valid or expired, a current UK driving licence or a birth or adoption certificate) or two secondary documents (for example a utility bill, Council Tax statement, bank statement or P45/P60); the red book may be asked for",
+    "to": "original documents showing your first name and surname: one listed identity document (for example a passport, valid or expired; a current UK photocard driving licence, full or provisional; a current EU photocard driving licence; a UK birth or adoption certificate; an EU identity card) or, if you have none, two secondary documents (for example a utility bill, Council Tax statement, bank statement, P45 or P60, marriage or civil partnership certificate); the red book may be asked for",
+    "unit": "statement",
+    "effectiveFrom": "2026-11-09",
+    "source": "https://www.gov.uk/register-birth",
+    "verifiedDate": "2026-12-12",
+    "note": "gov.uk/register-birth: the transitional identity list for registrations on or before 8 November 2026 has gone. From 9 November 2026 a registrar needs original documents: one listed identity document (passport, UK or EU photocard licence, UK birth or adoption certificate, EU identity card and others) or two secondary documents (utility bill, Council Tax statement, bank statement, P45/P60 and others). Previous wording: National Archives capture 6 November 2026."
+  },
+  {
+    "area": "uk-gov-process",
+    "key": "evisa/account-needs",
+    "label": "To create a UKVI account",
+    "from": "a phone number and email; a valid passport with the visa application number or BRP number, or the expired BRP; a smartphone app to confirm identity",
+    "to": "a phone number and email; a valid passport and the visa application number (GWF or UAN), or if you have neither, a valid passport and an expired BRP number; a smartphone app to confirm identity",
+    "unit": "statement",
+    "effectiveFrom": "2026-12-09",
+    "source": "https://www.gov.uk/evisa",
+    "verifiedDate": "2026-12-12",
+    "note": "gov.uk/evisa (updated 9 December 2026): a UKVI account now needs a valid passport with the visa application number (GWF or UAN), or, failing that, a valid passport and an expired BRP number. The expired BRP on its own is no longer listed. Previous wording: National Archives capture 8 December 2026."
+  },
+  {
+    "area": "uk-gov-process",
+    "key": "evisa/expired-brp-use-until",
+    "label": "Expired BRP usable (to sign in, create an account or extend) until",
+    "from": "24 months after the printed expiry date or 31 December 2026, whichever comes first",
+    "to": null,
+    "unit": "statement",
+    "effectiveFrom": "2026-12-09",
+    "source": "https://www.gov.uk/biometric-residence-permits",
+    "verifiedDate": "2026-12-12",
+    "note": "gov.uk/biometric-residence-permits rewritten 9 December 2026: \"All BRPs have now expired\"; an expired BRP cannot be used to extend or apply for permission to stay, or as evidence of identity or immigration status. The 24-month / 31 December 2026 allowance is no longer published, so the figure is withdrawn. Previous wording: National Archives capture 8 December 2026."
+  },
+  {
+    "area": "uk-gov-process",
+    "key": "evisa/lost-brp-fine",
+    "label": "Fine for not reporting a lost or stolen BRP",
+    "from": 1000,
+    "to": null,
+    "unit": "GBP (up to)",
+    "effectiveFrom": "2026-12-09",
+    "source": "https://www.gov.uk/biometric-residence-permits",
+    "verifiedDate": "2026-12-12",
+    "note": "gov.uk/biometric-residence-permits rewritten 9 December 2026: the lost or stolen BRP section, with its \"fined up to £1,000\" warning, is gone (the part now redirects), so the figure is withdrawn. Previous wording: National Archives capture 8 December 2026."
   }
 ]

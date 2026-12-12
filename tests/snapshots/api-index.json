@@ -32,7 +32,7 @@
       "us": "USD, tax year 2026 (live via lifebynumbers.net)"
     },
     "ukExamDates": "results, timetable, deadlines, spec-changes for jcq, aqa, pearson, ocr, wjec-eduqas, sqa, ofqual, dfe; summer 2027 (final at all four boards), November 2026, summer 2026 as previous; verified 2026-10-04",
-    "ukGovProcess": "16 services, verified 2026-10-04",
+    "ukGovProcess": "16 services, verified 2026-12-12",
     "ukInflation": "CPI 3.6% and CPIH 3.7% (12 months to 2026-10), CPI index 144.9; annual CPI rates 2021–2025; verified 2026-12-06",
     "ukVehicleRules": "tax year 2026-27: 9 categories, verified 2026-10-04",
     "usInflation": "CPI-U 3.7% over the 12 months to 2026-09 (index 337.511, released 2026-10-14); verified 2026-12-06; next release 2026-12-10",
@@ -198,7 +198,7 @@
       }
     },
     "GET /api/uk/gov-process": {
-      "description": "UK government service facts verified 2026-10-04 against gov.uk: fees, processing times as stated, eligibility and required documents (each with the quoted sentence and source URL), the official start URL and dated changes since 2025.",
+      "description": "UK government service facts verified 2026-12-12 against gov.uk: fees, processing times as stated, eligibility and required documents (each with the quoted sentence and source URL), the official start URL and dated changes since 2025.",
       "example": "https://databutler.dev/api/uk/gov-process?service=passport",
       "params": {
         "service": "one of passport-renewal-adult, passport-child, driving-licence-renewal, provisional-licence, change-address, vehicle-tax-sorn, register-to-vote, register-birth, register-death, blue-badge, self-assessment, national-insurance-number, universal-credit, eu-settlement-scheme, evisa, eta, or an alias (passport, child-passport, brp, sorn, uc, euss, …); omit to list"
