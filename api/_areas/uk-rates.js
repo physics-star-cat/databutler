@@ -209,6 +209,12 @@ module.exports = {
       // The forms agents guess for the NI main rate and the upper threshold (reviewed 2026-10-31).
       'uk/national-insurance/main-rate': 'uk/national-insurance/employee-main-rate-pt-to-uel',
       'uk/national-insurance/upper-rate': 'uk/national-insurance/upper-earnings-limit',
+      // Keys agents asked for and missed, each with one unambiguous target (fact_lookup misses, reviewed 2026-12-23).
+      'uk/state-pension/new-state-pension': 'uk/state-pension/full-new-state-pension',
+      'uk/benefits/child-benefit-first-child': 'uk/child-benefit/eldest-or-only-child',
+      'uk/income-tax/isa-allowance': 'uk/isa/overall-isa-allowance',
+      'uk/income-tax/vat-standard-rate': 'uk/vat/standard-rate',
+      'uk/income-tax/capital-gains-tax-annual-exempt-amount': 'uk/capital-gains/annual-exempt-amount',
     },
     synonyms: { ni: 'national-insurance', pa: 'personal-allowance', nlw: 'national-living-wage', nmw: 'minimum-wage', cgt: 'capital-gains', sdlt: 'stamp-duty', ssp: 'statutory-sick-pay', smp: 'statutory-parental-pay' },
   },

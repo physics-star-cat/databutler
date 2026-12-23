@@ -247,6 +247,11 @@ module.exports = {
     effectiveTo: (n, f) => f.effectiveTo || null,
     periodStart: (y) => `${String(y).slice(0, 4)}-01-01`,
     expected: { changeCadence: 'annual', dates: ['01-01'] }, // v0.3: calendar-year figures and retirement limits move each 1 January
+    // The IRS's own wording for the two married filing statuses, which agents ask for (fact_lookup misses, reviewed 2026-12-23).
+    aliases: {
+      'us/income-tax/brackets-married-filing-jointly': 'us/income-tax/brackets-married-joint',
+      'us/income-tax/brackets-married-filing-separately': 'us/income-tax/brackets-married-separate',
+    },
     synonyms: { ss: 'social-security', '401k': '401k-elective-deferral' },
   },
 

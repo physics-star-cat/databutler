@@ -198,6 +198,26 @@ test('reviewed aliases (2026-10-31): NI main/upper rate and the VED expensive-ca
   }
 });
 
+test('reviewed aliases (2026-12-23): keys agents asked for and missed answer the fact they meant', () => {
+  const pairs = {
+    'uk/state-pension/new-state-pension': 'uk/state-pension/full-new-state-pension',
+    'uk/benefits/child-benefit-first-child': 'uk/child-benefit/eldest-or-only-child',
+    'uk/income-tax/isa-allowance': 'uk/isa/overall-isa-allowance',
+    'uk/income-tax/vat-standard-rate': 'uk/vat/standard-rate',
+    'uk/income-tax/capital-gains-tax-annual-exempt-amount': 'uk/capital-gains/annual-exempt-amount',
+    'us/income-tax/brackets-married-filing-jointly': 'us/income-tax/brackets-married-joint',
+    'us/income-tax/brackets-married-filing-separately': 'us/income-tax/brackets-married-separate',
+  };
+  for (const [alias, key] of Object.entries(pairs)) {
+    assert.ok(F.INDEX.has(key), `target ${key} exists`);
+    assert.ok(!F.INDEX.has(alias), `${alias} is not itself a key`);
+    assert.equal(F.ALIASES.get(alias), key);
+    assert.ok(F.INDEX.get(key).aliases.includes(alias), 'curated: listed on the record');
+    const r = F.getFact(alias);
+    assert.deepEqual([r.key, r.requestedKey], [key, alias]);
+  }
+});
+
 test('no fact key ends in a segment the host rewrites: vercel.json cleanUrls redirects /…/index to its parent (308), so such a key can never be served', () => {
   const bad = [...F.META.keys()].filter((k) => /\/index$|\.(html|json)$/.test(k));
   assert.deepEqual(bad, [], `rename these figures (2026-10-31: uk/cpi/index and us/cpi-u/index became index-level): ${bad.join(', ')}`);
