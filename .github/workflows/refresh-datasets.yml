@@ -1,4 +1,5 @@
-# Monthly refresh of the datasets that have a fetch script (no AI needed).
+# Refresh of the datasets that have a fetch script (no AI needed), on the 3rd and
+# 22nd of each month or on manual dispatch.
 #
 # Runs each script against its official source, lets the scripts append
 # changelog entries, regenerates derived files, runs the full test suite, and
@@ -11,10 +12,11 @@
 # US recalls and owner complaints (NHTSA ODI flat files, static.nhtsa.gov),
 # uk-inflation (ONS CPI/CPIH series) and us-inflation (BLS CPI-U API +
 # release); their per-figure diffs are appended by changelog.js --only <area>.
-# FR, JP and US run on the 3rd only (monthly), each in its own step that may fail
-# without stopping the rest: scripts/vehicles.js refuses to write a file more
-# than 10% smaller than the committed one, so a partial upstream answer leaves
-# the committed data in place and the failed step shows in the run.
+# FR, JP and US vehicle fetches run only on the 3rd and on manual dispatch.
+# Each source runs independently. The PR lists failed sources alongside the
+# successful updates, then the run fails if any source failed, even with no PR.
+# scripts/vehicles.js refuses to write a file more than 10% smaller than the
+# committed one, leaving the committed file in place.
 # Not covered: every page-read area (rates, policy rates, exam dates, vehicle
 # rules) — those are flagged by the weekly watcher cron and updated by hand
 # via docs/ADDING_AN_AREA.md.
@@ -42,14 +44,34 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Fetch
+      - name: Fetch software-eol
+        id: software_eol
+        continue-on-error: true
+        run: node scripts/software-eol.js
+
+      - name: Fetch calendar
+        id: calendar
+        continue-on-error: true
+        run: node scripts/calendar.js
+
+      - name: Fetch UK recalls (DVSA)
+        id: uk
+        continue-on-error: true
+        run: node scripts/vehicles.js uk
+
+      - name: Fetch UK inflation (ONS)
+        id: uk_inflation
+        continue-on-error: true
         run: |
           set -e
-          node scripts/software-eol.js
-          node scripts/calendar.js
-          node scripts/vehicles.js uk
           node scripts/uk-inflation.js
           node scripts/changelog.js --only uk-inflation
+
+      - name: Fetch US inflation (BLS)
+        id: us_inflation
+        continue-on-error: true
+        run: |
+          set -e
           node scripts/us-inflation.js
           node scripts/changelog.js --only us-inflation
 
@@ -75,6 +97,25 @@ jobs:
         continue-on-error: true
         timeout-minutes: 30
         run: node scripts/vehicles.js us
+
+      - name: List failed sources for the pull request and final status
+        run: |
+          report_failure() {
+            if [ "$1" = "failure" ]; then
+              echo "**$2 refresh failed.** $3"
+              echo
+            fi
+          }
+          {
+            report_failure "${{ steps.software_eol.outcome }}" "software-eol" "See the run log."
+            report_failure "${{ steps.calendar.outcome }}" "Calendar" "See the run log."
+            report_failure "${{ steps.uk.outcome }}" "UK recalls" "See the run log."
+            report_failure "${{ steps.uk_inflation.outcome }}" "UK inflation" "Check the fetch and changelog in the run log."
+            report_failure "${{ steps.us_inflation.outcome }}" "US inflation" "Check the fetch and changelog in the run log."
+            report_failure "${{ steps.fr.outcome }}" "French recalls" "The fetch failed or the drop guard refused the file. The committed file is unchanged."
+            report_failure "${{ steps.jp.outcome }}" "Japanese recalls and complaints" "The fetch failed or the drop guard refused the file. The committed file is unchanged."
+            report_failure "${{ steps.us.outcome }}" "US recalls and complaints" "The fetch failed or the drop guard refused a file. Any refused file is unchanged."
+          } > "$RUNNER_TEMP/failed-sources.md"
 
       - name: Regenerate derived files
         run: node scripts/sync-areas.js
@@ -115,9 +156,7 @@ jobs:
           {
             echo "Automated run of scripts/software-eol.js, scripts/calendar.js, scripts/vehicles.js uk (and fr/jp --fetch and us on the 3rd), scripts/uk-inflation.js and scripts/us-inflation.js."
             echo
-            if [ "${{ steps.fr.outcome }}" = "failure" ]; then echo "**French recalls not refreshed:** the fetch failed or was refused by the drop guard; see the run log. The committed file is unchanged."; echo; fi
-            if [ "${{ steps.jp.outcome }}" = "failure" ]; then echo "**Japanese recalls not refreshed:** the fetch failed or was refused by the drop guard; see the run log. The committed file is unchanged."; echo; fi
-            if [ "${{ steps.us.outcome }}" = "failure" ]; then echo "**US recalls/complaints not refreshed:** the fetch failed or was refused by the drop guard; see the run log. A file the guard refused is unchanged."; echo; fi
+            cat "$RUNNER_TEMP/failed-sources.md"
             if [ "$failing" = "0" ]; then
               echo "All tests passed in CI. Review the data/changelog.json additions (fill any blank notes), then merge to deploy.${signing}"
             else
@@ -129,3 +168,10 @@ jobs:
           title="Monthly dataset refresh $(date -u +%Y-%m-%d)"
           [ "$failing" = "0" ] || title="$title ($failing tests to update)"
           gh pr create --base master --head "$branch" --title "$title" --body-file "$RUNNER_TEMP/pr.md"
+
+      - name: Fail the run if any source failed
+        run: |
+          if [ -s "$RUNNER_TEMP/failed-sources.md" ]; then
+            cat "$RUNNER_TEMP/failed-sources.md"
+            exit 1
+          fi

@@ -78,14 +78,19 @@ test('data: verifiedDate, nextScheduledRefresh follows the cadence, every catego
   assert.match(DATA.licence, /is in the public domain/);
 });
 
-test('script: builds the committed figures from the saved BLS fixture, offline', () => {
-  const S = require('../scripts/us-inflation');
+function blsFixture() {
   const fs = require('node:fs');
   const path = require('node:path');
   const dir = path.join(__dirname, 'fixtures/us-inflation');
   const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
   const raw = { api: JSON.parse(read('api.json')), archive: read('archive.html'), schedule: read('schedule.txt'), releases: { '2026-10': read('release-2026-10.txt'), '2026-09': read('release-2026-09.txt'), '2026-08': read('release-2026-08.txt') } };
-  const built = S.buildFrom(raw, { fetched: read('fetched.txt').trim(), via: 'fixture' });
+  return { raw, options: { fetched: read('fetched.txt').trim(), via: 'fixture' } };
+}
+
+test('script: builds the committed figures from the saved BLS fixture, offline', () => {
+  const S = require('../scripts/us-inflation');
+  const { raw, options } = blsFixture();
+  const built = S.buildFrom(raw, options);
   assert.deepEqual(built.categories, DATA.categories, 'the committed categories are exactly what the script builds');
   assert.equal(built.nextScheduledRefresh, DATA.nextScheduledRefresh);
   assert.deepEqual(built.releaseSchedule, DATA.releaseSchedule);
@@ -100,6 +105,44 @@ test('script: builds the committed figures from the saved BLS fixture, offline',
   assert.equal(S.buildFrom(raw, { fetched: '2026-11-10', via: 'x' }).nextRelease.date, '2026-12-10');
   // A failed API request never becomes data.
   assert.throws(() => S.buildFrom({ ...raw, api: { status: 'REQUEST_NOT_PROCESSED', message: ['limit'] } }, { fetched: '2026-10-31', via: 'x' }), /status REQUEST_NOT_PROCESSED/);
+});
+
+function laggingArchive() {
+  const { raw, options } = blsFixture();
+  raw.archive = raw.archive.replace(/^.*October 2026 Consumer Price Index.*$/m, '');
+  raw.releases['2026-10'] = 'CONSUMER PRICE INDEX - OCTOBER 2026\n' + raw.releases['2026-10'];
+  return { raw, options };
+}
+
+test('script: the schedule supplies the date and URL when the newest archive link is missing', () => {
+  const { buildFrom } = require('../scripts/us-inflation');
+  const { raw, options } = laggingArchive();
+  assert.deepEqual(buildFrom(raw, options).latestRelease, {
+    referenceMonth: '2026-10',
+    date: '2026-11-10',
+    source: 'https://www.bls.gov/news.release/archives/cpi_11102026.htm',
+  });
+});
+
+test('script: a month missing from both the archive and schedule stops the build', () => {
+  const { buildFrom } = require('../scripts/us-inflation');
+  const { raw, options } = laggingArchive();
+  raw.schedule = raw.schedule.replace('October 2026 Nov. 10, 2026 08:30 AM', '');
+  assert.throws(() => buildFrom(raw, options), /October 2026.*archive.*schedule/);
+});
+
+test('script: a release found via the schedule must name the right reference month', () => {
+  const { buildFrom } = require('../scripts/us-inflation');
+  const { raw, options } = laggingArchive();
+  raw.releases['2026-10'] = raw.releases['2026-10'].replace('OCTOBER', 'SEPTEMBER');
+  assert.throws(() => buildFrom(raw, options), /expected release heading "CONSUMER PRICE INDEX - OCTOBER 2026"/);
+});
+
+test('script: a release found via the schedule must match its embargo date', () => {
+  const { buildFrom } = require('../scripts/us-inflation');
+  const { raw, options } = laggingArchive();
+  raw.releases['2026-10'] = raw.releases['2026-10'].replace('November 10', 'November 11');
+  assert.throws(() => buildFrom(raw, options), /release date 2026-11-11 ≠ schedule 2026-11-10/);
 });
 
 test('script: a year-ago month BLS never published (October 2025) takes the release figure, quoted as such', () => {

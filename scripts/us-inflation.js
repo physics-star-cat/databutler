@@ -17,7 +17,8 @@
  *   - the CPI release archive (https://www.bls.gov/bls/news-release/cpi.htm): which day each reference
  *     month was released, and the archived release itself, whose "Not seasonally adjusted CPI measures"
  *     sentence states the 12-month change and the index level;
- *   - the CPI release schedule (https://www.bls.gov/schedule/news_release/cpi.htm): the next release day.
+ *   - the CPI release schedule (https://www.bls.gov/schedule/news_release/cpi.htm): the next release day
+ *     and the release date for a month the archive hasn't linked yet.
  * BLS publications are in the public domain (https://www.bls.gov/bls/linksite.htm).
  *
  * The 12-month change is read from the release sentence and must equal the change computed from the two
@@ -130,6 +131,20 @@ function parseSchedule(text) {
   return out;
 }
 
+/** The archive list can lag behind the release itself. Its filenames use the publication date. */
+function resolveRelease(p, archive, schedule) {
+  const link = archive.get(p);
+  if (link) return link;
+  const row = schedule.find((s) => s.referenceMonth === p);
+  if (!row) throw new Error(`BLS: no release link for ${monthName(p)} in the archive and no date in the schedule`);
+  const [year, month, day] = row.date.split('-');
+  return { date: row.date, url: `https://www.bls.gov/news.release/archives/cpi_${month}${day}${year}.htm`, derived: true };
+}
+
+function releaseHeading(text) {
+  return text.match(/\bCONSUMER PRICE INDEX - [A-Z]+ \d{4}\b/)?.[0];
+}
+
 /**
  * Release text → { sentence, change, index, embargoDate }. The sentence is the release's own statement under
  * "Not seasonally adjusted CPI measures"; change is signed (decreased → negative).
@@ -170,13 +185,16 @@ function buildFrom(raw, { fetched, via }) {
   /** One reference month: index, release, 12-month change (release sentence, cross-checked with the indexes). */
   function month(p) {
     const item = monthly.get(p);
-    const rel = archive.get(p);
-    if (!rel) throw new Error(`${ARCHIVE}: no release link for ${monthName(p)}`);
+    const rel = resolveRelease(p, archive, schedule);
     const text = raw.releases && raw.releases[p];
     if (!text) throw new Error(`release text for ${p} (${rel.url}) missing`);
+    if (rel.derived) {
+      const expected = `CONSUMER PRICE INDEX - ${monthName(p).toUpperCase()}`;
+      if (releaseHeading(textOf(text)) !== expected) throw new Error(`${rel.url}: expected release heading "${expected}"`);
+    }
     const r = parseRelease(text);
     if (r.index !== item.value) throw new Error(`${rel.url}: index level ${r.index} ≠ API ${item.value} for ${p}`);
-    if (r.embargoDate && r.embargoDate !== rel.date) throw new Error(`${rel.url}: release date ${r.embargoDate} ≠ archive ${rel.date}`);
+    if (r.embargoDate && r.embargoDate !== rel.date) throw new Error(`${rel.url}: release date ${r.embargoDate} ≠ ${rel.derived ? 'schedule' : 'archive'} ${rel.date}`);
     const yearAgoKey = ym(Number(p.slice(0, 4)) - 1, Number(p.slice(5)));
     const yearAgo = monthly.get(yearAgoKey);
     const computed = indexValue(yearAgo) === null ? null : twelveMonth(indexValue(item), indexValue(yearAgo));
@@ -236,8 +254,7 @@ function buildFrom(raw, { fetched, via }) {
   const years = [...annual.keys()].filter((y) => Number(y) >= FIRST_AVERAGE && indexValue(annual.get(y)) !== null).sort();
   for (const y of years) {
     const a = annual.get(y);
-    const dec = archive.get(ym(y, 12));
-    if (!dec) throw new Error(`${ARCHIVE}: no December ${y} release (the annual average is published with it)`);
+    const dec = resolveRelease(ym(y, 12), archive, schedule); // The annual average comes out with December CPI.
     figures.push({
       key: `annual-average-${y}`,
       label: `CPI-U annual average ${y} (all items, U.S. city average, 1982-84=100)`,
@@ -265,7 +282,8 @@ function buildFrom(raw, { fetched, via }) {
     fetchedVia: via,
     verificationMethod:
       `The BLS Public Data API v2 (${API}, series ${SERIES}, ${FIRST_YEAR}–present with annual averages) gives every index level; ` +
-      `the CPI release archive (${ARCHIVE}) gives each reference month's release day and archived release; that release's ` +
+      `the CPI release archive (${ARCHIVE}) gives each reference month's release day and archived release (when the archive list has not yet ` +
+      "linked the newest release, its address is built from the scheduled release day and the release must name its reference month in its heading); that release's " +
       '"Not seasonally adjusted CPI measures" sentence gives the 12-month change and must state the same index level as the API ' +
       'and the same change as the two published index values (rounded to one decimal); ' +
       `the next release day is read from the schedule (${SCHEDULE}). Values are copied as published, never estimated.`,
@@ -329,7 +347,8 @@ function saveFixtures(dir, raw, fetched) {
     const t = textOf(html);
     const r = parseRelease(t);
     const e = t.match(/Transmission of material in this release is embargoed until [^,]*?, [A-Z][a-z]+ \d{1,2}, \d{4}/);
-    fs.writeFileSync(path.join(dir, `release-${p}.txt`), `${e ? e[0] : ''}\n${r.sentence}\n`);
+    const lines = [e?.[0], releaseHeading(t), r.sentence].filter(Boolean);
+    fs.writeFileSync(path.join(dir, `release-${p}.txt`), lines.join('\n') + '\n');
   }
   fs.writeFileSync(path.join(dir, 'fetched.txt'), `${fetched}\n`);
 }
@@ -346,11 +365,9 @@ async function loadRaw() {
   const api = await fetchApi(Number(fetched.slice(0, 4)));
   const archive = await get(ARCHIVE);
   const links = parseArchive(archive);
-  const releases = await releaseTexts(api, (p) => {
-    if (!links.get(p)) throw new Error(`${ARCHIVE}: no release link for ${monthName(p)}`);
-    return get(links.get(p).url);
-  });
   const schedule = await get(SCHEDULE);
+  const rows = parseSchedule(schedule);
+  const releases = await releaseTexts(api, (p) => get(resolveRelease(p, links, rows).url));
   const raw = { api, archive, schedule, releases };
   if (process.env.US_INFLATION_SAVE) saveFixtures(process.env.US_INFLATION_SAVE, raw, fetched);
   return { raw, fetched, via: `${API} (POST, series ${SERIES}), ${ARCHIVE} and the newest archived releases, ${SCHEDULE}` };
