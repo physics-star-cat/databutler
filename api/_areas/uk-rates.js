@@ -4,7 +4,7 @@
  * the API serves is the one api/_lib.js loads as RATES).
  */
 const { ratesLookup, RATES } = require('../_lib');
-const { BASE, slug, same, noteTemplate } = require('../_area_kit');
+const { BASE, slug, same, noteTemplate, nextDateAfter } = require('../_area_kit');
 
 const AREA = 'uk-rates';
 const taxYearStart = (taxYear) => `${String(taxYear).slice(0, 4)}-04-06`;
@@ -199,8 +199,14 @@ module.exports = {
     effectiveFrom: (d, f) => (PRIOR_YEAR_FIGURE(f) ? null : effectiveFrom(f, d.taxYear)),
     periodStart: taxYearStart,
     // v0.3 expected change: thresholds move each 6 April, minimum wages each 1 April; last year's rate is history.
-    expected: (r) => (r.period === null ? { changeCadence: 'irregular', dates: [] }
-      : { changeCadence: 'annual', dates: [r.key.startsWith('uk/minimum-wage/') ? '04-01' : '04-06'] }),
+    // A figure holds for the tax year that starts on its effectiveFrom, so the next day it can move is the 6 April
+    // (1 April) after that day. Counting from verifiedDate alone would call a 2027-28 figure read in March stale on
+    // the day it takes effect.
+    expected: (r) => {
+      if (r.period === null) return { changeCadence: 'irregular', dates: [] };
+      const from = r.effectiveFrom && r.effectiveFrom > r.verifiedDate ? r.effectiveFrom : r.verifiedDate;
+      return { changeCadence: 'annual', nextExpectedChange: nextDateAfter(from, [r.key.startsWith('uk/minimum-wage/') ? '04-01' : '04-06']) };
+    },
     // Reviewed short forms for the keys whose labels carry a parenthetical.
     aliases: {
       'uk/national-insurance/primary-threshold': 'uk/national-insurance/primary-threshold-employee-pays-above-this',

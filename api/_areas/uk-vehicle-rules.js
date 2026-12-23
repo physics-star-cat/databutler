@@ -19,7 +19,7 @@
  * Contract: api/_areas/README.md. Playbook: docs/ADDING_AN_AREA.md.
  */
 const DATA = require('../../data/uk-vehicle-rules/2026-27.json');
-const { BASE, diffCategories, categoriesLookup, noteTemplate } = require('../_area_kit');
+const { BASE, diffCategories, categoriesLookup, noteTemplate, nextDateAfter } = require('../_area_kit');
 
 const AREA = 'uk-vehicle-rules';
 const CADENCE_DAYS = null; // calendar-driven: VED rates change on 1 April; nextScheduledRefresh is set by hand in the data file (2027-04-01 first); freshness turns due from that day
@@ -191,7 +191,13 @@ module.exports = {
     periodStart: vedYearStart,
     // v0.3 expected change: VED rates and the historic exemption move each 1 April with the Finance Act; MOT fees and
     // penalties change by fee order or statute on no fixed date (fees are `irregular` in spec §4), so they name none.
-    expected: (r) => (/^uk\/(ved-|historic\/)/.test(r.key) ? { changeCadence: 'annual', dates: ['04-01'] } : { changeCadence: 'irregular', dates: [] }),
+    // A rate holds for the year that starts on its effectiveFrom, so next April's rates entered in March are counted
+    // from the day they take effect, not from the day they were read.
+    expected: (r) => {
+      if (!/^uk\/(ved-|historic\/)/.test(r.key)) return { changeCadence: 'irregular', dates: [] };
+      const from = r.effectiveFrom && r.effectiveFrom > r.verifiedDate ? r.effectiveFrom : r.verifiedDate;
+      return { changeCadence: 'annual', nextExpectedChange: nextDateAfter(from, ['04-01']) };
+    },
     // The 12-month Direct Debit total is served under the gov.uk wording ("12 monthly"); the guessable form is an alias.
     aliases: { 'uk/ved-expensive-car/standard-plus-supplement-12-month-direct-debit': 'uk/ved-expensive-car/standard-plus-supplement-12-monthly-direct-debit-total' },
     synonyms: { ved: 'ved-standard', 'road-tax': 'ved-standard', 'car-tax': 'ved-standard', 'zero emission': '0g-km', 'zero-emission': '0g-km' },

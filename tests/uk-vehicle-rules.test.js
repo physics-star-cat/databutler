@@ -201,6 +201,18 @@ test('changelog: the area is listed; a first commit records what the data says (
   }
 });
 
+test('facts: VED and historic exemptions roll forward each April while MOT fees stay irregular', () => {
+  const { expected } = AREA_MODULE.facts;
+  const upcoming = { period: '2027-28', effectiveFrom: '2027-04-01', verifiedDate: '2027-03-20' };
+  for (const key of ['uk/ved-standard/standard-rate-12-month', 'uk/ved-first-year/co2-0g-km', 'uk/historic/tax-exemption-built-before']) {
+    assert.deepEqual(expected({ key, ...upcoming }), { changeCadence: 'annual', nextExpectedChange: '2028-04-01' }, key);
+    const current = { key, period: '2026-27', effectiveFrom: '2026-04-01', verifiedDate: '2026-12-01' };
+    assert.deepEqual(expected(current), { changeCadence: 'annual', nextExpectedChange: '2027-04-01' }, key);
+    assert.deepEqual(expected({ ...current, effectiveFrom: '2025-04-01' }), { changeCadence: 'annual', nextExpectedChange: '2027-04-01' }, key);
+  }
+  assert.deepEqual(expected({ key: 'uk/mot/max-fee-car', ...upcoming }), { changeCadence: 'irregular', dates: [] });
+});
+
 test('freshness: fresh before nextScheduledRefresh, due from that day, overdue after the window', () => {
   const next = DATA.nextScheduledRefresh;
   if (CADENCE !== null) assert.equal(freshnessFor(AREA, day(DATA.verifiedDate)).staleness, 'fresh');
