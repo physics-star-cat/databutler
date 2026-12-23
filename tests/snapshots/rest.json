@@ -820,16 +820,16 @@
         2027,
         2028
       ],
-      "verifiedDate": "2026-12-06",
+      "verifiedDate": "2026-12-23",
       "usage": "pass country=<code or name> and kind=holidays|tax-year|dst; year (one of the years listed) and region (a UK nation, a German Land code or name, metropole|alsace-moselle) are optional",
       "source": "https://www.gov.uk/bank-holidays",
       "freshness": {
-        "verifiedDate": "2026-12-06",
-        "nextScheduledRefresh": "2027-01-10"
+        "verifiedDate": "2026-12-23",
+        "nextScheduledRefresh": "2027-01-27"
       },
       "cite": {
         "url": "https://databutler.dev/r/calendar",
-        "text": "databutler.dev, verified 2026-12-06 against https://www.gov.uk/bank-holidays"
+        "text": "databutler.dev, verified 2026-12-23 against https://www.gov.uk/bank-holidays"
       }
     }
   },
@@ -1011,22 +1011,22 @@
       "note": "Verified reference data for AI agents (UK, US and German rates, exam specs, provenance, statistics, vehicles, software support, policy rates). Every figure carries source + verifiedDate.",
       "area": "uk-inflation",
       "jurisdiction": "United Kingdom",
-      "verifiedDate": "2026-12-06",
+      "verifiedDate": "2026-12-23",
       "categories": {
         "cpi": "Consumer Prices Index (CPI)",
         "cpih": "Consumer Prices Index including owner occupiers' housing costs (CPIH)"
       },
       "usage": "pass category=<key> for figures",
-      "referenceMonth": "2026-10",
-      "releaseDate": "2026-11-18",
-      "nextRelease": "2026-12-16",
+      "referenceMonth": "2026-11",
+      "releaseDate": "2026-12-16",
+      "nextRelease": "2027-01-20",
       "freshness": {
-        "verifiedDate": "2026-12-06",
-        "nextScheduledRefresh": "2026-12-16"
+        "verifiedDate": "2026-12-23",
+        "nextScheduledRefresh": "2027-01-20"
       },
       "cite": {
         "url": "https://databutler.dev/r/uk-inflation",
-        "text": "databutler.dev, verified 2026-12-06"
+        "text": "databutler.dev, verified 2026-12-23"
       }
     }
   },
@@ -1038,28 +1038,28 @@
       "note": "Verified reference data for AI agents (UK, US and German rates, exam specs, provenance, statistics, vehicles, software support, policy rates). Every figure carries source + verifiedDate.",
       "area": "us-inflation",
       "jurisdiction": "United States (U.S. city average; all urban consumers, about 90% of the population)",
-      "verifiedDate": "2026-12-06",
+      "verifiedDate": "2026-12-23",
       "categories": {
         "cpi-u": "Consumer Price Index for All Urban Consumers (CPI-U), all items, U.S. city average, not seasonally adjusted"
       },
       "usage": "pass category=<key> for figures",
       "latestRelease": {
-        "referenceMonth": "2026-10",
-        "date": "2026-11-10",
-        "source": "https://www.bls.gov/news.release/archives/cpi_11102026.htm"
-      },
-      "nextRelease": {
         "referenceMonth": "2026-11",
         "date": "2026-12-10",
+        "source": "https://www.bls.gov/news.release/archives/cpi_12102026.htm"
+      },
+      "nextRelease": {
+        "referenceMonth": "2026-12",
+        "date": "2027-01-13",
         "source": "https://www.bls.gov/schedule/news_release/cpi.htm"
       },
       "freshness": {
-        "verifiedDate": "2026-12-06",
-        "nextScheduledRefresh": "2026-12-10"
+        "verifiedDate": "2026-12-23",
+        "nextScheduledRefresh": "2027-01-13"
       },
       "cite": {
         "url": "https://databutler.dev/r/us/inflation",
-        "text": "databutler.dev, verified 2026-12-06 against https://www.bls.gov/news.release/archives/cpi_11102026.htm"
+        "text": "databutler.dev, verified 2026-12-23 against https://www.bls.gov/news.release/archives/cpi_12102026.htm"
       }
     }
   },
@@ -1276,10 +1276,10 @@
       "since": null,
       "dateRange": {
         "from": "2016-01-04",
-        "to": "2026-12-02"
+        "to": "2026-12-21"
       },
       "launchDateFrom": "2016-01-01",
-      "verifiedDate": "2026-12-06",
+      "verifiedDate": "2026-12-23",
       "source": "https://www.check-vehicle-recalls.service.gov.uk/",
       "dataset": "DVSA vehicle safety recalls — bulk download (RecallsFile.csv, \"all recalls since 1992\")",
       "datasetUrl": "https://www.check-vehicle-recalls.service.gov.uk/documents/RecallsFile.csv",
@@ -2167,22 +2167,22 @@
         "link": "link opens the GOV.UK recall checker at make / model / build year, which lists this recall among any others for that year."
       },
       "freshness": {
-        "verifiedDate": "2026-12-06",
-        "nextScheduledRefresh": "2027-01-06",
+        "verifiedDate": "2026-12-23",
+        "nextScheduledRefresh": "2027-01-23",
         "v": "freshness/0.1",
-        "verified": "2026-12-06",
+        "verified": "2026-12-23",
         "cadence": "continuous",
-        "next": "2027-01-06",
+        "next": "2027-01-23",
         "origin": "source",
         "at": "2026-10-04T12:00:00Z",
         "score": 100,
         "band": "current",
-        "until": "2027-01-05",
-        "tag": "FRESH: 100 [v2026-12-06 n2027-01-06]"
+        "until": "2027-01-22",
+        "tag": "FRESH: 100 [v2026-12-23 n2027-01-23]"
       },
       "cite": {
         "url": "https://databutler.dev/r/vehicles/uk/recalls?make=vauxhall&model=corsa",
-        "text": "databutler.dev, verified 2026-12-06 against https://www.check-vehicle-recalls.service.gov.uk/; FRESH: 100 [v2026-12-06 n2027-01-06]"
+        "text": "databutler.dev, verified 2026-12-23 against https://www.check-vehicle-recalls.service.gov.uk/; FRESH: 100 [v2026-12-23 n2027-01-23]"
       }
     }
   },
@@ -3080,8 +3080,8 @@
         "eol": "2029-04-30",
         "lts": false,
         "ltsFrom": "2026-10-28",
-        "latest": "26.14.0",
-        "latestReleaseDate": "2026-11-30",
+        "latest": "26.15.1",
+        "latestReleaseDate": "2026-12-17",
         "activeSupportEnds": "2027-10-27"
       },
       "newestSupportedLts": {
@@ -3091,14 +3091,14 @@
         "eol": "2028-04-30",
         "lts": true,
         "ltsFrom": "2025-10-28",
-        "latest": "24.23.0",
-        "latestReleaseDate": "2026-11-30",
+        "latest": "24.24.0",
+        "latestReleaseDate": "2026-12-09",
         "activeSupportEnds": "2026-10-20"
       },
-      "recommendation": "Node.js 18 reached end of life on 2025-04-30, <days> days before <today>; no further security fixes are published for it. The newest supported LTS cycle is Node.js 24 (latest 24.23.0, supported until 2028-04-30).",
+      "recommendation": "Node.js 18 reached end of life on 2025-04-30, <days> days before <today>; no further security fixes are published for it. The newest supported LTS cycle is Node.js 24 (latest 24.24.0, supported until 2028-04-30).",
       "asOf": "<today>",
       "source": "https://endoflife.date/nodejs",
-      "verifiedDate": "2026-12-06",
+      "verifiedDate": "2026-12-23",
       "definitions": {
         "supported": "true while the cycle has not reached its eol date (or has no eol date set) as of asOf; security fixes are still published",
         "eol": "end of life — the date security updates stop under standard support, as endoflife.date records it from the vendor; null when no date is set",
@@ -3118,16 +3118,16 @@
         "api": "https://endoflife.date/api/nodejs.json",
         "repository": "https://github.com/endoflife-date/endoflife.date",
         "licence": "MIT License",
-        "fetched": "2026-12-06T21:24:25.481Z",
-        "verifiedDate": "2026-12-06"
+        "fetched": "2026-12-23T10:40:35.537Z",
+        "verifiedDate": "2026-12-23"
       },
       "freshness": {
-        "verifiedDate": "2026-12-06",
-        "nextScheduledRefresh": "2027-01-10"
+        "verifiedDate": "2026-12-23",
+        "nextScheduledRefresh": "2027-01-27"
       },
       "cite": {
         "url": "https://databutler.dev/r/software-eol/status?product=nodejs&version=18.19.0",
-        "text": "databutler.dev, verified 2026-12-06 against https://endoflife.date/nodejs"
+        "text": "databutler.dev, verified 2026-12-23 against https://endoflife.date/nodejs"
       }
     }
   },
@@ -3166,25 +3166,25 @@
         "effectiveFrom": "2025-12-18"
       },
       "latestDecision": {
-        "date": "2026-11-05",
-        "outcome": "raised to 4%",
-        "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026"
+        "date": "2026-12-17",
+        "outcome": "held at 4%",
+        "source": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026"
       },
-      "nextDecision": "2026-12-17",
+      "nextDecision": "2027-02-04",
       "decisionsPerYear": 8,
       "source": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate",
       "decisionSource": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026",
       "historySource": "https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp",
-      "verifiedDate": "2026-12-12",
+      "verifiedDate": "2026-12-23",
       "notes": "Bank Rate takes effect on the day the decision is published. The Bank Rate page also shows the current CPI inflation rate, which updates monthly, so a change on that page is not necessarily a Bank Rate change — the history table in historySource is the check.",
       "unit": "% per annum",
       "freshness": {
-        "verifiedDate": "2026-12-12",
-        "nextScheduledRefresh": "2027-01-26"
+        "verifiedDate": "2026-12-23",
+        "nextScheduledRefresh": "2027-02-06"
       },
       "cite": {
         "url": "https://databutler.dev/r/policy-rates?bank=boe",
-        "text": "databutler.dev, verified 2026-12-12 against https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate"
+        "text": "databutler.dev, verified 2026-12-23 against https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate"
       }
     }
   },
@@ -3215,12 +3215,12 @@
         "commercial lending, mortgage or savings rates"
       ],
       "freshness": {
-        "verifiedDate": "2026-12-12",
-        "nextScheduledRefresh": "2027-01-26"
+        "verifiedDate": "2026-12-23",
+        "nextScheduledRefresh": "2027-02-06"
       },
       "cite": {
         "url": "https://databutler.dev/r/policy-rates?bank=boj",
-        "text": "databutler.dev, verified 2026-12-12"
+        "text": "databutler.dev, verified 2026-12-23"
       }
     }
   },

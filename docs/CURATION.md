@@ -241,6 +241,11 @@ Re-verified 2026-12-12 (two moves, three changelog entries; six weeks late: the 
 - ECB (hold, no entry): key-rates table still 16 September 2.50 / 2.65 / 2.90; the 2026 decisions list ends at 29 October; calendar shows the next monetary policy meeting on 16–17 December 2026.
 - `tests/policy-rates.test.js` had only ever seen the first-run changelog; it now accepts later entries per figure. `tests/source-checks.test.js` no longer assumes the BoE decides alone on its day (BoE and ECB both decide on 17 December 2026).
 - Run `node scripts/changelog.js --only policy-rates`, not the bare command: the bare run re-hashes every area's watched sources and resets the Monday watcher's baseline for all of them.
+
+Re-verified 2026-12-23 (one move, three changelog entries; all three banks fetched with curl, UA `databutler-curation/1.0`; the ECB and Bank of England pages were also read independently by a second reader, which returned the same figures and sentences):
+- ECB: key-rates table top row "2026 23 Dec. 2.75 / 2.90 / 3.15", row below "2026 16 Sep. 2.50 / 2.65 / 2.90". Decision of 17 December 2026 (`ecb.mp261217~97b834c192.en.html`): "Accordingly, the interest rates on the deposit facility, the main refinancing operations and the marginal lending facility will be increased to 2.75%, 2.90% and 3.15% respectively, with effect from 23 December 2026." Calendar: next monetary policy meeting 3–4 February 2027. The record served the September levels on 23 December until this refresh, the day the new ones took effect.
+- Bank of England (hold, no entry): Bank Rate page "Current Bank Rate 4%", "Next due: 4 February 2027"; history table still "05 Nov 26 → 4.00". Decision page `…/monetary-policy-summary-and-minutes/2026/december-2026`, published 17 December 2026: "At its meeting ending on 16 December 2026, the Monetary Policy Committee (MPC) voted by a majority of 5-4 to maintain Bank Rate at 4%."
+- Fed (no decision since 9 December): open-market table 2026 still "December 10 | +25 | 4.00-4.25"; calendar: next meeting 26–27 January 2027.
 - BoE: Bank Rate page "Current Bank Rate 3.75%", "Next due: 5 November 2026".
 
 ## Expansion queue (exams)
@@ -1601,3 +1606,5 @@ the excerpts the parsers read are committed in `tests/fixtures/us-inflation/`.
 - Known trap: the October 2026 release (2026-11-10) has no published October 2025 index to compute against, so the
   script takes the release's own 12-month sentence alone and says so in the quote; it still stops if the release's
   index level differs from the API's.
+
+Refreshed 2026-12-23 (November 2026: index 336.040, 12-month change 3.7%, release of 10 December 2026). The scheduled run of 22 December failed because the BLS archive list (`/bls/news-release/cpi.htm`) still ended at October although the November release was already at its archive address (`/news.release/archives/cpi_12102026.htm`). The script now builds that address from the release schedule when the list lags, and a release reached that way must carry its reference month in its heading ("CONSUMER PRICE INDEX - NOVEMBER 2026") and the scheduled day in its embargo line. The saved fixture is the BLS as fetched on 2026-12-23, so it exercises that path.

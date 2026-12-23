@@ -335,7 +335,7 @@ Front-door placement (Data Butler): `get_fact` and `resolve_fact` join the hub t
     "url": "https://databutler.dev/"
   },
   "conformance": "L3",
-  "updated": "2026-12-12",
+  "updated": "2026-12-23",
   "facts": {
     "count": 749,
     "get": "https://databutler.dev/f/{key}",
@@ -343,7 +343,7 @@ Front-door placement (Data Butler): `get_fact` and `resolve_fact` join the hub t
     "batch": "https://databutler.dev/f?keys={keys}",
     "resolve": "https://databutler.dev/f/resolve?q={q}",
     "index": "https://databutler.dev/f",
-    "digest": "sha256:e423c7e79a1e53263c836637b68f05c9d96ec41016d13c787e2dc3829ff34113",
+    "digest": "sha256:7ef15f17b4dddf99d07d98df2e79c66422e8607f31f6642241475281403a165a",
     "filtering": "server",
     "examples": [
       "uk/income-tax/personal-allowance",
@@ -371,7 +371,7 @@ Front-door placement (Data Butler): `get_fact` and `resolve_fact` join the hub t
         "www.sqa.org.uk",
         "www.wjec.co.uk"
       ],
-      "digest": "sha256:96549a654dd1188a27e1d1767a45144bac80965f072f169d82df4b4f633e9a0c"
+      "digest": "sha256:118230bfcf61fd78e41aa7ef3cfa73f2bae0adb2aca0a663bb9fbf209950fbe6"
     },
     {
       "name": "us",
@@ -389,7 +389,7 @@ Front-door placement (Data Butler): `get_fact` and `resolve_fact` join the hub t
         "www.medicare.gov",
         "www.ssa.gov"
       ],
-      "digest": "sha256:0137d291491028275b74a94e2b78ae9ad3e751a58a8d7827f10cbf16fad43e0b"
+      "digest": "sha256:ee198e34d4fc76046af97f706d57eb481773e96bfb141b87445c07495721be79"
     },
     {
       "name": "de",
@@ -415,7 +415,7 @@ Front-door placement (Data Butler): `get_fact` and `resolve_fact` join the hub t
       "authorities": [
         "www.ecb.europa.eu"
       ],
-      "digest": "sha256:5bf28d34337e35312092d272b7958198d753bb22400e10f9e745333766bd67bf"
+      "digest": "sha256:d1b8e399dbf7c3d7f8ee9fd40f42a38042b1f9248694b20d48245cba8df361bf"
     },
     {
       "name": "jp",

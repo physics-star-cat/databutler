@@ -68,13 +68,20 @@ test('data: three banks, every figure with an official source, decision page and
   }
   assert.ok(figure('fed', 'target-range-lower') < figure('fed', 'target-range-upper'));
   assert.ok(figure('ecb', 'deposit-facility') < figure('ecb', 'main-refinancing') && figure('ecb', 'main-refinancing') < figure('ecb', 'marginal-lending'), 'ECB corridor');
-  // The levels read from the banks' pages, last on 2026-12-12 (docs/CURATION.md verification log) — update with the data file.
+  // All three banks were verified on 2026-12-23, when the ECB's 25 basis point increase took effect.
+  assert.equal(POLICY.verifiedDate, '2026-12-23');
+  assert.equal(POLICY.nextScheduledRefresh, '2027-02-06');
+  for (const bank of BANKS) assert.equal(POLICY.banks[bank].verifiedDate, POLICY.verifiedDate, bank);
   assert.equal(figure('boe', 'bank-rate'), 4.0);
   assert.deepEqual([figure('fed', 'target-range-lower'), figure('fed', 'target-range-upper')], [4.0, 4.25]);
-  assert.deepEqual(['deposit-facility', 'main-refinancing', 'marginal-lending'].map((k) => figure('ecb', k)), [2.5, 2.65, 2.9]);
-  assert.equal(POLICY.banks.boe.effectiveFrom, '2026-11-05'); assert.equal(POLICY.banks.boe.nextDecision, '2026-12-17');
+  assert.deepEqual(['deposit-facility', 'main-refinancing', 'marginal-lending'].map((k) => figure('ecb', k)), [2.75, 2.9, 3.15]);
+  assert.deepEqual(POLICY.banks.ecb.previous.figures.map((f) => f.value), [2.5, 2.65, 2.9]);
+  assert.equal(POLICY.banks.ecb.previous.effectiveFrom, '2026-09-16');
+  assert.equal(POLICY.banks.boe.effectiveFrom, '2026-11-05'); assert.equal(POLICY.banks.boe.nextDecision, '2027-02-04');
+  assert.equal(POLICY.banks.boe.latestDecision.date, '2026-12-17');
+  assert.equal(POLICY.banks.boe.latestDecision.outcome, 'held at 4%');
   assert.equal(POLICY.banks.fed.effectiveFrom, '2026-12-10'); assert.equal(POLICY.banks.fed.decisionDate, '2026-12-09');
-  assert.equal(POLICY.banks.ecb.effectiveFrom, '2026-09-16'); assert.equal(POLICY.banks.ecb.decisionDate, '2026-09-10');
+  assert.equal(POLICY.banks.ecb.effectiveFrom, '2026-12-23'); assert.equal(POLICY.banks.ecb.decisionDate, '2026-12-17');
 });
 
 /* ---------------- registry, server, annotations ---------------- */
@@ -270,7 +277,7 @@ const POLICY_ENTRY_KEYS = ['area', 'key', 'label', 'from', 'to', 'unit', 'bank',
 test('changelog: policy-rates is an area; each figure\'s newest entry records the bank\'s last change, previous → current, from the decision page', () => {
   assert.ok(CHANGELOG_AREAS.includes('policy-rates'));
   const all = CHANGELOG.filter((e) => e.area === 'policy-rates');
-  // Six entries from the first run (2026-10-03), then one per figure that moved: BoE 2026-11-05, Fed 2026-12-10.
+  // After six entries on 2026-10-03, moves took effect for the BoE on 2026-11-05, Fed on 2026-12-10 and ECB on 2026-12-23.
   const newest = new Map();
   for (const e of all) { const cur = newest.get(e.key); if (!cur || e.effectiveFrom > cur.effectiveFrom) newest.set(e.key, e); }
   for (const e of all) assert.deepEqual(Object.keys(e), POLICY_ENTRY_KEYS, e.key);
@@ -325,7 +332,7 @@ test('diffPolicyRates: first run uses each bank\'s previous block; later runs re
   delete smaller.banks.fed;
   smaller.banks.boj = { name: 'Bank of Japan', figures: [{ key: 'policy-rate', label: 'Policy rate', value: 1, unit: '%' }], previous: { figures: [{ key: 'policy-rate', label: 'Policy rate', value: 0.75, unit: '%' }], effectiveFrom: '2026-01-01' }, effectiveFrom: '2026-07-01', decisionDate: '2026-06-30', source: 'https://www.boj.or.jp/', verifiedDate: '2026-10-03' };
   const d = diffPolicyRates(POLICY, smaller);
-  assert.deepEqual(d.map((e) => [e.key, e.from, e.to]).sort(), [['boj/policy-rate', 0.75, 1], ['ecb/main-refinancing', 2.65, null], ['ecb/marginal-lending', 2.9, null], ['fed/target-range-lower', 4, null], ['fed/target-range-upper', 4.25, null]]);
+  assert.deepEqual(d.map((e) => [e.key, e.from, e.to]).sort(), [['boj/policy-rate', 0.75, 1], ['ecb/main-refinancing', 2.9, null], ['ecb/marginal-lending', 3.15, null], ['fed/target-range-lower', 4, null], ['fed/target-range-upper', 4.25, null]]);
   assert.equal(d.find((e) => e.key === 'boj/policy-rate').source, 'https://www.boj.or.jp/', 'decisionSource falls back to source');
 });
 

@@ -198,23 +198,23 @@
   {
     "url": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate",
     "updatedAt": null,
-    "bodyHash": "89449ddff20ea841",
+    "bodyHash": "8ba08b1ff876b568",
     "via": "html",
-    "checkedAt": "2026-12-12"
+    "checkedAt": "2026-12-23"
   },
   {
     "url": "https://www.federalreserve.gov/monetarypolicy/openmarket.htm",
     "updatedAt": null,
     "bodyHash": "2dd6e2f705a771f5",
     "via": "html",
-    "checkedAt": "2026-12-12"
+    "checkedAt": "2026-12-23"
   },
   {
     "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
     "updatedAt": null,
-    "bodyHash": "4b2d0042bf3a900d",
+    "bodyHash": "575f6b9f18308cc0",
     "via": "html",
-    "checkedAt": "2026-12-12"
+    "checkedAt": "2026-12-23"
   },
   {
     "url": "https://www.irs.gov/newsroom/news-releases-for-current-month",
@@ -1011,43 +1011,43 @@
   {
     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
     "updatedAt": null,
-    "bodyHash": "10d7e475e69b7c25",
+    "bodyHash": "fdda43346fc1e507",
     "via": "html",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-23"
   },
   {
     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23",
     "updatedAt": null,
-    "bodyHash": "b7d3ec2bce358078",
+    "bodyHash": "f930ee27c0153fc6",
     "via": "html",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-23"
   },
   {
     "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l55o/mm23",
     "updatedAt": null,
-    "bodyHash": "1e87638f6e70c2fd",
+    "bodyHash": "7d7fa2b5bfd69eef",
     "via": "html",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-23"
   },
   {
     "url": "https://data.bls.gov/timeseries/CUUR0000SA0",
     "updatedAt": null,
-    "bodyHash": "bfac9380004d255f",
+    "bodyHash": "8aef18449d82ca7d",
     "via": "html",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-23"
   },
   {
-    "url": "https://www.bls.gov/news.release/archives/cpi_10142026.htm",
+    "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
     "updatedAt": null,
-    "bodyHash": "158374c53ba57d67",
+    "bodyHash": "b40e0fb9d0b64569",
     "via": "html",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-23"
   },
   {
     "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
     "updatedAt": null,
     "bodyHash": "554ac417bcbd6e25",
     "via": "html",
-    "checkedAt": "2026-12-06"
+    "checkedAt": "2026-12-23"
   }
 ]

@@ -48,7 +48,7 @@ test('data: verifiedDate, nextScheduledRefresh follows the cadence, every catego
     assert.ok(Array.isArray(c.figures) && c.figures.length, `${k} figures`);
     for (const f of c.figures) assert.ok(f.label && f.value !== undefined, `${k} figure`);
   }
-  // Pinned from the ONS series JSON (release of 18 November 2026, reference month October 2026; re-read from the ONS on 2026-12-06), docs/CURATION.md.
+  // The ONS series fetched on 2026-12-23 cover November 2026, released on 16 December 2026.
   const fig = (cat, key) => DATA.categories[cat].figures.find((f) => f.key === key);
   const pin = (cat, key, value, period, effectiveFrom) => {
     const f = fig(cat, key);
@@ -60,22 +60,22 @@ test('data: verifiedDate, nextScheduledRefresh follows the cadence, every catego
     assert.ok(f.quote.startsWith('CPI'), `${cat}/${key} quotes the ONS series line`);
     return f;
   };
-  assert.equal(pin('cpi', 'annual-rate', 3.6, '2026-10', '2026-11-18').quote, 'CPI ANNUAL RATE 00: ALL ITEMS 2015=100, 2026 OCT: 3.6');
+  assert.equal(pin('cpi', 'annual-rate', 3.6, '2026-11', '2026-12-16').quote, 'CPI ANNUAL RATE 00: ALL ITEMS 2015=100, 2026 NOV: 3.6');
   assert.deepEqual(fig('cpi', 'annual-rate').previous, {
-    value: 3.5, period: '2026-09', effectiveFrom: '2026-10-21',
-    source: 'https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23', quote: 'CPI ANNUAL RATE 00: ALL ITEMS 2015=100, 2026 SEP: 3.5',
+    value: 3.6, period: '2026-10', effectiveFrom: '2026-11-18',
+    source: 'https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23', quote: 'CPI ANNUAL RATE 00: ALL ITEMS 2015=100, 2026 OCT: 3.6',
   });
-  assert.equal(pin('cpi', 'index-level', 144.9, '2026-10', '2026-11-18').unit, 'index, 2015=100');
-  assert.equal(fig('cpi', 'index-level').previous.value, 144.1);
-  assert.equal(pin('cpih', 'annual-rate', 3.7, '2026-10', '2026-11-18').quote, 'CPIH ANNUAL RATE 00: ALL ITEMS 2015=100, 2026 OCT: 3.7');
-  assert.equal(fig('cpih', 'annual-rate').previous.value, 3.6);
+  assert.equal(pin('cpi', 'index-level', 144.5, '2026-11', '2026-12-16').unit, 'index, 2015=100');
+  assert.equal(fig('cpi', 'index-level').previous.value, 144.9);
+  assert.equal(pin('cpih', 'annual-rate', 3.6, '2026-11', '2026-12-16').quote, 'CPIH ANNUAL RATE 00: ALL ITEMS 2015=100, 2026 NOV: 3.6');
+  assert.equal(fig('cpih', 'annual-rate').previous.value, 3.7);
   pin('cpi', 'annual-average-2021', 2.6, '2021', '2022-01-19');
   pin('cpi', 'annual-average-2022', 9.1, '2022', '2023-01-18');
   pin('cpi', 'annual-average-2023', 7.3, '2023', '2024-01-17');
   pin('cpi', 'annual-average-2024', 2.5, '2024', '2025-01-15');
   assert.equal(pin('cpi', 'annual-average-2025', 3.4, '2025', '2026-01-21').quote, 'CPI ANNUAL RATE 00: ALL ITEMS 2015=100, 2025: 3.4');
-  assert.equal(DATA.releaseDate, '2026-11-18');
-  assert.equal(DATA.nextRelease, '2026-12-16');
+  assert.equal(DATA.releaseDate, '2026-12-16');
+  assert.equal(DATA.nextRelease, '2027-01-20');
   assert.equal(DATA.nextScheduledRefresh, DATA.nextRelease);
   assert.match(DATA.licence, /Open Government Licence v3\.0/);
 });
@@ -105,12 +105,12 @@ test('facts: uk/cpi/* and uk/cpih/* records with period, previous, scheduled nex
   assert.equal(r.key, 'uk/cpi/annual-rate');
   assert.equal(r.value, 3.6);
   assert.equal(r.unit, '%');
-  assert.equal(r.period, '2026-10');
-  assert.equal(r.effectiveFrom, '2026-11-18');
+  assert.equal(r.period, '2026-11');
+  assert.equal(r.effectiveFrom, '2026-12-16');
   assert.equal(r.changeCadence, 'scheduled');
-  assert.equal(r.nextExpectedChange, '2026-12-16');
-  assert.deepEqual({ value: r.previous.value, period: r.previous.period }, { value: 3.5, period: '2026-09' });
-  assert.equal(get('uk/cpih/annual-rate').value, 3.7);
+  assert.equal(r.nextExpectedChange, '2027-01-20');
+  assert.deepEqual({ value: r.previous.value, period: r.previous.period }, { value: 3.6, period: '2026-10' });
+  assert.equal(get('uk/cpih/annual-rate').value, 3.6);
   assert.equal(get('uk/cpi/index-level').unit, 'index, 2015=100');
   assert.equal(get('uk/cpi/index-level').changeCadence, 'scheduled', 'the monthly index moves on release day like the rate');
   assert.equal(get('uk/cpi/index-level').nextExpectedChange, DATA.nextRelease, 'index-level: nextExpectedChange');
