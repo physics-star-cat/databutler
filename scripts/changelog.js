@@ -148,7 +148,14 @@ function stampRefresh(file, data, area) {
   const due = plusDays(data.verifiedDate, ds.cadenceDays);
   if (data.nextScheduledRefresh === due) return;
   data.nextScheduledRefresh = due;
-  fs.writeFileSync(path.join(ROOT, file), JSON.stringify(data, null, 2) + '\n');
+  // Change the one value in place when the file states it once, so a hand-laid-out file (one figure per line in
+  // data/jp-*.json) keeps its layout; otherwise rewrite the file.
+  const abs = path.join(ROOT, file);
+  const text = fs.readFileSync(abs, 'utf8');
+  const stamped = /"nextScheduledRefresh":\s*"[^"]*"/g;
+  fs.writeFileSync(abs, (text.match(stamped) || []).length === 1
+    ? text.replace(stamped, `"nextScheduledRefresh": "${due}"`)
+    : JSON.stringify(data, null, 2) + '\n');
   console.log(`${file}: nextScheduledRefresh set to ${due} (verifiedDate + ${ds.cadenceDays} days)`);
 }
 

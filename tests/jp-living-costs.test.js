@@ -7,6 +7,8 @@ const assert = require('node:assert/strict');
 const { rpc, callTool, invoke } = require('./helpers');
 const router = require('../api/router');
 const AREA_MODULE = require('../api/_areas/jp-living-costs');
+const facts = require('../api/_facts');
+const CHANGELOG = require('../data/changelog.json');
 const WELL_KNOWN = require('../public/.well-known/changes.json');
 const { ALL_TOOLS } = require('../api/_registry');
 const { freshnessFor, DUE_WINDOW_DAYS } = require('../api/_freshness');
@@ -32,10 +34,24 @@ const CATEGORIES = Object.keys(DATA.categories);
 const FIGURES = Object.entries(DATA.categories).flatMap(([cat, c]) => c.figures.map((f) => ({ cat, f })));
 const ENTRY_FIELDS = ['area', 'key', 'label', 'from', 'to', 'effectiveFrom', 'source', 'verifiedDate', 'note'];
 const hasPrevious = (f) => f.previous && f.previous.value !== undefined && !same(f.previous.value, f.value);
+const fig = (cat, key) => {
+  const f = DATA.categories[cat].figures.find((x) => x.key === key);
+  assert.ok(f, `${cat}/${key}`);
+  return f;
+};
+const FOOD_RATES = [
+  { key: 'food-rate-from-2027-04', from: 8, to: 1, pdf: 'leaflet' },
+  { key: 'food-rate-national-from-2027-04', from: 6.24, to: 0.78, pdf: 'pamphlet' },
+  { key: 'food-rate-local-from-2027-04', from: 1.76, to: 0.22, pdf: 'pamphlet' },
+];
 
 test('data: verifiedDate, nextScheduledRefresh follows the cadence, every category sourced', () => {
   assert.equal(DATA.area, AREA);
   assert.match(DATA.verifiedDate, ISO);
+  assert.equal(DATA.verifiedDate, '2026-12-23');
+  assert.equal(DATA.nextScheduledRefresh, '2027-01-27');
+  assert.equal(CADENCE, 35);
+  assert.equal(FIGURES.length, 138);
   if (CADENCE === null) {
     assert.match(DATA.nextScheduledRefresh, ISO, 'calendar-driven: an ISO date set by hand');
     assert.ok(!Number.isNaN(Date.parse(DATA.nextScheduledRefresh)));
@@ -48,12 +64,7 @@ test('data: verifiedDate, nextScheduledRefresh follows the cadence, every catego
     assert.ok(Array.isArray(c.figures) && c.figures.length, `${k} figures`);
     for (const f of c.figures) assert.ok(f.label && f.value !== undefined, `${k} figure`);
   }
-  // Pinned figures, read from the official pages on 2026-10-24 (docs/CURATION.md "Verification log (jp-living-costs)").
-  const fig = (cat, key) => {
-    const f = DATA.categories[cat].figures.find((x) => x.key === key);
-    assert.ok(f, `${cat}/${key}`);
-    return f;
-  };
+  // Pinned figures, re-read from the official pages on 2026-12-23 (docs/CURATION.md "Verification log (jp-living-costs)").
   const pins = {
     'minimum-wage': { 'national-weighted-average': 1177, tokyo: 1280, kanagawa: 1279, osaka: 1231, miyazaki: 1085, kochi: 1086, okinawa: 1086, saga: 1095, hokkaido: 1131, aomori: 1090, iwate: 1090 },
     'health-insurance': { tokyo: 9.85, hokkaido: 10.28, aomori: 9.85, iwate: 9.51, niigata: 9.21, saga: 10.55, okinawa: 9.44, 'long-term-care': 1.62, 'child-rearing-levy': 0.23 },
@@ -70,6 +81,7 @@ test('data: verifiedDate, nextScheduledRefresh follows the cadence, every catego
   const mw = DATA.categories['minimum-wage'].figures;
   assert.equal(mw.length, 48);
   for (const f of mw) {
+    assert.equal(f.verifiedDate, DATA.verifiedDate, f.key);
     assert.match(f.effectiveFrom, /^2026-(10|11|12)-\d{2}$/, f.key);
     assert.ok(f.effectiveFrom >= '2026-10-01' && f.effectiveFrom <= '2026-12-02', f.key);
     assert.ok(f.previous && f.previous.value < f.value && f.previous.period === '2025', f.key);
@@ -104,10 +116,109 @@ test('data: verifiedDate, nextScheduledRefresh follows the cadence, every catego
   // Income tax tables.
   assert.equal(fig('income-tax', 'basic-deduction-table').value['2026_2027']['<=1.32m'], 1040000);
   assert.equal(fig('income-tax', 'basic-deduction-table').value['2028_and_after']['<=1.32m'], 990000);
-  // The pending 1% food consumption-tax rate is not published.
-  assert.ok(!DATA.categories['consumption-tax'].figures.some((f) => f.value === 1 || /food-temporary/.test(f.key)));
+  const tax = DATA.categories['consumption-tax'].figures;
+  assert.equal(tax.length, 9);
+  assert.deepEqual(tax.filter((f) => f.value === 1).map((f) => f.key), ['food-rate-from-2027-04']);
+  assert.ok(!tax.some((f) => /food-temporary/.test(f.key)));
   // Every figure carries a key, the Japanese term and the quoted row it was read from.
   for (const { cat, f } of FIGURES) assert.ok(f.key && f.term && f.quote && f.source, `${cat}/${f.label}`);
+});
+
+test('data: temporary food rates and national and local consumption tax totals', () => {
+  const rate = (key) => fig('consumption-tax', key);
+  const nta = 'https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/';
+  for (const { key, from, to, pdf } of FOOD_RATES) {
+    const f = rate(key);
+    assert.equal(f.value, to, key);
+    assert.equal(f.unit, '%', key);
+    assert.equal(f.previous.value, from, key);
+    assert.equal(f.effectiveFrom, '2027-04-01', key);
+    assert.equal(f.effectiveTo, '2029-03-31', key);
+    assert.ok(f.source.startsWith(nta) && f.source.endsWith(`_${pdf}.pdf`), key);
+    assert.match(f.legalBasis, /令和8年法律第102号/, key);
+    assert.ok(f.note, key);
+  }
+  assert.ok(rate('food-rate-from-2027-04').corroboration.source.startsWith(nta));
+  for (const key of ['reduced-rate', 'reduced-rate-national', 'reduced-rate-local']) {
+    assert.match(rate(key).note, /food-rate-from-2027-04/, key);
+  }
+  for (const [total, national, local] of [
+    ['standard-rate', 'standard-rate-national', 'standard-rate-local'],
+    ['reduced-rate', 'reduced-rate-national', 'reduced-rate-local'],
+    ['food-rate-from-2027-04', 'food-rate-national-from-2027-04', 'food-rate-local-from-2027-04'],
+  ]) {
+    assert.ok(Math.abs(rate(national).value + rate(local).value - rate(total).value) < 1e-9, total);
+  }
+});
+
+test('facts: consumption tax values, effective dates and scope notes', () => {
+  const getRate = (key) => facts.getFact(`jp/consumption-tax/${key}`, {}, day('2026-12-31'));
+  const food = getRate('food-rate-from-2027-04');
+  assert.equal(food.value, 1);
+  assert.equal(food.effectiveFrom, '2027-04-01');
+  assert.equal(food.effectiveTo, '2029-03-31');
+  const reduced = getRate('reduced-rate');
+  assert.equal(reduced.value, 8);
+  assert.match(reduced.scope, /Note: .*food-rate-from-2027-04/);
+  const standard = getRate('standard-rate');
+  assert.equal(standard.value, 10);
+  assert.doesNotMatch(standard.scope, /Note:/);
+  const { scope, figures } = DATA.categories['consumption-tax'];
+  for (const f of figures) {
+    assert.equal(getRate(f.key).scope, f.note ? `${scope} Note: ${f.note}` : scope, f.key);
+  }
+});
+
+test('facts: every jp-living-costs fact is fresh on 2026-12-31', () => {
+  const entries = facts.listFacts().filter(({ key }) => facts.changelogKeyFor(key).area === AREA);
+  assert.equal(entries.length, FIGURES.length);
+  for (const { key } of entries) {
+    const r = facts.getFact(key, {}, day('2026-12-31'));
+    assert.equal(r.status, 'fresh', `${key}: ${r.staleReason}`);
+  }
+});
+
+test('facts: only reduced and food rates track both dates of the temporary cut', () => {
+  for (const f of DATA.categories['consumption-tax'].figures) {
+    const key = `jp/consumption-tax/${f.key}`;
+    const standard = f.key.startsWith('standard-rate');
+    const dates = standard ? [f.effectiveFrom] : [f.effectiveFrom, '2027-04-01', '2029-04-01'];
+    assert.deepEqual(AREA_MODULE.facts.expected({ key, effectiveFrom: f.effectiveFrom }), { changeCadence: 'irregular', dates }, key);
+    // The January refresh is already overdue before the April change.
+    for (const date of ['2027-03-31', '2027-04-02']) {
+      const r = facts.getFact(key, {}, day(date));
+      assert.equal(r.nextExpectedChange, standard ? null : '2027-04-01', key);
+      assert.equal(r.status, 'stale', `${key} on ${date}`);
+      assert.equal(r.staleReason, !standard && date === '2027-04-02' ? 'expected-change-passed' : 'cadence-overdue', `${key} on ${date}`);
+    }
+  }
+});
+
+test('facts: five late prefectures are fresh on 2026-12-31 with an October 2027 revision', () => {
+  for (const [prefecture, value] of Object.entries({ iwate: 1090, kyoto: 1180, saga: 1095, kumamoto: 1092, okinawa: 1086 })) {
+    const key = `jp/minimum-wage/${prefecture}`;
+    const r = facts.getFact(key, {}, day('2026-12-31'));
+    assert.equal(r.value, value, key);
+    assert.equal(r.status, 'fresh', key);
+    assert.equal(r.nextExpectedChange, '2027-10-01', key);
+  }
+});
+
+test('coverage: pending legislation is no longer excluded', () => {
+  assert.doesNotMatch(AREA_MODULE.coverage().notCovered.join('\n'), /pending legislation/i);
+});
+
+test('changelog: three food rate changes cite 令和8年法律第102号', () => {
+  const entries = CHANGELOG.filter((e) => e.area === AREA && e.verifiedDate === '2026-12-23');
+  assert.equal(entries.length, 3);
+  for (const { key, from, to } of FOOD_RATES) {
+    const entry = entries.find((e) => e.key === `consumption-tax/${key}`);
+    assert.ok(entry, key);
+    assert.equal(entry.from, from, key);
+    assert.equal(entry.to, to, key);
+    assert.equal(entry.effectiveFrom, '2027-04-01', key);
+    assert.match(entry.note, /令和8年法律第102号/, key);
+  }
 });
 
 test('server: lists the tool with clean MCP keys and read-only annotations', async () => {

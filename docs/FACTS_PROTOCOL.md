@@ -337,13 +337,13 @@ Front-door placement (Data Butler): `get_fact` and `resolve_fact` join the hub t
   "conformance": "L3",
   "updated": "2026-12-23",
   "facts": {
-    "count": 749,
+    "count": 752,
     "get": "https://databutler.dev/f/{key}",
     "page": "https://databutler.dev/facts/{key}",
     "batch": "https://databutler.dev/f?keys={keys}",
     "resolve": "https://databutler.dev/f/resolve?q={q}",
     "index": "https://databutler.dev/f",
-    "digest": "sha256:7ef15f17b4dddf99d07d98df2e79c66422e8607f31f6642241475281403a165a",
+    "digest": "sha256:ef2834e4258dd1d8fd8ba567ec0cdca749f53c481dfbcb28f74ce449f5470577",
     "filtering": "server",
     "examples": [
       "uk/income-tax/personal-allowance",
@@ -420,7 +420,7 @@ Front-door placement (Data Butler): `get_fact` and `resolve_fact` join the hub t
     {
       "name": "jp",
       "description": "Japanese car inspection (車検) statutory costs and car taxes and Japanese minimum wages, social-insurance rates, pensions, benefits, holidays and tax thresholds",
-      "count": 187,
+      "count": 190,
       "cadence": "jp-vehicle-costs: Re-verified against the official pages every 35 days and on the known change dates (自賠責 revisions, last 2026-11-01; car taxes each 1 April; weight-tax eco bands 2027-05-01); every source page re-fetched weekly. jp-living-costs: Re-verified against the official pages every 35 days and on the known change dates (prefecture minimum wages 2026-10-01 to 2026-12-02 and each autumn, deductions 2026-12-01, insurance and pension rates each March/April, 高額療養費 2027-08-01, the 2028 holidays in February 2027); every source page re-fetched weekly.",
       "authorities": [
         "www.cfa.go.jp",
@@ -437,7 +437,7 @@ Front-door placement (Data Butler): `get_fact` and `resolve_fact` join the hub t
         "www.tax.metro.tokyo.lg.jp",
         "www8.cao.go.jp"
       ],
-      "digest": "sha256:9f3a6e8902c4261a40e9fbe6f5223bc7ab2aac0e3336a58f220f274c306a3957"
+      "digest": "sha256:f9e801bb18990ce4ccc153fa224aa96d182606393cad935e64a5954174030d45"
     }
   ],
   "hash": "sha256/jcs",

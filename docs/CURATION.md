@@ -31,7 +31,7 @@ The product is trust. A wrong number is worse than no number. Rules:
 | `data/calendar.json` | Monthly (freshness says `due` from 35 days after the fetch); and when a government publishes the next year's list (gov.uk and OPM publish ~2 years ahead, calendrier.api.gouv.fr 5 years) | `node scripts/calendar.js` — fetches gov.uk `bank-holidays.json`, OPM's federal-holidays page and `calendrier.api.gouv.fr` (UA names databutler.dev, 500 ms apart), merges `data/calendar/manual.json` (German Länder rules, tax-year and DST rules — edit that file against the official pages, bump its `verifiedDate`, keep every `quote`/`verification`), computes rule-based dates and stops if a hand-copied official date disagrees, bumps `verifiedDate`/`nextScheduledRefresh` (+35 days), appends `calendar` changelog entries (`<cc>/holidays/<year>` for a new year, `<cc>/holidays/<region>/<year>/<key>` for an added/removed/moved day, `<cc>/tax-year/<part>`, `<cc>/dst/<year>` for rule changes). Fill the blank notes, commit `data/` together. To widen the window add the year to `manual.json` `years`. `CAL_DIR=path` builds from saved copies. Re-try the `nonOfficial` entries (HB, MV, SH, TH holidays; fr and br DST; br personal tax year) each refresh. |
 | `data/uk-gov-process.json` | Every 30 days (`nextScheduledRefresh` = verifiedDate + 30), and on Home Office / DVLA / DWP fee-change days (passport and ETA fees moved on 8 April 2026; benefits uprate each April). The weekly watcher reads each service's gov.uk page through the content API. | For each service fetch `https://www.gov.uk/api/content/<path>` for its `source` and `alsoRead` pages; compare every figure's `quote` against the page; for a changed value move the old value into `previous` (source = the National Archives capture of the outgoing page, or the announcement/SI) and set `effectiveFrom` to the change date; add a dated line to the service's `changes`; update `pageUpdatedAt`; bump `verifiedDate`; then `node scripts/changelog.js --only uk-gov-process` (stamps `nextScheduledRefresh`, appends one entry per figure that moved, re-hashes this area's sources) and review the notes. |
 | `data/jp-vehicle-costs.json` | Every 35 days (`nextScheduledRefresh` = verifiedDate + 35), and on the change dates: 自賠責 on each FSA/GIROJ revision (2026-11-01 done: the revised table is on the base keys, the -from-2026-11 keys are aliases), 自動車税/軽自動車税 each 1 April (税制改正大綱 in December), weight-tax eco bands 2027-05-01 and the table's end 2028-04-30, 検査手数料 when NALTEC announces a change. The weekly watcher hashes every source page. | Re-fetch every `source` (PDFs: `pdftotext -layout`); compare each figure's `quote` with the page; for a changed value move the old one into `previous` (`value`, `source`, `title`), write the new `value`, `quote`, `effectiveFrom` (and `effectiveTo` on the figure it replaces); the revised 自賠責 table has been on the base keys since 2026-11-01 with the 2023 table as `previous`; bump `verifiedDate`; `node scripts/changelog.js --only jp-vehicle-costs` (stamps `nextScheduledRefresh`, appends one entry per figure that moved, re-hashes this area's sources); review the notes; `node scripts/sign-facts.js`. |
-| `data/jp-living-costs.json` | Every 35 days (`nextScheduledRefresh` = verifiedDate + 35), and on the change dates: each autumn's 地域別最低賃金 (答申 in August, 発効 October–December; MHLW 全国一覧 PDF), 協会けんぽ rates, 介護保険料率 and 子ども・子育て支援金率 each March, 雇用保険料率, 国民年金保険料 and 年金額 each April (announced January–March), 高額療養費 2027-08-01, the 2026 deductions from 2026-12-01 and each December's 税制改正大綱, the 2028 holidays (内閣府, February 2027), and the 1% food consumption-tax rate once its bill passes. The weekly watcher hashes every source page. | Re-fetch every `source` (PDFs: `pdftotext -layout`; the 祝日 CSV is Shift_JIS); compare each figure's `quote` with the page; for a changed value move the old one into `previous` (`value`, `period`, `source`, `title`) and write the new `value`, `quote`, `effectiveFrom`, `period`; for a new fiscal year's minimum wages update all 47 prefectures with their new 発効日; bump `verifiedDate`; `node scripts/changelog.js --only jp-living-costs` (stamps `nextScheduledRefresh`, appends one entry per figure that moved, re-hashes this area's sources); review the notes; `node scripts/sign-facts.js`. |
+| `data/jp-living-costs.json` | Every 35 days (`nextScheduledRefresh` = verifiedDate + 35), and on the change dates: each autumn's 地域別最低賃金 (答申 in August, 発効 October–December; MHLW 全国一覧 PDF), 協会けんぽ rates, 介護保険料率 and 子ども・子育て支援金率 each March, 雇用保険料率, 国民年金保険料 and 年金額 each April (announced January–March), 高額療養費 2027-08-01, the 2026 deductions from 2026-12-01 and each December's 税制改正大綱, the 2028 holidays (内閣府, February 2027), and the consumption-tax rate on food (1% from 2027-04-01 to 2029-03-31: relabel the reduced-rate figures on the first date, re-read the law before the second). The weekly watcher hashes every source page. | Re-fetch every `source` (PDFs: `pdftotext -layout`; the 祝日 CSV is Shift_JIS); compare each figure's `quote` with the page; for a changed value move the old one into `previous` (`value`, `period`, `source`, `title`) and write the new `value`, `quote`, `effectiveFrom`, `period`; for a new fiscal year's minimum wages update all 47 prefectures with their new 発効日; bump `verifiedDate`; `node scripts/changelog.js --only jp-living-costs` (stamps `nextScheduledRefresh`, appends one entry per figure that moved, re-hashes this area's sources); review the notes; `node scripts/sign-facts.js`. |
 | `data/uk-inflation.json` | Monthly, on the ONS CPI release day (`nextScheduledRefresh` = the series' `nextRelease`, written by the script; calendar-driven: `cadenceDays: null`); also in the monthly refresh PR; every source page re-fetched weekly | `node scripts/uk-inflation.js` (fetches D7G7, L55O, D7BT from the ONS, rewrites the file); `node scripts/changelog.js --only uk-inflation` (one entry per figure that moved, re-hashes this area's sources); review the notes; `node scripts/sign-facts.js`. |
 | `data/us-inflation.json` | Monthly, on the BLS CPI release day (calendar-driven: `cadenceDays: null`; `nextScheduledRefresh` = the next release on bls.gov/schedule/news_release/cpi.htm, written by the script). The monthly refresh workflow runs the script; between releases the weekly watcher hashes the series page, the release and the schedule. | `node scripts/us-inflation.js` (fetches the BLS API, archive, the two newest releases and the schedule; stops on any disagreement between the API index, the release sentence and the computed 12-month change), then `node scripts/changelog.js --only us-inflation` (one entry per figure that moved) and `node scripts/sign-facts.js`. October 2025 was never published (2025 lapse in appropriations): the October 2026 12-month change is the release's own figure, quoted as such. |
 | `data/sources.json` | After every data refresh (automatic via `scripts/changelog.js`) | `node scripts/sources.js` re-checks every source URL (gov.uk content API / page hash); a page it cannot fetch is recorded `unreachable` and listed under "Sources the watcher cannot read". |
@@ -1538,6 +1538,65 @@ is not published as a figure because it is derived, not read.
 - resident-tax — https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html
   "税額は4,000円（道府県民税が1,000円、市町村民税が3,000円）… 森林環境税（国税）が
   1,000円徴収".
+
+## Verification log (jp-living-costs, re-read 2026-12-23)
+
+**Why:** the file was 25 days past its 35-day refresh (verified 2026-10-24, minimum wages 2026-11-02), so all
+135 facts read stale, and five prefectures (岩手, 京都, 佐賀, 熊本, 沖縄) had passed their 発効日 without a re-read.
+
+**Fetch:** all 18 sources fetched 2026-12-23 with curl (browser User-Agent, 1 s apart); all HTTP 200. PDFs
+converted with pypdf (`pdftotext` is not installed on this machine); the 国税庁 pages are Shift_JIS, the 祝日 CSV
+Shift_JIS. Tables with merged cells (基礎控除, 給与所得控除) were expanded cell by cell before comparing.
+
+**Result: no existing value changed.**
+
+- 地域別最低賃金: all 47 prefectures and the 全国加重平均 match the MHLW 全国一覧 PDF row for row (amount, FY2025
+  amount in parentheses, 発効日). The five late prefectures are in force at the amounts already held: 岩手 1,090
+  (12/1), 京都 1,180 (11/16), 佐賀 1,095 (11/15), 熊本 1,092 (12/1), 沖縄 1,086 (12/2).
+- 協会けんぽ: 47 prefecture rates and the FY2025 column parsed from the table and compared (47/47); 介護 1.62%,
+  子ども・子育て支援金 0.23%. No 令和9年度 rate is published yet (expected January–March 2027).
+- 国民年金保険料 17,920 (FY2026) and 18,290 (FY2027), 老齢基礎年金 70,608 / 70,408, 厚生年金 18.3%, 雇用保険料率
+  (nine values), 児童手当, 出産育児一時金 50万円, 高額療養費 (three tables, every amount found in the PDFs), 祝日 CSV,
+  基礎控除 (36 cells), 給与所得控除 (two tables), 住民税 均等割: all as held.
+- Two pages the weekly watcher had flagged as changed (国税庁 No.1199 on 2026-11-30, the 出産育児一時金 page on
+  2026-12-21) carry the same figures; their baselines were refreshed by `changelog.js --only`. The 出産育児一時金 page
+  changed once more during the session (the figure, 原則50万円, is still on it); the baseline is the later copy.
+
+**New: 消費税 on food and drink, 1% from 2027-04-01 to 2029-03-31.** In October this was left out as a pending bill.
+The bill has passed: 国税庁's 消費税率引下げ特設サイト says "令和９年４月から２年間、飲食料品に係る消費税率が１％に
+引き下げられます。これは、令和８年12月14日に成立した法律に基づくものです。" (令和8年法律第102号). No.6303 now carries a
+note to the same effect. Three figures were added, read from 国税庁's December 2026 leaflet and pamphlet:
+
+| Key | Value | Read from |
+|---|---|---|
+| `food-rate-from-2027-04` | 1% (国・地方合計), 2027-04-01 to 2029-03-31 | Leaflet, page 1; corroborated by the 特設サイト sentence above |
+| `food-rate-national-from-2027-04` | 0.78% | Pamphlet, page 3 rate table (飲食料品 / 新聞の定期購読 / その他) |
+| `food-rate-local-from-2027-04` | 0.22% (消費税額の22/78) | Same table |
+
+The same table gives 新聞の定期購読 6.24% + 1.76% = 8% and その他 7.8% + 2.2% = 10%, as held. The 法令解釈通達 of
+2026-12-18 defines the 施行日 as 令和９年４月１日. The bill text on 内閣官房's page (法律案・理由 PDF, submitted
+2026-10-09; the page says "同法案は同年12月14日に成立しました") reads in 第二条: supplies of 飲食料品 made "令和九年四月一日
+から令和十一年三月三十一日までの間" are taxed, "同法第二十九条第二号の規定にかかわらず、百分の〇・七八" — the national
+0.78%, kept as corroboration on that figure. The text as promulgated in the 官報 was not read, so an amendment made
+in the Diet would show only in 国税庁's documents, which are dated after the law passed and agree with the bill.
+
+What the sources do not say: which rate applies to food from 2029-04-01. The figures carry `effectiveTo`
+2029-03-31 and nothing is asserted beyond it.
+
+**Second reading:** Codex CLI, in a read-only sandbox without network, read 21 values (the rate, both dates, the
+split, the newspaper and standard rates, the law number and date, the circular's dates, and No.6303's rates) from
+the downloaded copies without being shown ours: 21 agree, 0 differ. Independent reading of the same download, not
+an independent fetch (Gemini CLI was out of credit). The 135 unchanged figures were compared by program and by eye,
+not read by a second reader.
+
+**Follow-ups this leaves**
+
+- **2027-04-01:** relabel the three `reduced-rate*` figures (they then cover newspaper subscriptions only) and drop
+  "not yet in force" from the food-rate notes. The reduced-rate and food-rate facts name 2027-04-01 as their next
+  expected change, so they read stale from that day until this is done.
+- `scripts/changelog.js` used to rewrite a data file in full when stamping `nextScheduledRefresh`, which undid the
+  one-figure-per-line layout of this file; it now replaces the one value in place.
+- `jp-vehicle-costs` (52 facts) is also past its refresh and was not re-read here.
 
 ## Verification log (uk-inflation, added 2026-10-31)
 

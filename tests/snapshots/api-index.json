@@ -10,7 +10,7 @@
       "AQA GCSE Combined Science: Trilogy (8464)",
       "AQA GCSE Mathematics (8300)"
     ],
-    "jpLivingCosts": "9 categories, 135 figures, verified 2026-10-24",
+    "jpLivingCosts": "9 categories, 138 figures, verified 2026-12-23",
     "jpVehicleCosts": "6 categories, 52 figures, verified 2026-10-24",
     "policyRates": {
       "boe": "Bank of England Bank Rate: 4% from 2026-11-05, verified 2026-12-23, next decision 2027-02-04",
@@ -94,7 +94,7 @@
       }
     },
     "GET /api/jp/living-costs": {
-      "description": "Japan daily-life official figures, verified 2026-10-24 against the official pages: 地域別最低賃金 FY2026 by prefecture (with each 発効日 and the FY2025 amount), 協会けんぽ health insurance rates by prefecture, 介護 and 子ども・子育て支援金 rates, 厚生年金 / 国民年金, 雇用保険料率, 児童手当, 出産育児一時金, 高額療養費, 2027 national holidays, 消費税, 基礎控除 / 給与所得控除 and 住民税 均等割 — each figure with the Japanese term, quoted row, source URL and effectiveFrom.",
+      "description": "Japan daily-life official figures, verified 2026-12-23 against the official pages: 地域別最低賃金 FY2026 by prefecture (with each 発効日 and the FY2025 amount), 協会けんぽ health insurance rates by prefecture, 介護 and 子ども・子育て支援金 rates, 厚生年金 / 国民年金, 雇用保険料率, 児童手当, 出産育児一時金, 高額療養費, 2027 national holidays, 消費税, 基礎控除 / 給与所得控除 and 住民税 均等割 — each figure with the Japanese term, quoted row, source URL and effectiveFrom.",
       "example": "https://databutler.dev/api/jp/living-costs?category=minimum-wage",
       "params": {
         "category": "one of minimum-wage, health-insurance, pension, employment-insurance, benefits, holidays, consumption-tax, income-tax, resident-tax (omit to list)"

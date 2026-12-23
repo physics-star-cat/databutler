@@ -6389,5 +6389,41 @@
     "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
     "verifiedDate": "2026-12-23",
     "note": "Governing Council monetary policy meeting of 17 December 2026: the three key ECB interest rates raised by 25 basis points; marginal lending facility rate from 2.90% to 3.15%, with effect from 23 December 2026. The previous level had applied since 16 September 2026. Next monetary policy meeting 3–4 February 2027. Verified 2026-12-23 against the key ECB interest rates table and the decision press release."
+  },
+  {
+    "area": "jp-living-costs",
+    "key": "consumption-tax/food-rate-from-2027-04",
+    "label": "Consumption tax rate on food and drink (excluding alcohol and eating out), national + local, 1 April 2027 to 31 March 2029 (temporary reduction from 8%)",
+    "from": 8,
+    "to": 1,
+    "unit": "%",
+    "effectiveFrom": "2027-04-01",
+    "source": "https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_leaflet.pdf",
+    "verifiedDate": "2026-12-23",
+    "note": "Japan cuts the consumption tax on food and drink (alcohol and eating out excluded) from 8% to 1%, national and local combined, for supplies made from 2027-04-01 to 2029-03-31, under 令和8年法律第102号 (passed 2026-12-14). Newspaper subscriptions stay at 8% and everything else at 10%. Until 2027-03-31 the 8% reduced rate applies (NTA leaflet, December 2026)."
+  },
+  {
+    "area": "jp-living-costs",
+    "key": "consumption-tax/food-rate-national-from-2027-04",
+    "label": "Consumption tax rate on food and drink, national portion (消費税率), 1 April 2027 to 31 March 2029",
+    "from": 6.24,
+    "to": 0.78,
+    "unit": "%",
+    "effectiveFrom": "2027-04-01",
+    "source": "https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_pamphlet.pdf",
+    "verifiedDate": "2026-12-23",
+    "note": "National portion (消費税率) of the consumption tax on food and drink: 6.24% → 0.78% from 2027-04-01 to 2029-03-31, under 令和8年法律第102号 (passed 2026-12-14) (NTA pamphlet, December 2026)."
+  },
+  {
+    "area": "jp-living-costs",
+    "key": "consumption-tax/food-rate-local-from-2027-04",
+    "label": "Consumption tax rate on food and drink, local portion (地方消費税率, 22/78 of the national tax), 1 April 2027 to 31 March 2029",
+    "from": 1.76,
+    "to": 0.22,
+    "unit": "%",
+    "effectiveFrom": "2027-04-01",
+    "source": "https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_pamphlet.pdf",
+    "verifiedDate": "2026-12-23",
+    "note": "Local portion (地方消費税率, 22/78 of the national tax) of the consumption tax on food and drink: 1.76% → 0.22% from 2027-04-01 to 2029-03-31, under 令和8年法律第102号 (passed 2026-12-14) (NTA pamphlet, December 2026)."
   }
 ]

@@ -8,8 +8,8 @@
  * the 所得税 基礎控除 / 給与所得控除 tables and the 住民税 均等割. Each figure was read from the
  * MHLW, NTA, 総務省, 内閣府, こども家庭庁, 日本年金機構 or 協会けんぽ page, PDF or CSV in its
  * `source`, with the row or sentence it came from as `quote` and the Japanese term as `term`.
- * The proposed 1% food consumption-tax rate (2027-04 – 2029-03) is left out until its bill
- * passes. Data: data/jp-living-costs.json (categories → figures), re-verified every 35 days
+ * The 1% consumption-tax rate on food from 2027-04-01 to 2029-03-31 (令和8年法律第102号, passed
+ * 2026-12-14) is served as its own figures beside the rates in force. Data: data/jp-living-costs.json (categories → figures), re-verified every 35 days
  * and on the known change dates, and diffed by `node scripts/changelog.js --only jp-living-costs`.
  * Contract: api/_areas/README.md. Playbook: docs/ADDING_AN_AREA.md.
  */
@@ -42,6 +42,9 @@ const FROM = (n, f) => f.effectiveFrom || n.verifiedDate;
 const lookup = categoriesLookup(DATA, AREA, { param: PARAMS[0], filters: PARAMS.slice(1) });
 const pick = (q) => Object.fromEntries(PARAMS.map((p) => [p, q[p]]));
 const FIGURE_COUNT = Object.values(DATA.categories).reduce((n, c) => n + c.figures.length, 0);
+/** The temporary 1% rate on food and drink: its first day, and the day after its last. */
+const FOOD_RATE_FROM = '2027-04-01';
+const FOOD_RATE_BACK = '2029-04-01';
 const PREFECTURES = DATA.categories['minimum-wage'].figures.filter((f) => !f.key.startsWith('national')).length;
 
 module.exports = {
@@ -77,7 +80,7 @@ module.exports = {
           'kokumin-nenkin-premium 国民年金保険料 FY2026 and FY2027, kiso-nenkin-full-monthly 老齢基礎年金 満額), employment-insurance (雇用保険料率 FY2026, employee / employer / total per ' +
           '1,000, three business types), benefits (児童手当 monthly amounts, 出産育児一時金, 高額療養費 ceilings for under-70s before ' +
           'August 2026, August 2026 – July 2027 and from August 2027), holidays (国民の祝日 2027), consumption-tax (10% and 8%, ' +
-          'national and local portions), income-tax (基礎控除 table for 2024 to 2028+, 給与所得控除 tables for 2025 and 2026) and ' +
+          'national and local portions, and the 1% rate on food and drink from 2027-04-01 to 2029-03-31), income-tax (基礎控除 table for 2024 to 2028+, 給与所得控除 tables for 2025 and 2026) and ' +
           'resident-tax (均等割 and 森林環境税). Each figure carries its value, unit, the Japanese term, the quoted row from the page, ' +
           'its source URL and effectiveFrom (and effectiveTo where the source states an end); the answer carries verifiedDate, ' +
           'freshness and a citation permalink. No category returns the listing; an unknown category answers covered:false with the ' +
@@ -101,7 +104,6 @@ module.exports = {
     verifiedDate: DATA.verifiedDate,
     scope: 'Japan. National figures from MHLW (厚生労働省), NTA (国税庁), 総務省, 内閣府, こども家庭庁 and 日本年金機構; health insurance rates are those of 全国健康保険協会（協会けんぽ）. Minimum wages and 協会けんぽ rates by prefecture (47 each). Each category names its official page; every figure carries its own source.',
     notCovered: [
-      'the proposed 1% consumption-tax rate on food from 2027-04-01 to 2029-03-31 (pending legislation: the bill has not passed)',
       'health insurance rates of 組合健保, 共済組合 and 国民健康保険 (only 協会けんぽ), and 協会けんぽ 任意継続 premiums or per-prefecture 保険料額表',
       'industry-specific minimum wages (特定最低賃金) and minimum wages before FY2025',
       'income tax rates (所得税の税率表), other deductions (配偶者控除, 扶養控除 …), 住民税 所得割 and local surcharges (超過課税)',
@@ -153,7 +155,7 @@ module.exports = {
       ],
       server: `- \`POST https://databutler.dev/api/mcp/jp-living-costs\` — tool \`jp_living_costs_lookup\` (category = ${CATEGORIES.join(' | ')}): Japan minimum wages by prefecture, social-insurance and pension rates, benefits, holidays and tax thresholds, verified against the official Japanese pages with the quoted row and source URL on every figure. REST mirror: \`GET https://databutler.dev/api/${REST_PATH}?category=…\`.`,
     },
-    curation: ['| `data/jp-living-costs.json` | Every 35 days (`nextScheduledRefresh` = verifiedDate + 35), and on the change dates: each autumn\'s 地域別最低賃金 (答申 in August, 発効 October–December; MHLW 全国一覧 PDF), 協会けんぽ rates, 介護保険料率 and 子ども・子育て支援金率 each March, 雇用保険料率, 国民年金保険料 and 年金額 each April (announced January–March), 高額療養費 2027-08-01, the 2026 deductions from 2026-12-01 and each December\'s 税制改正大綱, the 2028 holidays (内閣府, February 2027), and the 1% food consumption-tax rate once its bill passes. The weekly watcher hashes every source page. | Re-fetch every `source` (PDFs: `pdftotext -layout`; the 祝日 CSV is Shift_JIS); compare each figure\'s `quote` with the page; for a changed value move the old one into `previous` (`value`, `period`, `source`, `title`) and write the new `value`, `quote`, `effectiveFrom`, `period`; for a new fiscal year\'s minimum wages update all 47 prefectures with their new 発効日; bump `verifiedDate`; `node scripts/changelog.js --only jp-living-costs` (stamps `nextScheduledRefresh`, appends one entry per figure that moved, re-hashes this area\'s sources); review the notes; `node scripts/sign-facts.js`. |'],
+    curation: ['| `data/jp-living-costs.json` | Every 35 days (`nextScheduledRefresh` = verifiedDate + 35), and on the change dates: each autumn\'s 地域別最低賃金 (答申 in August, 発効 October–December; MHLW 全国一覧 PDF), 協会けんぽ rates, 介護保険料率 and 子ども・子育て支援金率 each March, 雇用保険料率, 国民年金保険料 and 年金額 each April (announced January–March), 高額療養費 2027-08-01, the 2026 deductions from 2026-12-01 and each December\'s 税制改正大綱, the 2028 holidays (内閣府, February 2027), and the consumption-tax rate on food (1% from 2027-04-01 to 2029-03-31: relabel the reduced-rate figures on the first date, re-read the law before the second). The weekly watcher hashes every source page. | Re-fetch every `source` (PDFs: `pdftotext -layout`; the 祝日 CSV is Shift_JIS); compare each figure\'s `quote` with the page; for a changed value move the old one into `previous` (`value`, `period`, `source`, `title`) and write the new `value`, `quote`, `effectiveFrom`, `period`; for a new fiscal year\'s minimum wages update all 47 prefectures with their new 発効日; bump `verifiedDate`; `node scripts/changelog.js --only jp-living-costs` (stamps `nextScheduledRefresh`, appends one entry per figure that moved, re-hashes this area\'s sources); review the notes; `node scripts/sign-facts.js`. |'],
     index: { blurb: 'Japanese minimum wages by prefecture, 協会けんぽ health insurance rates, pensions, 雇用保険, 児童手当, 高額療養費, 2027 holidays, 消費税 and income-tax deductions, verified against MHLW, NTA and other official pages' },
     api: () => ({
       endpoints: {
@@ -183,13 +185,18 @@ module.exports = {
     period: (d, f) => f.period ?? null,
     previousPeriod: (d, f, p) => p.period ?? null,
     effectiveTo: (d, f) => f.effectiveTo || null,
+    // The category's scope line, then the figure's own note (the food-rate cut on the reduced-rate figures).
+    scope: (d, c, f) => [typeof c.scope === 'string' ? c.scope : null, f.note ? `Note: ${f.note}` : null].filter(Boolean).join(' ') || null,
     // v0.3 expected change: each prefecture's own 発効日 while it is still ahead, then the next autumn revision (1 October);
-    // 協会けんぽ rates each 1 March; pension and employment-insurance rates each 1 April; the rest on a dated revision only.
+    // 協会けんぽ rates each 1 March; pension and employment-insurance rates each 1 April; the reduced and food consumption-tax
+    // rates on the two dates of the temporary cut; the rest on a dated revision only.
     expected: (r) => {
       const cat = r.key.split('/')[1];
       if (cat === 'minimum-wage') return { changeCadence: 'annual', dates: [r.effectiveFrom, '10-01'] };
       if (cat === 'health-insurance') return { changeCadence: 'annual', dates: [r.effectiveFrom, '03-01'] };
       if (cat === 'pension' || cat === 'employment-insurance') return { changeCadence: 'annual', dates: [r.effectiveFrom, '04-01'] };
+      // 令和8年法律第102号: food and drink at 1% from 2027-04-01 to 2029-03-31. The standard rate has no date.
+      if (cat === 'consumption-tax' && !r.key.includes('/standard-rate')) return { changeCadence: 'irregular', dates: [r.effectiveFrom, FOOD_RATE_FROM, FOOD_RATE_BACK] };
       if (cat === 'holidays') return { changeCadence: 'annual', dates: [] }; // 内閣府 publishes each February, on no fixed day
       return { changeCadence: 'irregular', dates: [r.effectiveFrom] };
     },

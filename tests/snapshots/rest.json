@@ -980,7 +980,7 @@
       "area": "jp-living-costs",
       "jurisdiction": "Japan — national figures (最低賃金 by prefecture, 社会保険料率, 年金, 雇用保険, 児童手当, 出産育児一時金, 高額療養費, 国民の祝日, 消費税, 所得税 控除, 住民税 均等割 standard rate). Health insurance rates are those of 全国健康保険協会（協会けんぽ） only.",
       "currency": "JPY",
-      "verifiedDate": "2026-10-24",
+      "verifiedDate": "2026-12-23",
       "categories": {
         "minimum-wage": "地域別最低賃金 (regional minimum wage), FY2026 (令和8年度) revision — hourly, by prefecture",
         "health-insurance": "協会けんぽ (Japan Health Insurance Association) contribution rates, FY2026 (令和8年度) — by prefecture, plus 介護 and 子ども・子育て支援金",
@@ -988,18 +988,18 @@
         "employment-insurance": "雇用保険料率 (employment insurance contribution rates), FY2026 (令和8年度: 2026-04-01 – 2027-03-31)",
         "benefits": "給付 (benefits) — 児童手当, 出産育児一時金, 高額療養費 (under 70, current and the August 2026 / August 2027 revisions)",
         "holidays": "国民の祝日 (national public holidays) — 2027, from the Cabinet Office CSV",
-        "consumption-tax": "消費税 (consumption tax) rates — standard 10% and reduced 8%, national and local portions",
+        "consumption-tax": "消費税 (consumption tax) rates — standard 10% and reduced 8%, national and local portions; food and drink 1% from 2027-04-01 to 2029-03-31",
         "income-tax": "所得税 (national income tax) — 基礎控除 and 給与所得控除, 2025 to 2028 and after",
         "resident-tax": "個人住民税 均等割 (resident tax per-capita levy) and 森林環境税, standard rates"
       },
       "usage": "pass category=<key> for figures",
       "freshness": {
-        "verifiedDate": "2026-10-24",
-        "nextScheduledRefresh": "2026-11-28"
+        "verifiedDate": "2026-12-23",
+        "nextScheduledRefresh": "2027-01-27"
       },
       "cite": {
         "url": "https://databutler.dev/r/jp/living-costs",
-        "text": "databutler.dev, verified 2026-10-24"
+        "text": "databutler.dev, verified 2026-12-23"
       }
     }
   },
