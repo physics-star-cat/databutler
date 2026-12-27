@@ -162,7 +162,8 @@ aws logs create-log-stream --log-group-name /databutler/telemetry --log-stream-n
 Two IAM users, each with one inline policy and one access key (replace `ACCOUNT`):
 
 - `databutler-telemetry-writer`: `logs:PutLogEvents` on
-  `arn:aws:logs:us-east-1:ACCOUNT:log-group:/databutler/telemetry:log-stream:app`. Its key goes to the host.
+  `arn:aws:logs:us-east-1:ACCOUNT:log-group:/databutler/telemetry:*` (the console rejects the narrower
+  `:log-stream:app` form as granting nothing). Its key goes to the host.
 - `databutler-telemetry-reader`: `logs:FilterLogEvents` on
   `arn:aws:logs:us-east-1:ACCOUNT:log-group:/databutler/telemetry:*`. Its key goes to webmon's GitHub
   secrets `DATABUTLER_TELEMETRY_READ_KEY_ID` and `DATABUTLER_TELEMETRY_READ_SECRET`.
