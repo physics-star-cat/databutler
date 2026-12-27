@@ -14,7 +14,7 @@ Until 2026-12-27 every server request sent events to GA4 with a random client id
 counted events and nothing told a crawler from a customer. Those figures stay in the GA4 property as history
 and should not be compared with anything after the switch-over date (written below when it happens).
 
-**Switch-over date: not yet deployed.**
+**Switch-over date: 2026-12-27.**
 
 ## Machine telemetry
 
@@ -149,7 +149,7 @@ and `webmon/.github/workflows/databutler-adoption.yml` runs the report every Mon
 `--pull` needs `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` with read access to the log group.
 Locally: `eval "$(aws configure export-credentials --format env)"` first.
 
-## Setup (none of this has been done)
+## Setup (AWS and host done 2026-12-27; GA4 steps and the budget alert still to do)
 
 ### AWS, once
 
