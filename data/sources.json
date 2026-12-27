@@ -8,10 +8,10 @@
   },
   {
     "url": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
-    "updatedAt": "2026-09-01T00:15:03+01:00",
-    "bodyHash": "b3a707ce74a85690",
+    "updatedAt": "2026-12-01T10:32:59+00:00",
+    "bodyHash": "3ac00e40ae09e977",
     "via": "govuk-content-api",
-    "checkedAt": "2026-10-04"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.gov.uk/national-minimum-wage-rates",
@@ -65,9 +65,9 @@
   {
     "url": "https://www.gov.uk/capital-gains-tax/rates",
     "updatedAt": "2024-10-30T14:06:47+00:00",
-    "bodyHash": "abe53df0e5b46ae2",
+    "bodyHash": "8d8c834bd13b378a",
     "via": "govuk-content-api",
-    "checkedAt": "2026-10-04"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.gov.uk/tax-on-your-private-pension/annual-allowance",
@@ -86,9 +86,9 @@
   {
     "url": "https://www.gov.uk/apply-tax-free-interest-on-savings/how-much-is-tax-free",
     "updatedAt": "2016-04-06T00:01:11+01:00",
-    "bodyHash": "5a9be8d2ea294a7d",
+    "bodyHash": "9878f3af9f6bec6d",
     "via": "govuk-content-api",
-    "checkedAt": "2026-10-04"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.gov.uk/marriage-allowance",
@@ -107,9 +107,9 @@
   {
     "url": "https://www.gov.uk/child-benefit/what-youll-get",
     "updatedAt": "2024-11-22T11:57:33+00:00",
-    "bodyHash": "9a9e998505b58760",
+    "bodyHash": "5a8386a79003b7b1",
     "via": "govuk-content-api",
-    "checkedAt": "2026-10-04"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.gov.uk/lifetime-isa",
@@ -142,9 +142,9 @@
   {
     "url": "https://www.gov.uk/capital-gains-tax/allowances",
     "updatedAt": "2024-10-30T14:06:47+00:00",
-    "bodyHash": "abe53df0e5b46ae2",
+    "bodyHash": "8d8c834bd13b378a",
     "via": "govuk-content-api",
-    "checkedAt": "2026-10-04"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.gov.uk/maternity-pay-leave/pay",
@@ -364,9 +364,9 @@
   {
     "url": "https://www.gesetze-im-internet.de/estg/__20.html",
     "updatedAt": null,
-    "bodyHash": "1dc73d666f98ed22",
+    "bodyHash": "ac2333170778928d",
     "via": "html",
-    "checkedAt": "2026-10-03"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.gesetze-im-internet.de/estg/__9a.html",
@@ -745,30 +745,30 @@
   {
     "url": "https://www.gov.uk/universal-credit",
     "updatedAt": "2024-10-17T10:58:14+01:00",
-    "bodyHash": "df85bfaca14ce56c",
+    "bodyHash": "ab6ff89559dfbd45",
     "via": "govuk-content-api",
-    "checkedAt": "2026-12-12"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.gov.uk/guidance/universal-credit-if-you-have-children",
     "updatedAt": "2026-10-20T17:31:29+01:00",
-    "bodyHash": "23e42b559f7b1135",
+    "bodyHash": "1c6c6f24b86126a0",
     "via": "govuk-content-api",
-    "checkedAt": "2026-12-12"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.gov.uk/settled-status-eu-citizens-families",
     "updatedAt": "2024-10-31T17:00:11+00:00",
-    "bodyHash": "13547384b295ff73",
+    "bodyHash": "2d501bdbeab0176a",
     "via": "govuk-content-api",
-    "checkedAt": "2026-12-12"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.gov.uk/evisa",
     "updatedAt": "2025-07-15T10:07:02+01:00",
-    "bodyHash": "51bb8a7893977963",
+    "bodyHash": "58a33a7746fa5e31",
     "via": "govuk-content-api",
-    "checkedAt": "2026-12-12"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.gov.uk/biometric-residence-permits",
@@ -780,9 +780,9 @@
   {
     "url": "https://www.gov.uk/eta",
     "updatedAt": "2025-05-28T11:00:06+01:00",
-    "bodyHash": "2d610f1f886ab225",
+    "bodyHash": "3747240ef0e5a72d",
     "via": "govuk-content-api",
-    "checkedAt": "2026-12-12"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.gov.uk/guidance/check-when-you-can-get-an-electronic-travel-authorisation-eta",
@@ -803,84 +803,84 @@
     "updatedAt": null,
     "bodyHash": "3e103927f10d8114",
     "via": "html",
-    "checkedAt": "2026-11-01"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.mlit.go.jp/jidosha/content/001884912.pdf",
     "updatedAt": null,
     "bodyHash": "8c53a04ced887057",
     "via": "html",
-    "checkedAt": "2026-11-01"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.fsa.go.jp/singi/singi_zidousya/siryou/20260430/01_153.pdf",
     "updatedAt": null,
     "bodyHash": "fdbae9460ac22764",
     "via": "html",
-    "checkedAt": "2026-11-01"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.giroj.or.jp/ratemaking/cali/pdf/202604_table.pdf",
     "updatedAt": null,
     "bodyHash": "1639d0045718febb",
     "via": "html",
-    "checkedAt": "2026-11-01"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.naltec.go.jp/business/inspection/hbh5ss0000000ngo-att/gtg5d20000000cre.pdf",
     "updatedAt": null,
     "bodyHash": "2004970b1ef0fc90",
     "via": "html",
-    "checkedAt": "2026-11-01"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.naltec.go.jp/business/inspection/fee.html",
     "updatedAt": null,
     "bodyHash": "9c4a258def163f05",
     "via": "html",
-    "checkedAt": "2026-11-01"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.tax.metro.tokyo.lg.jp/kazei/car_shubetsu.html",
     "updatedAt": null,
-    "bodyHash": "a21dde1f4625a329",
+    "bodyHash": "79bddbf5ec1dcc84",
     "via": "html",
-    "checkedAt": "2026-11-01"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.tax.metro.tokyo.lg.jp/documents/d/tax/zikayou201909_green_h",
     "updatedAt": null,
     "bodyHash": "68c6efef91d2f527",
     "via": "html",
-    "checkedAt": "2026-11-01"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.mlit.go.jp/jidosha/content/001993314.pdf",
     "updatedAt": null,
     "bodyHash": "dd1b26ad909f2127",
     "via": "html",
-    "checkedAt": "2026-11-01"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.mlit.go.jp/jidosha/content/001993968.pdf",
     "updatedAt": null,
     "bodyHash": "edf9500b2a5a6fa7",
     "via": "html",
-    "checkedAt": "2026-11-01"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.soumu.go.jp/main_content/000404244.pdf",
     "updatedAt": null,
     "bodyHash": "64e062a6b238ac96",
     "via": "html",
-    "checkedAt": "2026-11-01"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.city.koto.lg.jp/060501/kurashi/zekin/kejidosha/5112.html",
     "updatedAt": null,
-    "bodyHash": "8177511cb28e762e",
+    "bodyHash": "a57c7392f0a21fbe",
     "via": "html",
-    "checkedAt": "2026-11-01"
+    "checkedAt": "2026-12-27"
   },
   {
     "url": "https://www.mhlw.go.jp/content/11200000/001753404.pdf",

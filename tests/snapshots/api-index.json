@@ -11,7 +11,7 @@
       "AQA GCSE Mathematics (8300)"
     ],
     "jpLivingCosts": "9 categories, 138 figures, verified 2026-12-23",
-    "jpVehicleCosts": "6 categories, 52 figures, verified 2026-10-24",
+    "jpVehicleCosts": "6 categories, 52 figures, verified 2026-12-27",
     "policyRates": {
       "boe": "Bank of England Bank Rate: 4% from 2026-11-05, verified 2026-12-23, next decision 2027-02-04",
       "ecb": "European Central Bank Key ECB interest rates: 2.75 / 2.9 / 3.15% from 2026-12-23, verified 2026-12-23, next decision 2027-02-04",
@@ -101,7 +101,7 @@
       }
     },
     "GET /api/jp/vehicle-costs": {
-      "description": "Japan vehicle statutory costs, verified 2026-10-24 against the official pages: 自動車重量税 at 車検 (2026-05-01 – 2028-04-30 table), エコカー減税 bands, 自賠責保険 for private passenger and kei cars (revised table from 2026-11-01, the 2023 table as previous), 継続検査 fees from 2026-04-01, 自動車税 by displacement and 軽自動車税 — each figure with the Japanese term, quoted row, source URL and effectiveFrom.",
+      "description": "Japan vehicle statutory costs, verified 2026-12-27 against the official pages: 自動車重量税 at 車検 (2026-05-01 – 2028-04-30 table), エコカー減税 bands, 自賠責保険 for private passenger and kei cars (revised table from 2026-11-01, the 2023 table as previous), 継続検査 fees from 2026-04-01, 自動車税 by displacement and 軽自動車税 — each figure with the Japanese term, quoted row, source URL and effectiveFrom.",
       "example": "https://databutler.dev/api/jp/vehicle-costs?category=cali",
       "params": {
         "category": "one of weight-tax, weight-tax-eco, cali, inspection-fee, auto-tax, kei-tax (omit to list)"

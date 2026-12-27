@@ -2,101 +2,101 @@
   "area": "jp-vehicle-costs",
   "jurisdiction": "Japan — national statutory amounts (自動車重量税, 自賠責保険 基準料率, 検査手数料) and the standard rates (標準税率) of the prefectural 自動車税 and municipal 軽自動車税, as published by Tokyo Metropolitan Government and Kōtō City (both levy the standard rate). 自賠責 figures are for 離島以外の地域（沖縄県を除く）.",
   "currency": "JPY",
-  "verifiedDate": "2026-10-24",
-  "nextScheduledRefresh": "2026-11-28",
+  "verifiedDate": "2026-12-27",
+  "nextScheduledRefresh": "2027-01-31",
   "refreshRule": "Re-verified every 35 days and on the known change dates: the 自賠責 基準料率 moves on each FSA/GIROJ revision (last: policies starting on or after 2026-11-01; the previous table is each key's previous); the 自動車重量税 table runs 2026-05-01 to 2028-04-30 (エコカー減税 bands step down on 2027-05-01); 自動車税 and 軽自動車税 are assessed on 1 April each year (税制改正 announced in December); 検査手数料 changed 2026-04-01.",
-  "verificationMethod": "Every figure was read on verifiedDate from the official page or PDF in its `source` (fetched with curl, browser User-Agent; every source returned HTTP 200 on 2026-10-24; PDFs read with pdftotext -layout). `quote` reproduces the table row or sentence the value was taken from (whitespace normalised). The figure list follows car_websites/shaken-data/data/jp-costs/figures.json (status VERIFIED only); every value was re-read from the source today. `term` keeps the Japanese term; `label` is an English gloss.",
+  "verificationMethod": "Every figure was read on verifiedDate from the official page or PDF in its `source` (fetched with curl, browser User-Agent; every source returned HTTP 200 on 2026-12-27; PDFs read as extracted text). `quote` reproduces the table row or sentence the value was taken from (whitespace normalised). The figure list follows car_websites/shaken-data/data/jp-costs/figures.json (status VERIFIED only); every value was re-read from the source today. `term` keeps the Japanese term; `label` is an English gloss.",
   "licence": "国土交通省 (mlit.go.jp), 金融庁 (fsa.go.jp) and 総務省 (soumu.go.jp) content: \"権利表記の記載がない限り「公共データ利用規約（第1.0版）」（PDL1.0）に準拠した利用条件の下で、利用することができます\" (each site's 著作権 page). 自動車技術総合機構 (naltec.go.jp), 東京都主税局 (tax.metro.tokyo.lg.jp) and 江東区 (city.koto.lg.jp) pages are copyright their publishers and permit quotation (引用) under the Copyright Act; their statutory amounts are quoted briefly with attribution and no page content is reproduced beyond the cited row.",
   "sources": [
     {
       "id": "mlit-weight-tax-table",
       "title": "2026年5月1日からの自動車重量税の税額表（継続検査等時）／令和8年度税制改正に伴う自動車重量税の税額の基本的な考え方（フローチャート）その3 — 国土交通省",
       "url": "https://www.mlit.go.jp/jidosha/content/001884517.pdf",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     },
     {
       "id": "mlit-eco-reduction",
       "title": "エコカー減税（自動車重量税）の概要 — 国土交通省",
       "url": "https://www.mlit.go.jp/jidosha/content/001884912.pdf",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     },
     {
       "id": "mlit-cali-table",
       "title": "自動車損害賠償責任保険基準料率（2023年1月18日届出、損害保険料率算出機構）— 国土交通省 自賠責保険ポータル",
       "url": "https://www.mlit.go.jp/jidosha/jibaiseki/common/data/ryouritsuhyo.pdf",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     },
     {
       "id": "mlit-cali-data",
       "title": "自賠責保険ポータル その他の情報・データ（保険料表の適用開始日）— 国土交通省",
       "url": "https://www.mlit.go.jp/jidosha/jibaiseki/other_info/data/index.html",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     },
     {
       "id": "giroj-cali-2026-11",
       "title": "自動車損害賠償責任保険基準料率（2026年4月30日届出）— 損害保険料率算出機構",
       "url": "https://www.giroj.or.jp/ratemaking/cali/pdf/202604_table.pdf",
-      "fetched": "2026-11-01"
+      "fetched": "2026-12-27"
     },
     {
       "id": "fsa-cali-2026-11",
       "title": "第153回自賠責保険審議会 資料1 自賠責保険基準料率改定の届出について（令和8年4月）— 金融庁",
       "url": "https://www.fsa.go.jp/singi/singi_zidousya/siryou/20260430/01_153.pdf",
-      "fetched": "2026-11-01"
+      "fetched": "2026-12-27"
     },
     {
       "id": "naltec-fees-2026-04",
       "title": "令和8年4月1日以降の自動車検査手続きに関する手数料一覧 — 自動車技術総合機構",
       "url": "https://www.naltec.go.jp/business/inspection/hbh5ss0000000ngo-att/gtg5d20000000cre.pdf",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     },
     {
       "id": "naltec-fee-change",
       "title": "自動車の登録・検査の法定手数料変更について（令和8年4月1日）— 自動車技術総合機構",
       "url": "https://www.naltec.go.jp/business/inspection/hbh5ss0000000ngo-att/i5ss5i0000000cv4.pdf",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     },
     {
       "id": "naltec-fee-page",
       "title": "自動車検査手数料について — 自動車技術総合機構",
       "url": "https://www.naltec.go.jp/business/inspection/fee.html",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     },
     {
       "id": "tokyo-auto-tax",
       "title": "自動車税｜自動車と税金｜東京都主税局",
       "url": "https://www.tax.metro.tokyo.lg.jp/kazei/car_shubetsu.html",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     },
     {
       "id": "tokyo-heavy-table",
       "title": "【自家用】自動車税グリーン化税制月割税額表（重課）— 東京都主税局",
       "url": "https://www.tax.metro.tokyo.lg.jp/documents/d/tax/zikayou201909_green_h",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     },
     {
       "id": "mlit-green",
       "title": "自動車税のグリーン化特例の概要／軽自動車税のグリーン化特例の概要 — 国土交通省",
       "url": "https://www.mlit.go.jp/jidosha/content/001993314.pdf",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     },
     {
       "id": "mlit-r8-reform",
       "title": "令和8年度税制改正結果概要（車体課税関係）— 国土交通省",
       "url": "https://www.mlit.go.jp/jidosha/content/001993968.pdf",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     },
     {
       "id": "soumu-kei-tax",
       "title": "軽自動車税の概要 — 総務省",
       "url": "https://www.soumu.go.jp/main_content/000404244.pdf",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     },
     {
       "id": "koto-kei-tax",
       "title": "軽自動車税の車種と税率｜江東区",
       "url": "https://www.city.koto.lg.jp/060501/kurashi/zekin/kejidosha/5112.html",
-      "fetched": "2026-10-24"
+      "fetched": "2026-12-27"
     }
   ],
   "categories": {
@@ -378,7 +378,7 @@
           "effectiveFrom": "2026-11-01",
           "quote": "５．保険期間別改定基準料率表（１２・２４・３６か月契約） 自家用乗用自動車 11,500 12,250 750 6.5 17,650 18,560 910 5.2 23,690 24,690 1,000 4.2",
           "source": "https://www.fsa.go.jp/singi/singi_zidousya/siryou/20260430/01_153.pdf",
-          "verifiedDate": "2026-11-01",
+          "verifiedDate": "2026-12-27",
           "previous": {
             "value": 11500,
             "effectiveFrom": "2023-04-01",
@@ -396,7 +396,7 @@
           "effectiveFrom": "2026-11-01",
           "quote": "５．保険期間別改定基準料率表 … ２４か月（２年）契約 現行 17,650 改定 18,560 改定額 910 改定率 5.2",
           "source": "https://www.fsa.go.jp/singi/singi_zidousya/siryou/20260430/01_153.pdf",
-          "verifiedDate": "2026-11-01",
+          "verifiedDate": "2026-12-27",
           "previous": {
             "value": 17650,
             "effectiveFrom": "2023-04-01",
@@ -414,7 +414,7 @@
           "effectiveFrom": "2026-11-01",
           "quote": "基準料率〔その５ ２８か月～２１か月契約〕 自家用乗用自動車 25か月 19,070（2026-10-31 read）",
           "source": "https://www.giroj.or.jp/ratemaking/cali/pdf/202604_table.pdf",
-          "verifiedDate": "2026-11-01",
+          "verifiedDate": "2026-12-27",
           "previous": {
             "value": 18160,
             "effectiveFrom": "2023-04-01",
@@ -432,7 +432,7 @@
           "effectiveFrom": "2026-11-01",
           "quote": "５．保険期間別改定基準料率表 … ３６か月（３年）契約 現行 23,690 改定 24,690 改定額 1,000 改定率 4.2",
           "source": "https://www.fsa.go.jp/singi/singi_zidousya/siryou/20260430/01_153.pdf",
-          "verifiedDate": "2026-11-01",
+          "verifiedDate": "2026-12-27",
           "previous": {
             "value": 23690,
             "effectiveFrom": "2023-04-01",
@@ -450,7 +450,7 @@
           "effectiveFrom": "2026-11-01",
           "quote": "基準料率〔その３ ４４か月～３７か月契約〕 自家用乗用自動車 37か月 25,180（2026-10-31 read）",
           "source": "https://www.giroj.or.jp/ratemaking/cali/pdf/202604_table.pdf",
-          "verifiedDate": "2026-11-01",
+          "verifiedDate": "2026-12-27",
           "previous": {
             "value": 24190,
             "effectiveFrom": "2023-04-01",
@@ -468,7 +468,7 @@
           "effectiveFrom": "2026-11-01",
           "quote": "５．保険期間別改定基準料率表 軽自動車 検査対象車 11,440 12,300 860 7.5 17,540 18,660 1,120 6.4 23,520 24,830 1,310 5.6",
           "source": "https://www.fsa.go.jp/singi/singi_zidousya/siryou/20260430/01_153.pdf",
-          "verifiedDate": "2026-11-01",
+          "verifiedDate": "2026-12-27",
           "previous": {
             "value": 11440,
             "effectiveFrom": "2023-04-01",
@@ -486,7 +486,7 @@
           "effectiveFrom": "2026-11-01",
           "quote": "５．保険期間別改定基準料率表 軽自動車 検査対象車 … ２４か月 現行 17,540 改定 18,660 改定額 1,120 改定率 6.4",
           "source": "https://www.fsa.go.jp/singi/singi_zidousya/siryou/20260430/01_153.pdf",
-          "verifiedDate": "2026-11-01",
+          "verifiedDate": "2026-12-27",
           "previous": {
             "value": 17540,
             "effectiveFrom": "2023-04-01",
@@ -504,7 +504,7 @@
           "effectiveFrom": "2026-11-01",
           "quote": "基準料率〔その５ ２８か月～２１か月契約〕 軽自動車 検査対象車 25か月 19,170（2026-10-31 read）",
           "source": "https://www.giroj.or.jp/ratemaking/cali/pdf/202604_table.pdf",
-          "verifiedDate": "2026-11-01",
+          "verifiedDate": "2026-12-27",
           "previous": {
             "value": 18040,
             "effectiveFrom": "2023-04-01",
@@ -522,7 +522,7 @@
           "effectiveFrom": "2026-11-01",
           "quote": "５．保険期間別改定基準料率表 軽自動車 検査対象車 … ３６か月 現行 23,520 改定 24,830 改定額 1,310 改定率 5.6",
           "source": "https://www.fsa.go.jp/singi/singi_zidousya/siryou/20260430/01_153.pdf",
-          "verifiedDate": "2026-11-01",
+          "verifiedDate": "2026-12-27",
           "previous": {
             "value": 23520,
             "effectiveFrom": "2023-04-01",
@@ -540,7 +540,7 @@
           "effectiveFrom": "2026-11-01",
           "quote": "基準料率〔その３ ４４か月～３７か月契約〕 軽自動車 検査対象車 37か月 25,330（2026-10-31 read）",
           "source": "https://www.giroj.or.jp/ratemaking/cali/pdf/202604_table.pdf",
-          "verifiedDate": "2026-11-01",
+          "verifiedDate": "2026-12-27",
           "previous": {
             "value": 24010,
             "effectiveFrom": "2023-04-01",
@@ -558,7 +558,7 @@
           "source": "https://www.fsa.go.jp/singi/singi_zidousya/siryou/20260430/01_153.pdf",
           "effectiveFrom": "2026-11-01",
           "quote": "１．基準料率改定の前提及び基準料率の算出方法 （１）基準料率改定の前提 ① 改定の実施日 2026年11月１日",
-          "verifiedDate": "2026-11-01",
+          "verifiedDate": "2026-12-27",
           "previous": {
             "value": "2023-04-01",
             "effectiveFrom": "2023-04-01",
@@ -576,7 +576,7 @@
           "source": "https://www.fsa.go.jp/singi/singi_zidousya/siryou/20260430/01_153.pdf",
           "effectiveFrom": "2026-11-01",
           "quote": "１．基準料率改定の前提及び基準料率の算出方法 （１）基準料率改定の前提 ① 改定の実施日 2026年11月１日",
-          "verifiedDate": "2026-11-01"
+          "verifiedDate": "2026-12-27"
         }
       ]
     },

@@ -951,7 +951,7 @@
       "area": "jp-vehicle-costs",
       "jurisdiction": "Japan — national statutory amounts (自動車重量税, 自賠責保険 基準料率, 検査手数料) and the standard rates (標準税率) of the prefectural 自動車税 and municipal 軽自動車税, as published by Tokyo Metropolitan Government and Kōtō City (both levy the standard rate). 自賠責 figures are for 離島以外の地域（沖縄県を除く）.",
       "currency": "JPY",
-      "verifiedDate": "2026-10-24",
+      "verifiedDate": "2026-12-27",
       "categories": {
         "weight-tax": "自動車重量税 (vehicle weight tax) at 車検 — continuing inspection, private (自家用) cars, table in force 2026-05-01 to 2028-04-30",
         "weight-tax-eco": "エコカー減税 (自動車重量税) — new-registration reductions and the first-inspection exemption, 2026-05-01 to 2028-04-30",
@@ -962,12 +962,12 @@
       },
       "usage": "pass category=<key> for figures",
       "freshness": {
-        "verifiedDate": "2026-10-24",
-        "nextScheduledRefresh": "2026-11-28"
+        "verifiedDate": "2026-12-27",
+        "nextScheduledRefresh": "2027-01-31"
       },
       "cite": {
         "url": "https://databutler.dev/r/jp/vehicle-costs",
-        "text": "databutler.dev, verified 2026-10-24"
+        "text": "databutler.dev, verified 2026-12-27"
       }
     }
   },

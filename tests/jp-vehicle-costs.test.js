@@ -48,7 +48,7 @@ test('data: verifiedDate, nextScheduledRefresh follows the cadence, every catego
     assert.ok(Array.isArray(c.figures) && c.figures.length, `${k} figures`);
     for (const f of c.figures) assert.ok(f.label && f.value !== undefined, `${k} figure`);
   }
-  // Pinned figures, read from the official pages on 2026-10-24 (docs/CURATION.md "Verification log (jp-vehicle-costs)").
+  // Pinned figures, read from the official pages on 2026-10-24 and again on 2026-12-27 (docs/CURATION.md "Verification log (jp-vehicle-costs)").
   const fig = (cat, key) => {
     const f = DATA.categories[cat].figures.find((x) => x.key === key);
     assert.ok(f, `${cat}/${key}`);
@@ -92,7 +92,7 @@ test('data: verifiedDate, nextScheduledRefresh follows the cadence, every catego
   for (const f of caliFigs) {
     assert.equal(f.effectiveFrom, '2026-11-01', f.key);
     assert.equal(f.effectiveTo, undefined, f.key);
-    assert.equal(f.verifiedDate, '2026-11-01', f.key);
+    assert.equal(f.verifiedDate, '2026-12-27', f.key);
     assert.deepEqual([f.previous.value, f.previous.effectiveFrom], [table2023[f.key], '2023-04-01'], f.key);
     assert.ok(f.previous.source && f.previous.quote, `${f.key}: the 2023 table is sourced and quoted`);
   }

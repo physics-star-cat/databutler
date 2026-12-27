@@ -1539,6 +1539,30 @@ is not published as a figure because it is derived, not read.
   "税額は4,000円（道府県民税が1,000円、市町村民税が3,000円）… 森林環境税（国税）が
   1,000円徴収".
 
+## Verification log (stale-fact refresh, 2026-12-27)
+
+106 facts were served stale because their refresh was overdue or their source page had changed: 52 `jp-vehicle-costs`, 25 UK
+rates and 29 `uk/gov`. Every one was read again on its official page. **No value changed.** One reader; no second reading was
+made, since no figure is new or moved. Only the figures re-read carry `verifiedDate` 2026-12-27.
+
+**jp-vehicle-costs (all 52; the file date moves to 2026-12-27).** All 15 pages and PDFs answered 200.
+- 自動車重量税 (MLIT 001884517, 001884912): every weight row, the 13/18-year age rules and both エコカー減税 bands as held.
+- 自賠責: FSA 01_153 and the GIROJ table as held. MLIT's own table (`ryouritsuhyo.pdf`, Last-Modified 2026-12-15) is now the
+  revised one, filed 2026-04-30, and its データ page says it applies to policies starting on or after 令和8年11月1日. Its 12, 24, 25, 36
+  and 37-month amounts equal the figures served, so the November note that MLIT still showed the 2023 table no longer holds.
+- 検査手数料 (NALTEC), 自動車税 (Tokyo, all ten displacement bands in both columns, and the surcharge table) and 軽自動車税 (Kōtō, MIC): as held.
+  The Tokyo page now splits each row over several lines, which is why `quote-check.js` reports its fragments missing.
+- Not checked: the December 2026 tax reform outline (令和9年度税制改正大綱). It is a proposal; the 2027-04-01 re-read covers what passes.
+
+**UK rates (25) and uk/gov (29).** Read through the gov.uk content API.
+- /capital-gains-tax (two parts), /child-benefit, /apply-tax-free-interest-on-savings, /eta, /evisa, /universal-credit,
+  /guidance/universal-credit-if-you-have-children and /settled-status-eu-citizens-families: figures and rules as held.
+- /guidance/rates-and-thresholds-for-employers-2026-to-2027: its change notes of 1 December concern advisory fuel rates and a Welsh
+  translation. National Insurance, SSP and the parental payments are as held.
+
+**de/sparer-pauschbetrag.** The § 20 EStG page changed; Abs. 9 still reads 1 000 and 2 000 Euro. The baseline was refreshed and the
+verification date left alone, because the German area is re-read as a whole for 2027.
+
 ## Verification log (jp-living-costs, re-read 2026-12-23)
 
 **Why:** the file was 25 days past its 35-day refresh (verified 2026-10-24, minimum wages 2026-11-02), so all

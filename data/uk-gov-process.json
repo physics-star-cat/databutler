@@ -995,42 +995,48 @@
           "label": "Basic eligibility",
           "value": "live in the UK; 18 or over (some exceptions at 16-17); under State Pension age; £16,000 or less in money, savings and investments",
           "unit": "statement",
-          "quote": "live in the UK; be aged 18 or over (there are some exceptions if you’re 16 to 17); be under State Pension age; have £16,000 or less in money, savings and investments"
+          "quote": "live in the UK; be aged 18 or over (there are some exceptions if you’re 16 to 17); be under State Pension age; have £16,000 or less in money, savings and investments",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "capital-limit",
           "label": "Savings limit",
           "value": 16000,
           "unit": "GBP",
-          "quote": "have £16,000 or less in money, savings and investments"
+          "quote": "have £16,000 or less in money, savings and investments",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "claim-window",
           "label": "Time to complete the online claim",
           "value": 28,
           "unit": "days",
-          "quote": "You must complete your claim within 28 days of creating your account or you will have to start again."
+          "quote": "You must complete your claim within 28 days of creating your account or you will have to start again.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "first-payment",
           "label": "First payment",
           "value": "around 5 weeks (an advance is available)",
           "unit": "statement",
-          "quote": "It usually takes around 5 weeks to get your first payment."
+          "quote": "It usually takes around 5 weeks to get your first payment.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "payment-frequency",
           "label": "Payment frequency",
           "value": "monthly, 7 days after each assessment period (Scotland: once or twice a month)",
           "unit": "statement",
-          "quote": "You’ll usually get your Universal Credit payment 7 days after each monthly assessment period ends."
+          "quote": "You’ll usually get your Universal Credit payment 7 days after each monthly assessment period ends.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "couples",
           "label": "Couples",
           "value": "joint claim; both create accounts",
           "unit": "statement",
-          "quote": "If you live with your partner, you will both need to create accounts. You’ll link them together when you claim."
+          "quote": "If you live with your partner, you will both need to create accounts. You’ll link them together when you claim.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "standard-allowance-single-25-plus",
@@ -1043,7 +1049,8 @@
             "value": 400.14,
             "source": "https://webarchive.nationalarchives.gov.uk/ukgwa/20260227160542/https://www.gov.uk/universal-credit",
             "title": "gov.uk/universal-credit, National Archives capture 27 February 2026 (2025-26 rate); 2026-27 rates apply from the first assessment period starting on or after 6 April 2026 (SI 2026/148 art. 1(3)(n))"
-          }
+          },
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "standard-allowance-single-under-25",
@@ -1056,7 +1063,8 @@
             "value": 316.98,
             "source": "https://webarchive.nationalarchives.gov.uk/ukgwa/20260227160542/https://www.gov.uk/universal-credit",
             "title": "gov.uk/universal-credit, National Archives capture 27 February 2026"
-          }
+          },
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "standard-allowance-couple-25-plus",
@@ -1069,7 +1077,8 @@
             "value": 628.1,
             "source": "https://webarchive.nationalarchives.gov.uk/ukgwa/20260227160542/https://www.gov.uk/universal-credit",
             "title": "gov.uk/universal-credit, National Archives capture 27 February 2026"
-          }
+          },
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "child-element",
@@ -1082,7 +1091,8 @@
             "value": 292.81,
             "source": "https://webarchive.nationalarchives.gov.uk/ukgwa/20260227160542/https://www.gov.uk/universal-credit",
             "title": "gov.uk/universal-credit, National Archives capture 27 February 2026"
-          }
+          },
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "two-child-limit",
@@ -1096,7 +1106,8 @@
             "value": "first and second child only, unless an exception applied",
             "source": "https://www.gov.uk/guidance/universal-credit-if-you-have-children",
             "title": "Before 6 April 2026, the extra amount for children only applied to your first and second child, unless an exception applied."
-          }
+          },
+          "verifiedDate": "2026-12-27"
         }
       ],
       "scope": "Great Britain (Northern Ireland via nidirect); rates for 2026-27.",
@@ -1130,56 +1141,64 @@
           "label": "Fee",
           "value": "free",
           "unit": "statement",
-          "quote": "It’s free to apply to the EU Settlement Scheme."
+          "quote": "It’s free to apply to the EU Settlement Scheme.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "deadline",
           "label": "Deadline for most people",
           "value": "2021-06-30",
           "unit": "date",
-          "quote": "The deadline for most people to apply to the EU Settlement Scheme was 30 June 2021."
+          "quote": "The deadline for most people to apply to the EU Settlement Scheme was 30 June 2021.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "settled-residence",
           "label": "Residence for settled status",
           "value": "5 years in a row",
           "unit": "statement",
-          "quote": "You’ll usually be eligible for settled status once you’ve lived in the UK for 5 years in a row."
+          "quote": "You’ll usually be eligible for settled status once you’ve lived in the UK for 5 years in a row.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "pre-settled-extension",
           "label": "Pre-settled status extension",
           "value": "5 years, automatically, just before expiry",
           "unit": "statement",
-          "quote": "Your pre-settled status will be extended by 5 years before it’s due to expire. You’ll be sent an email telling you when this happens."
+          "quote": "Your pre-settled status will be extended by 5 years before it’s due to expire. You’ll be sent an email telling you when this happens.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "automatic-conversion",
           "label": "Conversion to settled status",
           "value": "may be automatic; you can also apply as soon as eligible",
           "unit": "statement",
-          "quote": "After your pre-settled status has been extended, it may be automatically converted to settled status."
+          "quote": "After your pre-settled status has been extended, it may be automatically converted to settled status.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "absence-rule",
           "label": "Absences allowed for conversion",
           "value": "not more than 30 months in the last 5 years, or 6 months in any 12-month period",
           "unit": "statement",
-          "quote": "You may be eligible to convert to settled status as long as you’ve not been outside the UK, the Channel Islands or the Isle of Man for more than either: 30 months (2.5 years) in the last 5 years; 6 months in any 12-month period within any 5-year period"
+          "quote": "You may be eligible to convert to settled status as long as you’ve not been outside the UK, the Channel Islands or the Isle of Man for more than either: 30 months (2.5 years) in the last 5 years; 6 months in any 12-month period within any 5-year period",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "citizenship",
           "label": "British citizenship after settled status",
           "value": "usually after 12 months",
           "unit": "statement",
-          "quote": "You can usually apply for British citizenship once you’ve had settled status for 12 months."
+          "quote": "You can usually apply for British citizenship once you’ve had settled status for 12 months.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "joining-family-protection",
           "label": "Joining family member automatic protection",
           "value": 90,
           "unit": "days",
-          "quote": "If you are a joining family member, your rights will automatically be protected for 90 days from the date of your arrival in the UK."
+          "quote": "If you are a joining family member, your rights will automatically be protected for 90 days from the date of your arrival in the UK.",
+          "verifiedDate": "2026-12-27"
         }
       ],
       "scope": "EU, EEA and Swiss citizens and family members; status is held as an eVisa.",
@@ -1197,14 +1216,16 @@
           "label": "What an eVisa is",
           "value": "a digital record of identity, immigration status and its conditions; it has replaced physical immigration documents",
           "unit": "statement",
-          "quote": "eVisas have replaced physical immigration documents."
+          "quote": "eVisas have replaced physical immigration documents.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "fee",
           "label": "Cost of a UKVI account or eVisa access",
           "value": "free",
           "unit": "statement",
-          "quote": "You do not need to pay to set up a UKVI account or access your eVisa."
+          "quote": "You do not need to pay to set up a UKVI account or access your eVisa.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "account-needs",
@@ -1218,7 +1239,8 @@
             "title": "gov.uk/evisa, National Archives capture 8 December 2026",
             "quote": "You’ll also need one of the following, if you have them: a valid passport and your visa application number ... a valid passport and your BRP number ... your expired BRP"
           },
-          "effectiveFrom": "2026-12-09"
+          "effectiveFrom": "2026-12-09",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "brp-status",
@@ -1279,7 +1301,8 @@
           "label": "Travelling with an eVisa",
           "value": "add your passport or travel document details to the UKVI account",
           "unit": "statement",
-          "quote": "You can travel with your eVisa after you add your passport or travel document details."
+          "quote": "You can travel with your eVisa after you add your passport or travel document details.",
+          "verifiedDate": "2026-12-27"
         }
       ],
       "scope": "UK immigration status holders (any visa, settlement, EUSS).",
@@ -1322,42 +1345,48 @@
             "value": 16,
             "source": "https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-8-april-2026",
             "title": "Home Office immigration and nationality fees, 8 April 2026: \"electronic travel authorisation (ETA) | £16 | £20 | £4\"; gov.uk/eta showed £16 in the National Archives capture of 27 February 2026"
-          }
+          },
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "validity",
           "label": "How long an ETA lasts",
           "value": "2 years or until the passport expires, whichever is sooner; multiple journeys",
           "unit": "statement",
-          "quote": "An ETA lasts for 2 years or until your passport expires, whichever is sooner. You can travel to the UK as many times as you want while you have an ETA."
+          "quote": "An ETA lasts for 2 years or until your passport expires, whichever is sooner. You can travel to the UK as many times as you want while you have an ETA.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "max-stay",
           "label": "Maximum stay per visit",
           "value": 6,
           "unit": "months",
-          "quote": "An electronic travel authorisation (ETA) lets you travel to the UK, Jersey, Guernsey or the Isle of Man for up to 6 months."
+          "quote": "An electronic travel authorisation (ETA) lets you travel to the UK, Jersey, Guernsey or the Isle of Man for up to 6 months.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "decision-time",
           "label": "Decision time",
           "value": "usually within a day; up to 3 working days",
           "unit": "statement",
-          "quote": "You’ll usually get a decision by email within a day, but it can take up to 3 working days."
+          "quote": "You’ll usually get a decision by email within a day, but it can take up to 3 working days.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "who-needs",
           "label": "Who needs one",
           "value": "visitors who do not need a visa (e.g. Europe, USA, Australia, Canada); every traveller including babies; not British or Irish citizens",
           "unit": "statement",
-          "quote": "You usually need an ETA rather than a visa if you’re from Europe, the USA, Australia, Canada or certain other countries."
+          "quote": "You usually need an ETA rather than a visa if you’re from Europe, the USA, Australia, Canada or certain other countries.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "refund",
           "label": "Refunds",
           "value": "none after applying",
           "unit": "statement",
-          "quote": "It costs £20 to apply online or through the UK ETA app. You cannot get a refund after you apply."
+          "quote": "It costs £20 to apply online or through the UK ETA app. You cannot get a refund after you apply.",
+          "verifiedDate": "2026-12-27"
         },
         {
           "key": "rollout-non-european",
