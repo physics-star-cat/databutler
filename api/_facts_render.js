@@ -41,6 +41,7 @@ const machineUrl = (pageUrl) => String(pageUrl).replace(`${FACTS_PAGE_INDEX_URL}
 
 function head({ title, description, canonical, alternates = [] }) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/a.js" defer></script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">

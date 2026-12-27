@@ -20,6 +20,7 @@ const { SERVERS } = require('./_registry');
 const { restRoutes } = require('./_areas');
 const { makeMcpHandler } = require('./_mcp');
 const { restMirror } = require('./_rest');
+const T = require('./_telemetry');
 
 const ROUTES = {
   'mcp': require('./_routes/mcp'),
@@ -33,6 +34,7 @@ const ROUTES = {
   'mcp/facts': require('./_routes/mcp-facts'),
   'server-card': require('./_routes/server-card'),
   'cron/watch-sources': require('./_routes/cron/watch-sources'),
+  'beacon': require('./_routes/beacon'),
 };
 
 // mcp/facts is the Verified Facts server (registered before the area servers); an area may not take its key.
@@ -58,6 +60,8 @@ function resolve(req) {
 module.exports = (req, res) => {
   const { route, url } = resolve(req);
   const handler = ROUTES[route];
+  // The route name is one of ours or '(unknown)': a path nobody declared is never written to telemetry.
+  T.begin(req, res, handler ? route : '(unknown)');
   if (!handler) {
     return sendJson(res, 404, { error: `unknown route /api/${route}. GET /api lists every endpoint.`, ...ATTRIBUTION });
   }

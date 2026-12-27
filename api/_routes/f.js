@@ -16,6 +16,7 @@
  */
 const { CORS, handleOptions } = require('../_lib');
 const { trackEvent, trackFacts } = require('../_track');
+const T = require('../_telemetry');
 const F = require('../_facts');
 const R = require('../_facts_render');
 const { FACTS_PROTOCOL, PUBLISHER, FACTS_PAGE_INDEX_URL } = require('../_changelog');
@@ -120,6 +121,7 @@ module.exports = async (req, res) => {
   u.searchParams.delete('page');
   req.url = u.pathname + u.search;
   const q = Object.fromEntries(u.searchParams);
+  T.note(req, T.demandFlags(q));
 
   // v0.3 /facts and /facts/{key}: the page, whatever Accept says — except a JSON-only client, which goes to /f.
   if (page && (req.method === 'GET' || req.method === 'HEAD')) {
@@ -152,6 +154,7 @@ module.exports = async (req, res) => {
     let body;
     try { body = await readBody(req); } catch { return send(res, 400, { protocol: FACTS_PROTOCOL, covered: false, error: 'body must be JSON: { "keys": [...], "max_age": "30d" }' }); }
     await trackEvent('agent_api_f_batch', req);
+    T.note(req, T.demandFlags(body));
     const keys = Array.isArray(body.keys) ? body.keys : typeof body.keys === 'string' ? body.keys.split(',') : [];
     const batch = F.getFacts(keys, { max_age: body.max_age, as_of: body.as_of, period: body.period });
     await trackFacts(req, 'rest', 'get', batch);

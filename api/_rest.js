@@ -12,6 +12,7 @@ const { ALL_TOOLS } = require('./_registry');
 const { withEnvelope } = require('./_envelope');
 const { trackEvent } = require('./_track');
 const { coerceNumeric } = require('./_area_kit');
+const T = require('./_telemetry');
 
 /**
  * Edge caching for successful GET answers (added 2026-10-04). Curated data
@@ -19,7 +20,7 @@ const { coerceNumeric } = require('./_area_kit');
  * function: 1 h fresh, then served stale for a day while one request
  * revalidates. Live tools (openWorld: RDAP/npm/PyPI/whatbreaks/LBN proxies)
  * get 5 minutes. Errors are never cached. MCP is POST and is not cacheable.
- * Trade-off: a CDN hit does not run trackEvent, so GA4 counts unique-ish REST
+ * Trade-off: a CDN hit does not run the function, so telemetry counts unique-ish REST
  * calls, not every repeat.
  */
 function cacheHeaders(tool) {
@@ -34,6 +35,7 @@ function restMirror({ tool: toolName, event, args: pick, required = [], numeric 
     if (handleOptions(req, res)) return;
     await trackEvent(event, req);
     const q = queryParams(req);
+    T.note(req, { dataset: (ALL_TOOLS[toolName] || {}).server, ...T.demandFlags(q) });
     const args = coerceNumeric(pick(q), numeric);
     const absent = required.filter((k) => args[k] === undefined || args[k] === null || args[k] === '');
     if (absent.length) {
@@ -43,6 +45,8 @@ function restMirror({ tool: toolName, event, args: pick, required = [], numeric 
     const result = await tool.run(args);
     const body = withEnvelope(tool, args, decorate ? decorate(result) : result);
     const ok = req.method === 'GET' && body && body.covered !== false && !body.error;
+    if (body && body.covered === false) T.note(req, { result: 'miss' });
+    else if (body && body.error) T.note(req, { result: 'error' });
     sendJson(res, 200, body, ok ? cacheHeaders(tool) : { 'Cache-Control': 'no-store' });
   };
 }

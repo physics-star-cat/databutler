@@ -40,6 +40,7 @@ function html(list = rows()) {
 <td>${esc(status)}${failing}</td><td>${esc(c ? c.checkedAt : '—')}</td><td><a href="${esc(r.facts)}">facts.json</a></td></tr>`;
   }).join('\n');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/a.js" defer></script>
 <title>Verified Facts publishers, with the level each one reaches — Data Butler</title>
 <meta name="description" content="Sites that publish official figures as Verified Facts, each re-checked every Monday with the public conformance checker and shown with the level it reaches.">
 <link rel="canonical" href="${URL_SELF}">

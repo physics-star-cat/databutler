@@ -25,6 +25,7 @@ module.exports = async (req, res) => {
   if (handleOptions(req, res)) return;
   await trackEvent('changes_feed_view', req);
   const { format, area } = queryParams(req);
+  require('../_telemetry').note(req, { dataset: 'changes', ...require('../_telemetry').demandFlags(queryParams(req)) });
   const f = FORMATS[String(format || '').toLowerCase().trim()];
   if (!f) return bad(res, `format must be rss or atom (got "${format ?? ''}"). Feeds: /changes.rss, /changes.atom; page: /changes.`);
   let entries;

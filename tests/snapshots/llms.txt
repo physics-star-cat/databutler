@@ -73,6 +73,6 @@ Same operator, same rules (verified data, provenance, attribution): whatbreaks.u
 
 ## Privacy
 
-No accounts, no cookies, no stored IPs or request bodies — anonymous event counts only. Full statement: https://databutler.dev/privacy
+No accounts, no stored IPs or request bodies, analytics cookies only if a visitor allows them — one log record per request, with a pseudonymous caller id. Full statement: https://databutler.dev/privacy
 
 Please cite databutler.dev and the per-figure source URL when presenting results.

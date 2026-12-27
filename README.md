@@ -215,11 +215,14 @@ conformance level **L3** (server-filtered, signed), all through `api/router.js` 
    We serve *metadata and official links*, never the PDFs.
 3. **URLs are forever.** Trailing/exact endpoint URLs get baked into
    registry listings and agent configs — don't rename after publishing.
-4. **Track from day one.** GA4 Measurement Protocol events (`agent_*`),
-   anonymous, reported by `../webmon/`.
+4. **Track from day one.** One structured event per request (`api/_telemetry.js`),
+   reduced weekly to an adoption report by `scripts/adoption-report.js`; people on the pages
+   are counted by a consent-gated GA4 tag (`public/a.js`). See `docs/TELEMETRY.md`.
 
 ## Key docs
 
+- `docs/TELEMETRY.md` — what is recorded per request, caller classes, the adoption report, and the
+  AWS and GA4 setup steps.
 - `docs/SPEC.md` — full design: architecture, tool schemas, data model,
   curation workflow, rollout checklist, monetisation posture.
 - `../docs/MONETISATION-DECISION.md` — when/how the x402 switch gets flipped

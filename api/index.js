@@ -15,6 +15,7 @@ const areaFilter = [...CHANGELOG_AREAS, 'all'].join(' | ');
 const changedPhrase = joinList(AREAS.filter((a) => a.changelog).map((a) => a.short));
 
 module.exports = (req, res) => {
+  require('./_telemetry').begin(req, res, 'index');
   if (handleOptions(req, res)) return;
   const perArea = AREAS.map((a) => ({ area: a, api: a.docs.api() }));
   const endpoints = {

@@ -46,6 +46,7 @@ function collectUrls(obj, out = new Set()) {
 
 function page(title, body, head = '') {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/a.js" defer></script>
 <meta name="robots" content="noindex">${head}<title>${esc(title)} — Data Butler</title>
 <style>body{background:#0d1117;color:#e6edf3;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-width:820px;margin:6vh auto;padding:0 20px;line-height:1.6}
 a{color:#7ee787}pre{background:#161b22;padding:12px;border-radius:6px;overflow:auto;font-size:.85rem}.quiet{color:#8b949e;font-size:.9rem}code{background:#161b22;padding:2px 6px;border-radius:4px}</style></head>

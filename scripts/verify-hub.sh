@@ -5,6 +5,9 @@
 set -uo pipefail
 BASE="${1:-https://databutler.dev}"
 MCP="$BASE/api/mcp"
+# Every request this script makes is the owner's own: the marker keeps it out of the outside-use counts
+# (api/_telemetry.js). It is not a secret and grants nothing.
+curl() { command curl -H 'X-Databutler-Owner: 1' -A 'databutler-internal/verify-hub' "$@"; }
 FAILED=0
 
 rpc() { curl -sS -X POST "$MCP" -H 'Content-Type: application/json' -d "$1"; }

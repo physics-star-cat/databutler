@@ -32,6 +32,7 @@ function page(md, d) {
   const o = DOCS[d.other];
   const wkName = d.wellKnown.replace('https://databutler.dev', '');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/a.js" defer></script>
 <title>${esc(title)} — Data Butler</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(d.url)}">

@@ -9,9 +9,10 @@ const read = (f) => fs.readFileSync(pub(f), 'utf8');
 test('/privacy states the data practices plainly and is dated', () => {
   const html = read('privacy.html');
   for (const phrase of [
-    /no accounts/i, /no cookies/i, /Measurement Protocol/, /event name/i, /User-Agent/, /client class/i,
+    /no accounts/i, /no cookies unless you\s+(allow|press Allow)/i, /Global Privacy\s+Control/, /cookieless/i, /User-Agent/, /client class/i,
+    /keyed hash/i, /never store the\s+address/i, /90 days/, /X-Client-Id/, /id="db-analytics-reset"/,
     /no stored IP/i, /no logged request bodies/i, /rdap\.org/, /registry\.npmjs\.org/, /pypi\.org/, /gov\.uk/, /whatbreaks\.uk/, /lifebynumbers\.net/,
-    /github\.com\/physics-star-cat\/databutler\/issues/, /Last updated 2026-10-13/,
+    /github\.com\/physics-star-cat\/databutler\/issues/, /Last updated 2026-12-27/,
   ]) assert.match(html, phrase, String(phrase));
   assert.match(html, /<title>Privacy — Data Butler<\/title>/);
   assert.match(html, /<link rel="icon" href="\/favicon\.ico"/);

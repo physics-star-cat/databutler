@@ -12,28 +12,50 @@
   body{background:#0d1117;color:#e6edf3;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;max-width:720px;margin:8vh auto;padding:0 20px;line-height:1.6}
   a{color:#7ee787} h1{font-size:1.6rem} h2{font-size:1.1rem;margin-top:2em} code{background:#161b22;padding:2px 6px;border-radius:4px}
   .quiet{color:#8b949e;font-size:.9rem} table{border-collapse:collapse;width:100%;font-size:.9rem} td,th{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #30363d}
+  button{font:inherit;color:#e6edf3;background:#161b22;border:1px solid #30363d;border-radius:6px;padding:2px 10px;cursor:pointer}
 </style>
+<script src="/a.js" defer></script>
 </head>
 <body>
 <h1>🤵 Privacy</h1>
 <p>Data Butler (databutler.dev) serves verified reference data to AI agents over
 REST and MCP. This page says plainly what we record when you — or an agent
-acting for you — use it. The short version: <strong>no accounts, no cookies,
-no stored IP addresses, no logged request bodies.</strong></p>
+acting for you — use it. The short version: <strong>no accounts, no cookies unless you allow
+analytics, no stored IP addresses, no logged request bodies.</strong></p>
 
 <h2>What we record</h2>
 <ul>
   <li><strong>No accounts.</strong> There is nothing to sign up for or log in to; no API keys.</li>
-  <li><strong>No cookies</strong> and no browser storage. Pages are static; nothing identifies a returning visitor.</li>
-  <li><strong>Anonymous event counts.</strong> Each API or MCP call sends one event to
-    Google Analytics 4 via its server-side Measurement Protocol. An event carries the
-    <em>event name</em> (e.g. <code>agent_mcp_uk_rates_lookup</code>, <code>cite_page_view</code>),
-    a <em>client class</em> derived from the User-Agent header (e.g. <code>claude</code>,
-    <code>cursor</code>, <code>python</code>, <code>browser</code>), the first 100 characters of
-    that User-Agent string, a label saying whether the call carried the site owner's own marker
-    header (so the owner's testing can be left out of the counts), and a random per-request
-    identifier that is never reused.
-    No query parameters, tool arguments, IP address or page URL are included, with one exception below.</li>
+  <li><strong>No cookies unless you press Allow.</strong> Pages ask once whether Google Analytics 4 may
+    count your visit. If you allow it, Google Analytics sets its cookies and records page views, the
+    country and referring site, time on page, and a few clicks (copying a code example or an MCP
+    address, opening GitHub or npm). Your choice is kept in your browser's storage under
+    <code>db-analytics</code>, and nowhere else. If you decline, or your browser sends Global Privacy
+    Control or Do Not Track, Google Analytics is never loaded.
+    <button type="button" id="db-analytics-reset">Change my choice</button></li>
+  <li><strong>A cookieless page count.</strong> Every page also tells our own server that it was opened:
+    the page path, the site you came from (host name only), whether the browser reports that it is
+    automated, and later whether anything was clicked, typed or scrolled. It carries no cookie and no
+    identifier, and nothing is stored in your browser for it.</li>
+  <li><strong>One log record per request.</strong> Each API, MCP or page request writes one record to
+    our own log: the time, which of our endpoints was called, the MCP method and the name of the tool
+    (only a tool we serve), whether it succeeded, the HTTP status, how long it took and how large the
+    answer was, a <em>client class</em> derived from the User-Agent header (e.g. <code>search_crawler</code>,
+    <code>mcp_client</code>, <code>http_library</code>, <code>browser</code>), the first 120 characters of
+    that User-Agent string, the client name and version an MCP client gives when it connects, the
+    country our host derives for the request, and whether the call carried the site owner's own marker
+    header (so the owner's testing can be left out of the counts).
+    No query values, tool arguments, IP address or page URL are included, with the exceptions listed here.</li>
+  <li><strong>A pseudonymous caller id, not an address.</strong> To tell whether the same caller comes
+    back, each record carries a short code: a keyed hash of the first three parts of the IP address
+    (the network, not the machine) together with the User-Agent. We never store the address itself, and
+    the code cannot be turned back into one without a key only we hold. It tells us "probably the same
+    caller as last week", never who that is: one code can cover many people behind one network, and one
+    person can have several. A client may instead send its own random <code>X-Client-Id</code> header
+    (8 to 64 letters, digits, dots, dashes or underscores); we store only a keyed hash of it.</li>
+  <li><strong>Kept for 90 days.</strong> The records are stored in Amazon CloudWatch Logs (United States)
+    and deleted after 90 days. After that only daily totals remain. Until 2026-12-27 these counts were
+    sent to Google Analytics instead; that has stopped.</li>
   <li><strong>Which facts are asked for.</strong> A Verified Facts lookup (<code>/f/</code>,
     <code>get_fact</code>, <code>resolve_fact</code>) also records the fact key involved, so we can
     add the facts agents need. That is either a key from our own public index
@@ -41,9 +63,9 @@ no stored IP addresses, no logged request bodies.</strong></p>
     key only if it has the key format (lowercase <code>country/topic/fact</code>, no long numbers),
     together with the nearest key we do have. Free text is never recorded: for a question sent to
     <code>resolve_fact</code> or a loose key, we record only the key we matched it to.</li>
-  <li><strong>No IP addresses stored by us.</strong> We do not keep server logs. Our hosting
-    provider (Vercel) handles requests and may keep short-lived operational logs under its
-    own privacy policy; we do not export or retain them.</li>
+  <li><strong>No IP addresses stored by us.</strong> Our log holds the records described above and
+    nothing else. Our hosting provider (Vercel) handles requests and may keep short-lived operational
+    logs under its own privacy policy; we do not export or retain them.</li>
   <li><strong>No request bodies logged.</strong> The question an agent asks (a tax category, a
     domain, a dataset of numbers for a statistics tool, a vehicle) is processed to answer
     it and then discarded; for fact lookups, only the fact key described above is kept.</li>
@@ -76,7 +98,7 @@ anonymous <code>cite_page_view</code> event as above. They are marked <code>noin
 <a href="https://github.com/physics-star-cat/databutler/issues" rel="nofollow">github.com/physics-star-cat/databutler</a>.
 This is the same route used for the data-source change notices the project files for itself.</p>
 
-<p class="quiet">Last updated 2026-10-13. Data Butler is operated by the same individual as
+<p class="quiet">Last updated 2026-12-27. Data Butler is operated by the same individual as
 <a href="https://whatbreaks.uk">whatbreaks.uk</a>, <a href="https://lowriskquotes.com">lowriskquotes.com</a> and <a href="https://www.lifebynumbers.net">lifebynumbers.net</a>.
 <a href="/">databutler.dev</a> · <a href="/api">/api</a> · <a href="/llms.txt">llms.txt</a></p>
 </body>

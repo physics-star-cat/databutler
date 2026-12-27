@@ -25,6 +25,7 @@ module.exports = async (req, res) => {
   if (handleOptions(req, res)) return;
   await trackEvent('changes_page_view', req);
   const { area, since } = queryParams(req);
+  require('../_telemetry').note(req, { dataset: 'changes', ...require('../_telemetry').demandFlags(queryParams(req)) });
   let entries;
   try {
     entries = listEntries({ area, since });

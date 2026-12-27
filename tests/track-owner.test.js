@@ -32,7 +32,9 @@ test('the label reaches the GA4 payload', async (t) => {
     body = JSON.parse(init.body);
     return { ok: true };
   });
-  await trackEvent('agent_api_test', { headers: { ...UA, 'x-databutler-owner': '1' } });
-  assert.equal(body.events[0].name, 'agent_api_test');
+  // Since 2026-12-27 trackEvent writes to the request's telemetry record and the GA4 events leave once, when the response ends.
+  const { invoke } = require('./helpers');
+  await invoke(require('../api/router'), undefined, { method: 'GET', url: '/api/router?route=uk/rates&category=vat', headers: { ...UA, 'x-databutler-owner': '1' } });
+  assert.equal(body.events[0].name, 'agent_api_uk_rates');
   assert.equal(body.events[0].params.agent_owner, 'owner');
 });

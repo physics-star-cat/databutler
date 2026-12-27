@@ -16,6 +16,7 @@ const FORMATS = ['json', 'html', 'rss', 'atom'];
 module.exports = async (req, res) => {
   if (handleOptions(req, res)) return;
   const { format, ...q } = queryParams(req);
+  require('../_telemetry').note(req, { dataset: 'changes', ...require('../_telemetry').demandFlags(queryParams(req)) });
   const f = String(format || 'json').toLowerCase().trim();
   if (f === 'html') return changesPage(req, res);
   if (f === 'rss' || f === 'atom') return changesFeed(req, res);
