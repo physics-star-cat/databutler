@@ -1,54 +1,41 @@
 /**
- * Lengths for the HTML <title> and <meta name="description"> of generated pages. Pure text in, text out,
- * unescaped; the visible page, JSON-LD and every API answer keep the full value.
+ * The HTML <title> and <meta name="description"> of generated pages, kept to search-result lengths. Pure text
+ * in, text out, unescaped. A figure appears whole or not at all, so a shortened line never misstates one; the
+ * visible page, JSON-LD and every API answer keep the full value.
  */
 const TITLE_MAX = 70;
 const DESCRIPTION_MAX = 160;
+const SUFFIX = ' — Data Butler';
 
-const ELLIPSIS = '…';
-/** Scripts written without spaces: a cut between two of these characters is allowed. */
-const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー]/u;
-const WORD = /[\p{L}\p{N}\p{M}]/u;
+/** Figures written with spaces, never cut inside: "6 February 1961", "April 2025", "April 6", "10 000", "4 %", "1.32 million". */
+const MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)';
+const SPACED_FIGURE = new RegExp(`\\b\\d{1,2} ${MONTH}\\b(?: \\d{4})?|\\b${MONTH} \\d+(?:, \\d{4})?|\\d+(?: \\d{3})+\\b|\\d[\\d.,]* (?:%|percent|thousand|million|billion|trillion)`, 'g');
 
-/** True when text[i - 1] and text[i] belong to one word or one number (12,570 and 4.25 are never split). */
-function insideWord(text, i) {
-  const a = text[i - 1], b = text[i];
-  if (/[\uD800-\uDBFF]/.test(a)) return true;
-  if (/\d/.test(a) && /[.,]/.test(b) && /\d/.test(text[i + 1] || '')) return true;
-  if (/[.,]/.test(a) && /\d/.test(b) && /\d/.test(text[i - 2] || '')) return true;
-  if (CJK.test(a) && CJK.test(b)) return false;
-  return WORD.test(a) && WORD.test(b);
-}
-
-/**
- * Text of at most `max` characters: unchanged when it fits, else cut and ended with "…". The cut is at a space;
- * when the only spaces are in the first half (compact JSON, Japanese), at the last edge between words.
- * '' when no whole word fits.
- */
+/** Text of at most `max` characters: unchanged when it fits, else cut at a space, outside any figure, and ended with "…". */
 function shorten(text, max) {
   const s = String(text);
   if (s.length <= max) return s;
-  const room = max - ELLIPSIS.length;
-  if (room < 1) return '';
-  let cut = s.lastIndexOf(' ', room);
-  if (cut < room / 2) {
-    cut = room;
-    while (cut > 0 && insideWord(s, cut)) cut -= 1;
-  }
-  const kept = s.slice(0, cut).replace(/[\s,;:.([{"'–—-]+$/u, '');
-  return WORD.test(kept) ? kept + ELLIPSIS : '';
+  let cut = s.lastIndexOf(' ', max - 1);
+  for (const m of s.matchAll(SPACED_FIGURE)) if (m.index < cut && cut < m.index + m[0].length) cut = m.index;
+  return `${s.slice(0, Math.max(cut, 0)).replace(/[\s,;:.([–—-]+$/, '')}…`;
 }
 
-/** "<label>: <value> (<period>)<suffix>" within TITLE_MAX: the value gives way first, then the label. */
-function factTitle({ label, value, period, suffix }) {
-  const tail = `${period ? ` (${period})` : ''}${suffix}`;
-  const full = `${label}: ${value}${tail}`;
+/** "<label>: <value> (<period>) — Data Butler" when it fits; else without the value; else without the suffix too. The label is never cut. */
+function factTitle({ label, value, period }) {
+  const when = period ? ` (${period})` : '';
+  const full = `${label}: ${value}${when}${SUFFIX}`;
   if (full.length <= TITLE_MAX) return full;
-  const short = shorten(value, TITLE_MAX - `${label}: ${tail}`.length);
-  if (short) return `${label}: ${short}${tail}`;
-  return `${shorten(label, TITLE_MAX - tail.length)}${tail}`;
+  const bare = `${label}${when}`;
+  return bare.length + SUFFIX.length <= TITLE_MAX ? bare + SUFFIX : bare;
+}
+
+/** "<label>: <value> (<when>). Verified … against ….", without the value when that is too long, and only then cut. */
+function factDescription({ label, value, when, verifiedDate, source }) {
+  const tail = `${when ? ` (${when})` : ''}. Verified ${verifiedDate} against ${source}.`;
+  const full = `${label}: ${value}${tail}`;
+  return full.length <= DESCRIPTION_MAX ? full : metaDescription(`${label}${tail}`);
 }
 
 const metaDescription = (text) => shorten(text, DESCRIPTION_MAX);
 
-module.exports = { TITLE_MAX, DESCRIPTION_MAX, shorten, factTitle, metaDescription };
+module.exports = { TITLE_MAX, DESCRIPTION_MAX, shorten, factTitle, factDescription, metaDescription };

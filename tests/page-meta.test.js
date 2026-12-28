@@ -1,39 +1,64 @@
-// HTML <title> and meta description lengths (api/_page_meta.js): capped on every fact page and /changes,
-// while the page body and JSON-LD keep the full value.
+// HTML <title> and meta description (api/_page_meta.js): a figure appears whole or not at all, on every fact
+// page and /changes, while the page body and JSON-LD keep the full value.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const F = require('../api/_facts');
-const { html } = require('../api/_facts_render');
+const { html, valueText } = require('../api/_facts_render');
 const { renderChangesHtml, DESCRIPTION } = require('../api/_changes_render');
-const { TITLE_MAX, DESCRIPTION_MAX, shorten, factTitle } = require('../api/_page_meta');
+const { TITLE_MAX, DESCRIPTION_MAX, shorten, factTitle, factDescription } = require('../api/_page_meta');
 
 const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 const title = (h) => unesc(h.match(/<title>([\s\S]*?)<\/title>/)[1]);
 const description = (h) => unesc(h.match(/<meta name="description" content="([^"]*)">/)[1]);
 const suffix = ' — Data Butler';
 
-test('every fact page: title ≤ 70 with the suffix, description ≤ 160; short ones keep the full form', () => {
+/**
+ * Groups of fact pages that may share a title. One shares it with its value (the two passport processing times);
+ * two more share label and period and differ only in a value too long for the title (blue badge / ETA "Decision
+ * time", and the zero-emission supplement under ved-electric and ved-expensive-car). A new group means a new
+ * fact needs a more specific label.
+ */
+const SHARED_TITLES = 3;
+
+test('every fact page: no cut title, the value only when it all fits in 70, description ≤ 160, few shared titles', () => {
+  const titles = new Map();
   for (const key of F.INDEX.keys()) {
     const r = F.getFact(key);
     const h = html(r);
     const t = title(h), d = description(h);
-    assert.ok(t.length <= TITLE_MAX && t.endsWith(suffix) && t.length > suffix.length + 5, `${key}: ${t}`);
-    assert.ok(d.length <= DESCRIPTION_MAX && d.length > 40, `${key}: ${d}`);
-    const claim = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-    const full = `${claim.name}: ${h.match(/<p class="big">([\s\S]*?)<\/p>/)[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')}${r.period ? ` (${r.period})` : ''}${suffix}`;
-    if (full.length <= TITLE_MAX) assert.equal(t, full, key);
-    else assert.ok(t.includes('…') || t === `${claim.name}${r.period ? ` (${r.period})` : ''}${suffix}`, `${key}: ${t}`);
+    const value = r.withdrawn ? `withdrawn ${r.withdrawn}` : `${valueText(r.value)}${r.unit ? ` ${r.unit}` : ''}`;
+    const when = r.period ? ` (${r.period})` : '';
+    const full = `${r.label}: ${value}${when}${suffix}`;
+    const bare = `${r.label}${when}`;
+    assert.doesNotMatch(t, /…/, key);
+    if (t.startsWith(`${r.label}: ${value}`)) assert.ok(t.length <= TITLE_MAX, `${key}: ${t}`);
+    assert.equal(t, full.length <= 70 ? full : `${bare}${suffix}`.length <= 70 ? `${bare}${suffix}` : bare, key);
+    assert.ok(d.length <= DESCRIPTION_MAX, `${key}: ${d}`);
+    assert.ok(d.startsWith(`${r.label}: ${value}`) || !d.startsWith(`${r.label}: `), `${key}: a value in the description is whole — ${d}`);
+    titles.set(t, (titles.get(t) || 0) + 1);
   }
+  const shared = [...titles].filter(([, n]) => n > 1).map(([t]) => t);
+  assert.ok(shared.length <= SHARED_TITLES, `titles shared by several facts: ${shared.join(' | ')}`);
 });
 
-test('factTitle: value first, then the label; numbers and words are never split', () => {
-  assert.equal(factTitle({ label: 'Rate', value: '4 %', period: '2026', suffix }), 'Rate: 4 % (2026) — Data Butler');
-  const long = factTitle({ label: 'A label', value: 'word '.repeat(30).trim(), period: '2026', suffix });
-  assert.match(long, /^A label: (word )*word… \(2026\) — Data Butler$/);
-  assert.equal(factTitle({ label: 'L'.repeat(46), value: '1234567 GBP', period: '2026', suffix }), `${'L'.repeat(46)} (2026)${suffix}`);
-  assert.match(factTitle({ label: 'label '.repeat(20).trim(), value: '1', period: '2026', suffix }), /^(label )*label… \(2026\) — Data Butler$/);
-  assert.equal(shorten('[{"from":12348,"rate":4.25}]', 14), '[{"from…');
-  assert.equal(shorten('rate:4.25', 8), 'rate…');
+test('factTitle and factDescription: value, then no value, then no suffix; the label stays whole', () => {
+  assert.equal(factTitle({ label: 'Rate', value: '4 %', period: '2026' }), 'Rate: 4 % (2026) — Data Butler');
+  assert.equal(factTitle({ label: 'Rate', value: 'x'.repeat(60), period: '2026' }), 'Rate (2026) — Data Butler');
+  assert.equal(factTitle({ label: 'L'.repeat(90), value: '1', period: '2026' }), `${'L'.repeat(90)} (2026)`);
+  const d = { label: 'Rate', when: '2026', verifiedDate: '2026-10-04', source: 'https://example.org/' };
+  assert.equal(factDescription({ ...d, value: '4 %' }), 'Rate: 4 % (2026). Verified 2026-10-04 against https://example.org/.');
+  assert.equal(factDescription({ ...d, value: 'x'.repeat(160) }), 'Rate (2026). Verified 2026-10-04 against https://example.org/.');
+});
+
+test('shorten: cuts at a space, never inside a figure or a date', () => {
+  assert.equal(shorten('one two three', 9), 'one two…');
+  for (const figure of ['6 February 1961', 'April 2025', 'April 6, 2026', '10 000', '4 %', '1.32 million']) {
+    const s = `from about ${figure} and later`;
+    for (let max = 12; max < s.length; max++) {
+      const out = shorten(s, max);
+      assert.ok(out.length <= max && (out.includes(figure) || out === 'from about…' || out === 'from…'), out);
+    }
+  }
 });
 
 test('/changes: the meta description is capped, the visible intro is not', () => {

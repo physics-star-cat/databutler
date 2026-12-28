@@ -4,7 +4,7 @@
  * the record passed in already carries its computed status. Everything is escaped.
  */
 const { STYLE } = require('./_changes_render');
-const { factTitle, metaDescription } = require('./_page_meta');
+const { factTitle, factDescription } = require('./_page_meta');
 const { plainText, longDate } = require('./_freshness_tag');
 const { FACTS_WELL_KNOWN_URL, FACTS_SPEC_URL, FACT_SCHEMA_URL, FACTS_INDEX_URL, FACTS_PAGE_INDEX_URL, FACTS_PROTOCOL, PUBLISHER } = require('./_changelog');
 
@@ -90,8 +90,8 @@ function html(r) {
     ['signature', r.signature ? `EdDSA, key <code>${escText(r.signature.kid)}</code> — <a href="${esc(r.signature.keys)}">keys</a>` : 'unsigned'],
   ];
   return `${head({
-    title: factTitle({ label: r.label, value: valueLine, period: r.period, suffix: ' — Data Butler' }),
-    description: metaDescription(`${r.label}: ${valueLine}${when ? ` (${when})` : ''}. Verified ${r.verifiedDate} against ${r.source}.`),
+    title: factTitle({ label: r.label, value: valueLine, period: r.period }),
+    description: factDescription({ label: r.label, value: valueLine, when, verifiedDate: r.verifiedDate, source: r.source }),
     canonical,
     alternates: [{ type: 'application/json', title: 'This fact as JSON', href: jsonUrl }, { type: 'text/plain', href: `${machine}${machine.includes('?') ? '&' : '?'}format=txt` }],
   })}
