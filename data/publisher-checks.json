@@ -1,6 +1,6 @@
 {
   "https://auto-maengel.com/.well-known/facts.json": {
-    "checkedAt": "2026-12-21",
+    "checkedAt": "2026-12-28",
     "protocol": "verified-facts/0.3",
     "declared": "L1",
     "reached": "L1",
@@ -55,7 +55,7 @@
     ]
   },
   "https://controle-technique-fiabilite.com/.well-known/facts.json": {
-    "checkedAt": "2026-12-21",
+    "checkedAt": "2026-12-28",
     "protocol": "verified-facts/0.3",
     "declared": "L1",
     "reached": "L1",
@@ -110,16 +110,16 @@
     ]
   },
   "https://databutler.dev/.well-known/facts.json": {
-    "checkedAt": "2026-12-21",
+    "checkedAt": "2026-12-28",
     "protocol": "verified-facts/0.3",
     "declared": "L3",
     "reached": "L3",
     "ok": true,
-    "count": 749,
+    "count": 752,
     "failed": []
   },
   "https://lowriskquotes.com/.well-known/facts.json": {
-    "checkedAt": "2026-12-21",
+    "checkedAt": "2026-12-28",
     "protocol": "verified-facts/0.3",
     "declared": "L1",
     "reached": "L1",
@@ -174,7 +174,7 @@
     ]
   },
   "https://shakendata.com/.well-known/facts.json": {
-    "checkedAt": "2026-12-21",
+    "checkedAt": "2026-12-28",
     "protocol": "verified-facts/0.3",
     "declared": "L1",
     "reached": "L1",
@@ -229,7 +229,7 @@
     ]
   },
   "https://whatbreaks.uk/.well-known/facts.json": {
-    "checkedAt": "2026-12-21",
+    "checkedAt": "2026-12-28",
     "protocol": "verified-facts/0.3",
     "declared": "L1",
     "reached": "L1",
