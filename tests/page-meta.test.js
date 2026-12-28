@@ -1,68 +1,42 @@
-// HTML <title> and meta description (api/_page_meta.js): a figure appears whole or not at all, on every fact
-// page and /changes, while the page body and JSON-LD keep the full value.
+// HTML <title> and meta description of the fact pages (api/_page_meta.js): the full form, or the same line
+// without the value when it would run on. Nothing is cut.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const F = require('../api/_facts');
 const { html, valueText } = require('../api/_facts_render');
-const { renderChangesHtml, DESCRIPTION } = require('../api/_changes_render');
-const { TITLE_MAX, DESCRIPTION_MAX, shorten, factTitle, factDescription } = require('../api/_page_meta');
 
 const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
-const title = (h) => unesc(h.match(/<title>([\s\S]*?)<\/title>/)[1]);
-const description = (h) => unesc(h.match(/<meta name="description" content="([^"]*)">/)[1]);
 const suffix = ' — Data Butler';
-
-/**
- * Groups of fact pages that may share a title. One shares it with its value (the two passport processing times);
- * two more share label and period and differ only in a value too long for the title (blue badge / ETA "Decision
- * time", and the zero-emission supplement under ved-electric and ved-expensive-car). A new group means a new
- * fact needs a more specific label.
- */
-const SHARED_TITLES = 3;
-
-test('every fact page: no cut title, the value only when it all fits in 70, description ≤ 160, few shared titles', () => {
-  const titles = new Map();
-  for (const key of F.INDEX.keys()) {
-    const r = F.getFact(key);
-    const h = html(r);
-    const t = title(h), d = description(h);
-    const value = r.withdrawn ? `withdrawn ${r.withdrawn}` : `${valueText(r.value)}${r.unit ? ` ${r.unit}` : ''}`;
-    const when = r.period ? ` (${r.period})` : '';
-    const full = `${r.label}: ${value}${when}${suffix}`;
-    const bare = `${r.label}${when}`;
-    assert.doesNotMatch(t, /…/, key);
-    if (t.startsWith(`${r.label}: ${value}`)) assert.ok(t.length <= TITLE_MAX, `${key}: ${t}`);
-    assert.equal(t, full.length <= 70 ? full : `${bare}${suffix}`.length <= 70 ? `${bare}${suffix}` : bare, key);
-    assert.ok(d.length <= DESCRIPTION_MAX, `${key}: ${d}`);
-    assert.ok(d.startsWith(`${r.label}: ${value}`) || !d.startsWith(`${r.label}: `), `${key}: a value in the description is whole — ${d}`);
-    titles.set(t, (titles.get(t) || 0) + 1);
-  }
-  const shared = [...titles].filter(([, n]) => n > 1).map(([t]) => t);
-  assert.ok(shared.length <= SHARED_TITLES, `titles shared by several facts: ${shared.join(' | ')}`);
+const pages = [...F.INDEX.keys()].map((key) => {
+  const r = F.getFact(key);
+  const h = html(r);
+  const value = r.withdrawn ? `withdrawn ${r.withdrawn}` : `${valueText(r.value)}${r.unit ? ` ${r.unit}` : ''}`;
+  const period = r.period ? ` (${r.period})` : '';
+  const when = [r.period, r.effectiveFrom ? `from ${r.effectiveFrom}` : null].filter(Boolean).join(', ');
+  const verified = `${when ? ` (${when})` : ''}. Verified ${r.verifiedDate} against ${r.source}.`;
+  return {
+    key,
+    title: unesc(h.match(/<title>([\s\S]*?)<\/title>/)[1]),
+    description: unesc(h.match(/<meta name="description" content="([^"]*)">/)[1]),
+    fullTitle: `${r.label}: ${value}${period}${suffix}`, bareTitle: `${r.label}${period}${suffix}`,
+    fullDescription: `${r.label}: ${value}${verified}`, bareDescription: `${r.label}${verified}`,
+  };
 });
 
-test('factTitle and factDescription: value, then no value, then no suffix; the label stays whole', () => {
-  assert.equal(factTitle({ label: 'Rate', value: '4 %', period: '2026' }), 'Rate: 4 % (2026) — Data Butler');
-  assert.equal(factTitle({ label: 'Rate', value: 'x'.repeat(60), period: '2026' }), 'Rate (2026) — Data Butler');
-  assert.equal(factTitle({ label: 'L'.repeat(90), value: '1', period: '2026' }), `${'L'.repeat(90)} (2026)`);
-  const d = { label: 'Rate', when: '2026', verifiedDate: '2026-10-04', source: 'https://example.org/' };
-  assert.equal(factDescription({ ...d, value: '4 %' }), 'Rate: 4 % (2026). Verified 2026-10-04 against https://example.org/.');
-  assert.equal(factDescription({ ...d, value: 'x'.repeat(160) }), 'Rate (2026). Verified 2026-10-04 against https://example.org/.');
+test('every fact title is the full form up to 120 characters, else the same without the value', () => {
+  for (const p of pages) assert.equal(p.title, p.fullTitle.length <= 120 ? p.fullTitle : p.bareTitle, p.key);
 });
 
-test('shorten: cuts at a space, never inside a figure or a date', () => {
-  assert.equal(shorten('one two three', 9), 'one two…');
-  for (const figure of ['6 February 1961', 'April 2025', 'April 6, 2026', '10 000', '4 %', '1.32 million']) {
-    const s = `from about ${figure} and later`;
-    for (let max = 12; max < s.length; max++) {
-      const out = shorten(s, max);
-      assert.ok(out.length <= max && (out.includes(figure) || out === 'from about…' || out === 'from…'), out);
-    }
-  }
+test('every fact description is the full sentence up to 300 characters, else the same without the value', () => {
+  for (const p of pages) assert.equal(p.description, p.fullDescription.length <= 300 ? p.fullDescription : p.bareDescription, p.key);
 });
 
-test('/changes: the meta description is capped, the visible intro is not', () => {
-  const h = renderChangesHtml({ entries: [], area: 'all', since: null });
-  assert.ok(description(h).length <= DESCRIPTION_MAX);
-  assert.ok(unesc(h).includes(`<p>${DESCRIPTION}`));
+test('leaving a value out gives no more shared titles than the full titles have', () => {
+  const shared = (titles) => {
+    const seen = new Map();
+    for (const t of titles) seen.set(t, (seen.get(t) || 0) + 1);
+    return [...seen].filter(([, n]) => n > 1).map(([t]) => t);
+  };
+  const now = shared(pages.map((p) => p.title));
+  assert.ok(now.length <= shared(pages.map((p) => p.fullTitle)).length, `shared titles: ${now.join(' | ')}`);
 });

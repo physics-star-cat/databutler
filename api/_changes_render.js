@@ -6,7 +6,6 @@
  */
 const { COVERAGE_START, CHANGELOG_AREAS, PROTOCOL } = require('./_changelog');
 const { BY_KEY } = require('./_areas');
-const { metaDescription } = require('./_page_meta');
 
 const BASE = 'https://databutler.dev';
 const PAGE_URL = `${BASE}/changes`;
@@ -81,7 +80,7 @@ function head({ title, canonical, area, robots }) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/a.js" defer></script>
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(metaDescription(DESCRIPTION))}">
+<meta name="description" content="${esc(DESCRIPTION)}">
 ${robots ? `<meta name="robots" content="${esc(robots)}">\n` : ''}<link rel="canonical" href="${esc(canonical)}">
 <link rel="alternate" type="application/rss+xml" title="Data Butler changelog (RSS)" href="${esc(feedUrl('rss', area))}">
 <link rel="alternate" type="application/atom+xml" title="Data Butler changelog (Atom)" href="${esc(feedUrl('atom', area))}">
