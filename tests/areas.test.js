@@ -175,7 +175,6 @@ test('scaffold: node scripts/new-area.js creates a loadable area whose skeleton 
     // derived artefacts picked the area up
     const wk = JSON.parse(fs.readFileSync(path.join(tmp, 'public/.well-known/changes.json'), 'utf8'));
     assert.ok(wk.areas.some((a) => a.name === slug));
-    assert.match(fs.readFileSync(path.join(tmp, 'public/sitemap.xml'), 'utf8'), /changes\?area=throwaway-kit</);
     assert.match(fs.readFileSync(path.join(tmp, 'public/llms.txt'), 'utf8'), /api\/mcp\/throwaway-kit/);
     assert.match(fs.readFileSync(path.join(tmp, 'README.md'), 'utf8'), /\| `\/api\/mcp\/throwaway-kit` \|/);
     assert.match(fs.readFileSync(path.join(tmp, 'scripts/verify-hub.sh'), 'utf8'), /check throwaway-kit-listing /);

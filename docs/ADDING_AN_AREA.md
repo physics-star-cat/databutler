@@ -74,4 +74,4 @@ Add the script to `.github/workflows/refresh-datasets.yml` for the monthly PR.
 ## When the area is live
 
 `scripts/publish-registry.sh --check`, then `scripts/publish-registry.sh` (PulseMCP ingests from the registry);
-resubmit the sitemap to Google and Bing (`webmon/bing_feeds.py`) — the area's `/changes?area=` view is new.
+if the area publishes facts, resubmit the sitemap to Google and Bing (`webmon/bing_feeds.py`) — its `/facts/…` pages are new.

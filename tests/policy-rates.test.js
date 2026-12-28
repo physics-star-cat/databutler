@@ -355,7 +355,7 @@ test('watcher: the three bank pages are source URLs and have recorded hashes in 
 
 /* ---------------- docs ---------------- */
 
-test('discoverability: /api index, llms.txt, README, CURATION, sitemap and index.html all name the area', async () => {
+test('discoverability: /api index, llms.txt, README, CURATION and index.html all name the area', async () => {
   const api = await invoke(require('../api/index'), undefined, { method: 'GET', url: '/api' });
   assert.ok(api.body.endpoints['GET /api/policy-rates']);
   assert.match(api.body.endpoints['GET /api/policy-rates'].params.bank, /boe \| fed \| ecb \| all/);
@@ -378,7 +378,6 @@ test('discoverability: /api index, llms.txt, README, CURATION, sitemap and index
   assert.match(curation, /^## Verification log \(policy rates, added 2026-10-03\)$/m);
   for (const u of BANKS.map((k) => POLICY.banks[k].source)) assert.ok(curation.includes(u), `CURATION log cites ${u}`);
   assert.match(curation, /^- \*\*Policy rates\*\* \(`data\/policy-rates\.json`\)/m);
-  assert.match(read('public/sitemap.xml'), /changes\?area=policy-rates</);
   assert.match(read('public/index.html'), /Bank of England, Fed and ECB policy rates/);
   assert.match(read('scripts/verify-hub.sh'), new RegExp(`d\\['count'\\]==${Object.keys(ALL_TOOLS).length}`));
   assert.match(read('scripts/verify-hub.sh'), /policy_rate/);

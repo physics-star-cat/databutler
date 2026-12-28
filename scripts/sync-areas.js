@@ -5,7 +5,7 @@
  * between a file's start/end markers is replaced:
  *
  *   public/llms.txt                 <!-- sync-areas:rest -->, <!-- sync-areas:servers -->
- *   public/sitemap.xml              whole file (one <url> per changelog area between the fixed pages)
+ *   public/sitemap.xml              whole file (the fixed pages; no /changes?area= view, no /api)
  *   public/.well-known/changes.json areas[] (whole file rewritten; `updated` moves only when areas change)
  *   docs/CHANGES_PROTOCOL.md        the ```json discovery example = the file above
  *   README.md                       <!-- sync-areas:roadmap -->, <!-- sync-areas:catalogue -->
@@ -88,15 +88,17 @@ function llms(text) {
   return t;
 }
 
-/** The sitemap has no prose to keep, so the whole file is generated (and stays comment-free for strict XML readers). */
+/**
+ * The sitemap has no prose to keep, so the whole file is generated (and stays comment-free for strict XML readers).
+ * Pages only: not /api (JSON), and not the /changes?area= views, which repeat the title and description of /changes.
+ */
 function sitemap() {
   const url = (p) => `<url><loc>https://databutler.dev${p}</loc></url>`;
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     url('/'), url('/changes'),
-    ...changelogAreas().map((a) => url(`/changes?area=${a}`)),
-    url('/protocol'), url('/privacy'), url('/api'),
+    url('/protocol'), url('/privacy'),
     url('/facts'), url('/protocol/facts'), url('/protocol/publish'), url('/facts/publishers'),
     ...[...F.INDEX.keys()].map((k) => url(`/facts/${k}`)),
     '</urlset>',

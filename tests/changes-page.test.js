@@ -526,15 +526,14 @@ test('discoverability: index.html, robots.txt, sitemap.xml, llms.txt, /api index
   assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   assert.deepEqual(tagText(sitemap, 'loc'), [
     'https://databutler.dev/', 'https://databutler.dev/changes',
-    ...CHANGELOG_AREAS.map((a) => `https://databutler.dev/changes?area=${a}`),
-    'https://databutler.dev/protocol', 'https://databutler.dev/privacy', 'https://databutler.dev/api',
+    'https://databutler.dev/protocol', 'https://databutler.dev/privacy',
     // Verified Facts v0.3: the index page, the spec, the publisher guide and list, and one /facts/<key> page per fact
     // (never the negotiating /f/<key>; tests/facts-discovery.test.js)
     'https://databutler.dev/facts', 'https://databutler.dev/protocol/facts', 'https://databutler.dev/protocol/publish', 'https://databutler.dev/facts/publishers',
     ...[...require('../api/_facts').INDEX.keys()].map((k) => `https://databutler.dev/facts/${k}`),
   ]);
   assert.doesNotMatch(sitemap, /lastmod/);
-  for (const a of CHANGELOG_AREAS) assert.match(sitemap, new RegExp(`changes\\?area=${a}<`));
+  assert.doesNotMatch(sitemap, /\?area=|databutler\.dev\/api/, 'pages only: no filtered /changes views, no JSON endpoints');
 
   const llms = read('public/llms.txt');
   assert.match(llms, /https:\/\/databutler\.dev\/changes` — the changelog as a page/);

@@ -154,7 +154,7 @@ maintainer-noted) feeds every surface:
 | Atom | `GET /changes.atom` (`?area=`) | feed readers | Same entries as RSS. |
 | JSON | `GET /api/changes?since=&area=&format=json` | agents, scripts | Envelope unchanged; `format=html\|rss\|atom` hands off to the page/feeds. |
 | MCP | `what_changed_since` on `POST /api/mcp` | agents | "Pass your training cutoff" view of the same entries. |
-| Sitemap | `/sitemap.xml` | crawlers | `/`, `/changes`, the four `?area=` views, `/privacy`, `/api`. |
+| Sitemap | `/sitemap.xml` | crawlers | Pages only: `/`, `/changes` (not its `?area=` views), `/protocol…`, `/privacy`, `/facts` and one page per fact. Not `/api` (JSON). |
 
 ### The Verified Changes protocol (v0.1)
 
